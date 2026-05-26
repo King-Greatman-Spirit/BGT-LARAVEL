@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Page-->
+<div class="page">
+<!-- Breadcrumbs-->
+<section class="breadcrumbs-custom bg-image" style="background-image: url('{% static 'images/navbar/blog.jpg' %}');">
+  <div class="container">
+    <h2 class="breadcrumbs-custom__title">News (Blogs)</h2>
+    <ul class="breadcrumbs-custom__path" style="font-weight: bolder;">
+      <li><a href="{% url 'home' %}" style="color: #f5a63f;">Home</a></li>
+      <li class="active">News (Blogs)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- News-->
+<section class="section section-lg bg-gray-4 text-center">
+  <div class="container">
+    <div class="row row-30">
+
+      <!-- Check if there are articles -->
+      {% if articles %}
+        {% for article in articles %}
+        <div class="col-md-6 col-lg-4">
+          <article class="post-modern">
+            <a class="post-modern__image-wrap" href="{{ article.get_url }}" target="_blank" rel="noopener noreferrer">
+              <img class="post-modern__image" src="{{article.thumbnail.url }}" loading="lazy" alt="{{ article.article_title }}" width="365" height="215"/>
+            </a>
+            <div class="post-modern__main">
+              <p class="post-modern__title">
+                <a href="{{ article.get_url }}" target="_blank" rel="noopener noreferrer" style="color: #f5a63f;">
+                  {{ article.article_title }}
+                </a>
+              </p>
+
+              <!-- Display only a preview paragraph -->
+              <p class="post-modern__text">
+                <br/>
+                <div style="text-align: center;">
+                  <!-- Read More Button -->
+                  <a class="button button-primary"
+                    href="{{ article.get_url }}"
+                    target="_blank" rel="noopener noreferrer"
+                    style="padding: 10px 30px;"
+                  >
+                    Read more
+                  </a>
+                </div>
+              </p>
+
+              <!-- Meta Information (date & authors) -->
+              <ul class="post-modern__meta">
+                <li>
+                  <span class="icon mdi mdi-clock"></span>
+                  <a href="{{ article.get_url }}" target="_blank" rel="noopener noreferrer">
+                    {{ article.created_date|date:"M" }} <span>{{ article.created_date|date:"d, Y" }}</span>
+                  </a>
+                </li>
+                <li>
+                  <span><i class="fa fa-user"></i>
+                    By
+                    {% for author in article.article_author.all %}
+                        {% if not forloop.first %}, {% endif %}
+                        {{ author.full_name }}
+                    {% endfor %}
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        {% endfor %}
+
+      {% else %}
+        <!-- No results message (full width) -->
+        <div class="col-12">
+          <div class="no-results" style="text-align: center; margin-top: 50px;">
+            <h2 style="color: #e63946; font-weight: bold; font-size: 28px;">
+              ❌ No keywords found matching your search!
+            </h2>
+
+            <p style="font-size: 22px; margin-top: 15px; color: #333;">
+              😞 Oops! We couldn’t find anything for your search.
+            </p>
+
+            <a href="{% url 'blog' %}"
+               style="display: inline-block; margin-top: 25px; padding: 14px 30px;
+                      background-color: #f5a63f; color: #fff; font-size: 22px; font-weight: bold;
+                      border-radius: 12px; text-decoration: none; transition: 0.3s;">
+              🔙 Go Back to Blog
+            </a>
+          </div>
+        </div>
+      {% endif %}
+      <!-- End articles check -->
+
+    </div>
+
+    <!-- Pagination Section -->
+    {% if articles %}
+    <ul class="pagination-custom">
+      {% if articles.has_previous %}
+        <li class="pagination-control"><a href="?page={{ articles.previous_page_number }}">Prev</a></li>
+      {% endif %}
+
+      {% for num in articles.paginator.page_range %}
+        {% if articles.number == num %}
+          <li class="active"><a href="?page={{ num }}">{{ num }}</a></li>
+        {% else %}
+          <li><a href="?page={{ num }}">{{ num }}</a></li>
+        {% endif %}
+      {% endfor %}
+
+      {% if articles.has_next %}
+        <li class="pagination-control"><a href="?page={{ articles.next_page_number }}">Next</a></li>
+      {% endif %}
+    </ul>
+    {% endif %}
+    <!-- End Of Pagination Section -->
+
+  </div>
+</section>
+
+<!-- End Of RD Google Map Integration Section-->
+
+</div>
+<!-- END Of Page -->
+
+{% endblock %}
