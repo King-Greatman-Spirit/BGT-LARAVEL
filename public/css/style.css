@@ -562,7 +562,6 @@ hr {
 	overflow: hidden;
 	min-height: 100vh !important;
 	width: 100%;
-	opacity: 0;
 }
 
 .page.fadeIn {
