@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html class="wide wow-animation" lang="en">
+<head>
+<title>BGT | @if(isset($title)){{ $title }}@endif</title>
+<meta name="keywords" content="pipeline services, well services, pipeline construction, inline inspection, upstream chemical cleaning, pigs manufacture, production enhancement, wireline services, wellhead protection, oil and gas services, pipeline pigging, pipeline cleaning, profile survey, pipeline hydro testing, nitrogen generation, leak detection, cased hole logging, open hole logging, perforations, pipe recovery, cement evaluation, gravel packing, frack packing, well stimulation, well kill, high pressure pumping, oilfield chemicals, production treating chemicals, gas treating chemicals, chemical de-waxing, chemical de-scaling, chemical de-sanding, tank cleaning, anti-tamper locks, remote monitoring, interlocks" />
+<meta name="author" content="King Greatman Spirit" />
+<meta name="robots" content="index, follow" />
+<meta name="description" content="B.G. Technical Limited (BGT) is a leading oil services company offering comprehensive pipeline and well services, including pipeline construction, inline inspection, upstream chemical cleaning, pigs manufacture, production enhancement, wireline services, and wellhead protection. Established in 1988, BGT has grown to serve major exploration and production companies in Nigeria and beyond, providing safety, quality, and value to clients in the oil and gas industry." />
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+
+<link rel="icon" href="{{ asset('images/logo/favicon.ico') }}" type="image/x-icon">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Roboto+Mono:300,400,500,700">
+
+<link rel="stylesheet" href="{{ asset('css/bootstrap.css') }}">
+<link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
+<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+<link rel="stylesheet" href="{{ asset('css/gmap.css') }}">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+<style>
+  .owl-carousel {
+    position: relative;
+  }
+  .owl-carousel .owl-nav button.owl-prev,
+  .owl-carousel .owl-nav button.owl-next {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-40%);
+    z-index: 10;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 91, 0.8);
+    color: #fff;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 1s ease;
+  }
+  .owl-carousel .owl-nav button.owl-prev {
+    left: -25px;
+  }
+  .owl-carousel .owl-nav button.owl-next {
+    right: -25px;
+  }
+  .owl-carousel .owl-nav button.owl-prev:hover,
+  .owl-carousel .owl-nav button.owl-next:hover {
+    background-color: #f5a63f;
+  }
+  .owl-carousel .owl-nav button.owl-prev:focus,
+  .owl-carousel .owl-nav button.owl-next:focus {
+    outline: none;
+  }
+  .carousel-container {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    background: white;
+  }
+  .carousel-wrapper {
+    display: flex;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .carousel-slide {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #00005b;
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 28px;
+    z-index: 10;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-arrow:hover {
+    background: #f5a63f;
+    transform: translateY(-50%) scale(1.1);
+  }
+  .nav-arrow.prev {
+    left: 15px;
+  }
+  .nav-arrow.next {
+    right: 15px;
+  }
+  .carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 35%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+  }
+  .indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .indicator.active {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.2);
+  }
+  .carousel-container:hover .carousel-wrapper {
+    animation-play-state: paused;
+  }
+  .pause-overlay {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .carousel-container:hover .pause-overlay {
+    opacity: 1;
+  }
+</style>
+
+</head>
+
+<body>
+<div class="site_wrapper">
+
+  @include('public.includes.navbar')
+
+  @yield('content')
+
+  @include('public.includes.footer')
+
+</div>
+
+<div class="snackbars" id="form-output-global"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+<script>
+  $(document).ready(function(){
+    if ($.fn.owlCarousel) {
+      var owl = $("#partners-carousel").owlCarousel({
+          items: 4,
+          loop: true,
+          margin: 30,
+          autoplay: true,
+          autoplayTimeout: 5000,
+          autoplayHoverPause: true,
+          nav: true,
+          dots: true,
+          dotsEach: true,
+          responsive: {
+              0: { items: 1 },
+              576: { items: 2 },
+              768: { items: 3 },
+              992: { items: 4 }
+          },
+          navText: [
+              '<span class="owl-arrow owl-arrow-prev">&#10094;</span>',
+              '<span class="owl-arrow owl-arrow-next">&#10095;</span>'
+          ]
+      });
+      $(".owl-outer-navigation").append($(".owl-nav"));
+    } else {
+        console.error("Owl Carousel script is missing or not loaded properly.");
+    }
+  });
+</script>
+
+<script>
+  $(document).ready(function(){
+    if ($.fn.owlCarousel) {
+      var owl = $("#clients-carousel").owlCarousel({
+          items: 4,
+          loop: true,
+          margin: 30,
+          autoplay: true,
+          autoplayTimeout: 5000,
+          autoplayHoverPause: true,
+          nav: true,
+          dots: true,
+          dotsEach: true,
+          responsive: {
+              0: { items: 1 },
+              576: { items: 2 },
+              768: { items: 3 },
+              992: { items: 4 }
+          },
+          navText: [
+              '<span class="owl-arrow owl-arrow-prev">&#10094;</span>',
+              '<span class="owl-arrow owl-arrow-next">&#10095;</span>'
+          ]
+      });
+      $(".owl-outer-navigation").append($(".owl-nav"));
+    } else {
+        console.error("Owl Carousel script is missing or not loaded properly.");
+    }
+  });
+</script>
+
+<script>
+  $(document).ready(function(){
+    if ($.fn.owlCarousel) {
+      $('.owl-carousel').each(function() {
+        var $carousel = $(this);
+        var options = $carousel.data('owl') || {};
+        $carousel.owlCarousel(options);
+      });
+    } else {
+      console.error("Owl Carousel script is missing or not loaded properly.");
+    }
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+      const updateCounter = () => {
+        const target = +counter.getAttribute('data-count');
+        const current = +counter.innerText;
+        const increment = target / 100;
+        if (current < target) {
+          counter.innerText = Math.ceil(current + increment);
+          setTimeout(updateCounter, 1);
+        } else {
+          counter.innerText = target + '+';
+        }
+      };
+      updateCounter();
+    });
+  });
+</script>
+
+<script>
+  const images = [
+    { src: "{{ asset('images/home/abt1.jpeg') }}", alt: "B.G. Technical Limited Image 1" },
+    { src: "{{ asset('images/home/abt2.jpg') }}", alt: "B.G. Technical Limited Image 2" },
+    { src: "{{ asset('images/home/abt3.jpg') }}", alt: "B.G. Technical Limited Image 3" },
+    { src: "{{ asset('images/home/abt4.jpeg') }}", alt: "B.G. Technical Limited Image 4" },
+    { src: "{{ asset('images/home/abt5.jpeg') }}", alt: "B.G. Technical Limited Image 5" },
+    { src: "{{ asset('images/home/abt6.jpeg') }}", alt: "B.G. Technical Limited Image 6" },
+    { src: "{{ asset('images/home/abt7.jpeg') }}", alt: "B.G. Technical Limited Image 7" }
+  ];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrapper = document.getElementById('carouselWrapper');
+    const indicatorsContainer = document.querySelector('.carousel-indicators');
+    wrapper.innerHTML = '';
+    indicatorsContainer.innerHTML = '';
+
+    images.forEach((img, idx) => {
+      const slide = document.createElement('div');
+      slide.className = 'carousel-slide';
+      const image = document.createElement('img');
+      image.src = img.src + "?v=" + new Date().getTime();
+      image.alt = img.alt;
+      slide.appendChild(image);
+      wrapper.appendChild(slide);
+
+      const indicator = document.createElement('div');
+      indicator.className = 'indicator';
+      if (idx === 0) indicator.classList.add('active');
+      indicator.dataset.slide = idx;
+      indicatorsContainer.appendChild(indicator);
+    });
+
+    let currentSlide = 0, interval;
+    const slides = wrapper.querySelectorAll('.carousel-slide');
+    const indicators = indicatorsContainer.querySelectorAll('.indicator');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+      indicators.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    nextBtn.onclick = nextSlide;
+    prevBtn.onclick = prevSlide;
+    indicators.forEach((dot, i) => dot.onclick = () => showSlide(i));
+    wrapper.parentElement.onmouseenter = () => clearInterval(interval);
+    wrapper.parentElement.onmouseleave = () => interval = setInterval(nextSlide, 3000);
+
+    showSlide(0);
+    interval = setInterval(nextSlide, 3000);
+  });
+</script>
+
+<script>
+  (function(){
+    const main = document.getElementById('bgt-map-primary');
+    if (!main) return;
+    document.querySelectorAll('.bgt-map-gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        main.src = img.src;
+      });
+    });
+  })();
+</script>
+
+<script src="{{ asset('js/core.min.js') }}"></script>
+<script src="{{ asset('js/script.js') }}"></script>
+</body>
+</html>
