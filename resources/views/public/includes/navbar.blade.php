@@ -17,7 +17,7 @@
               <ul class="rd-navbar-items-list">
                 <li>
                   <div class="unit unit-spacing-sm align-items-center" style="display: flex;">
-                    <div class="unit-left"><span class="icon my-ico icon-md icon-primary fl-bigmug-line-trophy55"></span></div>
+                    <div class="unit-left"><span class="icon my-ico icon-md icon-primary fa-solid fa-trophy"></span></div>
                     <div class="unit-body">
                       <p class="p-ico">Leading Oil & Gas  <br> Solutions Provider</p>
                     </div>
@@ -25,7 +25,7 @@
                 </li>
                 <li>
                   <div class="unit unit-spacing-sm align-items-center" style="display: flex;">
-                    <div class="unit-left"><span class="icon my-ico icon-md icon-primary fl-bigmug-line-circular220"></span></div>
+                    <div class="unit-left"><span class="icon my-ico icon-md icon-primary fa-solid fa-certificate"></span></div>
                     <div class="unit-body">
                       <p class="p-ico">ISO-Certified <br>Unmatched  Excellence</p>
                     </div>
