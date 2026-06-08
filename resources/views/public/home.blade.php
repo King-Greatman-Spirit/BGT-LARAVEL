@@ -305,9 +305,8 @@
 
 <section class="section section-lg bg-default text-center" style="background: #00005b;">
   <div class="container">
-    <h2 class="breadcrumbs-custom__title" style="color: #f5a63f;">
-      Happy<span style="color:#fff;"> Clients,</span>
-			 Happy<span style="color:#fff;"> Stories (Testim</span>onials)
+    <h2 class="breadcrumbs-custom__title" style="color: #ffffff;">
+      Happy Clients, Happy Stories (Testimonials)
     </h2>
 
     <div class="testimonial-carousel-container" id="testimonialCarousel">

@@ -49,7 +49,7 @@
             <!-- Form Buttons -->
             <div class="mt-3">
                 <button type="submit" class="btn btn-primary">Create Award</button>
-                <a href="" class="btn btn-secondary">Cancel</a>
+                <a href="{{ route('admin.company.awards.index') }}" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
     </div>
@@ -59,7 +59,7 @@
 @push('scripts')
 <script>
     // Image Preview Functionality
-    document.getElementById('image').addEventListener('chnage', function(e) {
+    document.getElementById('image').addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (file) {
             const reader = new FileReader();

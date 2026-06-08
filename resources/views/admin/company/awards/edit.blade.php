@@ -59,7 +59,7 @@
             <!-- Form Buttons -->
             <div class="mt-3">
                 <button type="submit" class="btn btn-primary">Update Award</button>
-                <a href="" class="btn btn-secondary">Cancel</a>
+                <a href="{{ route('admin.company.awards.index')}}" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
     </div>
