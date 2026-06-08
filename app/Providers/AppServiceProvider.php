@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -18,6 +19,21 @@ class AppServiceProvider extends ServiceProvider
      * Bootstrap any application services.
      */
     public function boot(): void
+    {
+        // Force HTTPS if requested via a secure proxy in the local environment
+        if ($this->app->environment('local')) {
+            if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+                URL::forceScheme('https');
+            }
+        }
+
+        $this->configureRateLimiting();
+    }
+
+    /**
+     * Configure the rate limiting for the application.
+     */
+    protected function configureRateLimiting(): void
     {
         //
     }
