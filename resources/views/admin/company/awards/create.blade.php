@@ -8,8 +8,8 @@
         <h3 class="card-title">Create Award</h3>
     </div>
     <div class="card-body">
-        <form action="{{ route('admin.awards.store') }}" method="POST" enctype="multipart/form-data">
-            @crsf
+        <form action="" method="POST" enctype="multipart/form-data">
+            
             <div class="row">
                 <!-- Award Name -->
                 <div lcass="col-md-6 mb-3">
@@ -49,7 +49,7 @@
             <!-- Form Buttons -->
             <div class="mt-3">
                 <button type="submit" class="btn btn-primary">Create Award</button>
-                <a href="{{ route('admin.awards.index') }}" class="btn btn-secondary">Cancel</a>
+                <a href="" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
     </div>
