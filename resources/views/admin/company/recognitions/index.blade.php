@@ -9,56 +9,61 @@
         <a href="{{ route('admin.company.recognitions.create') }}" class="btn btn-primary float-end">Add New Recognition</a>
     </div>
     <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>Image</th>
-                        <th>Recognition Name</th>
-                        <th>Description</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <img src="#" 
-                                 width="50" height="50" 
-                                 style="object-fit: cover; border-radius: 8px;">
-                        </td>
-                        <td>Sample Recognition Name</td>
-                        <td>Sample description text goes here...</td>
-                        <td>
-                            <button class="btn btn-sm btn-info">Edit</button>
-                            <button class="btn btn-sm btn-danger">Delete</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        
-        <!-- Demo Pagination
-        <div class="d-flex justify-content-end mt-3">
-            <nav>
-                <ul class="pagination">
-                    <li class="page-item disabled">
-                        <span class="page-link">Previous</span>
-                    </li>
-                    <li class="page-item active">
-                        <span class="page-link">1</span>
-                    </li>
-                    <li class="page-item">
-                        <a class="page-link" href="#">2</a>
-                    </li>
-                    <li class="page-item">
-                        <a class="page-link" href="#">3</a>
-                    </li>
-                    <li class="page-item">
-                        <a class="page-link" href="#">Next</a>
-                    </li>
-                </ul>
-            </nav>
-        </div> -->
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        @if($recognitions->count())
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Recognition Name</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($recognitions as $recognition)
+                        <tr>
+                            <td>
+                                @if($recognition->image)
+                                    <img src="{{ asset('storage/' . $recognition->image) }}"
+                                         alt="{{ $recognition->name }}"
+                                         width="50" height="50"
+                                         style="object-fit: cover; border-radius: 8px;">
+                                @else
+                                    <span class="text-muted">No image</span>
+                                @endif
+                            </td>
+                            <td>{{ $recognition->name }}</td>
+                            <td>{{ Str::limit($recognition->description, 100) }}</td>
+                            <td>
+                                <a href="{{ route('admin.company.recognitions.edit', $recognition) }}"
+                                   class="btn btn-sm btn-info">Edit</a>
+                                <form action="{{ route('admin.company.recognitions.destroy', $recognition) }}"
+                                      method="POST"
+                                      style="display: inline-block;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            {{ $recognitions->links() }}
+        @else
+            <p class="text-muted">No recognitions found. <a href="{{ route('admin.company.recognitions.create') }}">Create one</a></p>
+        @endif
     </div>
 </div>
 @endsection

@@ -99,9 +99,12 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/company/awards/{award}/edit', [\App\Http\Controllers\Admin\Company\AwardController::class, 'edit'])->name('company.awards.edit');
     Route::put('/company/awards/{award}', [\App\Http\Controllers\Admin\Company\AwardController::class, 'update'])->name('company.awards.update');
     Route::delete('/company/awards/{award}', [\App\Http\Controllers\Admin\Company\AwardController::class, 'destroy'])->name('company.awards.destroy');
-    Route::get('/company/recognitions', function () { return view('admin.company.recognitions.index'); })->name('company.recognitions.index');
-    Route::get('/company/recognitions/create', function () { return view('admin.company.recognitions.create'); })->name('company.recognitions.create');
-    Route::get('/company/recognitions/{recognition}/edit', function () { return view('admin.company.recognitions.edit'); })->name('company.recognitions.edit');
+    Route::get('/company/recognitions', [\App\Http\Controllers\Admin\Company\RecognitionController::class, 'index'])->name('company.recognitions.index');
+    Route::get('/company/recognitions/create', [\App\Http\Controllers\Admin\Company\RecognitionController::class, 'create'])->name('company.recognitions.create');
+    Route::post('/company/recognitions', [\App\Http\Controllers\Admin\Company\RecognitionController::class, 'store'])->name('company.recognitions.store');
+    Route::get('/company/recognitions/{recognition}/edit', [\App\Http\Controllers\Admin\Company\RecognitionController::class, 'edit'])->name('company.recognitions.edit');
+    Route::put('/company/recognitions/{recognition}', [\App\Http\Controllers\Admin\Company\RecognitionController::class, 'update'])->name('company.recognitions.update');
+    Route::delete('/company/recognitions/{recognition}', [\App\Http\Controllers\Admin\Company\RecognitionController::class, 'destroy'])->name('company.recognitions.destroy');
 
     // Projects
     Route::get('/projects', function () { return view('admin.projects.index'); })->name('projects.index');
