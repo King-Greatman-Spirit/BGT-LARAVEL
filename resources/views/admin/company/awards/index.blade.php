@@ -9,7 +9,14 @@
         <a href="{{ route('admin.company.awards.create') }}" class="btn btn-primary float-end">Add New Award</a>
     </div>
     <div class="card-body">
-        
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        @if($awards->count())
             <div class="table-responsive">
                 <table class="table table-bordered">
                     <thead>
@@ -21,38 +28,42 @@
                         </tr>
                     </thead>
                     <tbody>
-                        
+                        @foreach($awards as $award)
                         <tr>
                             <td>
-
-                                <img src="" 
-                                        width="50" height="50" 
-                                        style="object-fit: cover; border-radius: 8px;">
-                            
-                                <span class="text-muted">No image</span>
-
+                                @if($award->image)
+                                    <img src="{{ asset('storage/' . $award->image) }}"
+                                         alt="{{ $award->name }}"
+                                         width="50" height="50"
+                                         style="object-fit: cover; border-radius: 8px;">
+                                @else
+                                    <span class="text-muted">No image</span>
+                                @endif
                             </td>
-                            <td></td>
-                            <td></td>
+                            <td>{{ $award->name }}</td>
+                            <td>{{ Str::limit($award->description, 100) }}</td>
                             <td>
-                                <a href="" 
+                                <a href="{{ route('admin.company.awards.edit', $award) }}"
                                    class="btn btn-sm btn-info">Edit</a>
-                                <form action="" 
-                                      method="POST" 
+                                <form action="{{ route('admin.company.awards.destroy', $award) }}"
+                                      method="POST"
                                       style="display: inline-block;">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" 
-                                            class="btn btn-sm btn-danger" 
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger"
                                             onclick="return confirm('Are you sure?')">Delete</button>
                                 </form>
                             </td>
                         </tr>
-                        
+                        @endforeach
                     </tbody>
                 </table>
             </div>
+            {{ $awards->links() }}
+        @else
             <p class="text-muted">No awards found. <a href="{{ route('admin.company.awards.create') }}">Create one</a></p>
+        @endif
     </div>
 </div>
 @endsection
