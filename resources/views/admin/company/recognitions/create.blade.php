@@ -39,7 +39,7 @@
             <!-- Form Buttons -->
             <div class="mt-3">                
                 <button type="submit" class="btn btn-primary">Create Recognition</button>
-                <button type="button" class="btn btn-secondary">Cancel</button>
+                <a href="{{ route('admin.company.recognitions.index') }}" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
     </div>
