@@ -16,66 +16,73 @@
         </div>
     </div>
     <div class="card-body">
-        
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @forelse ($categories as $category)
             <div class="accordion" id="faqAccordion">
-                
                 <div class="accordion-item">
-                    <h2 class="accordion-header" id="heading">
-                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse" aria-expanded="" aria-controls="collapse">
+                    <h2 class="accordion-header" id="heading{{ $category->id }}">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ $category->id }}" aria-expanded="false" aria-controls="collapse{{ $category->id }}">
                             <div class="d-flex justify-content-between align-items-center w-100 me-3">
-                                <span></span>
+                                <span>{{ $category->name }}</span>
                                 <div>
-                                    <button class="btn btn-sm btn-info me-1 edit-category" data-id="" data-name="" data-slug="" data-bs-toggle="modal" data-bs-target="#editCategoryModal">
+                                    <button class="btn btn-sm btn-info me-1 edit-category" data-id="{{ $category->id }}" data-name="{{ $category->name }}" data-slug="{{ $category->slug }}" data-bs-toggle="modal" data-bs-target="#editCategoryModal">
                                         <i class="fas fa-edit"></i> Edit
                                     </button>
-                                    <button class="btn btn-sm btn-danger delete-category" data-id="" data-name="">
+                                    <button class="btn btn-sm btn-danger delete-category" data-id="{{ $category->id }}" data-name="{{ $category->name }}">
                                         <i class="fas fa-trash"></i> Delete
                                     </button>
                                 </div>
                             </div>
                         </button>
                     </h2>
-                    <div id="collapse" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div id="collapse{{ $category->id }}" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                         <div class="accordion-body">
-                           
+                            @forelse ($category->questions as $question)
                                 <div class="list-group">
-                                    
                                     <div class="list-group-item">
                                         <div class="d-flex justify-content-between align-items-start">
                                             <div class="flex-grow-1">
-                                                <h6 class="mb-2"></h6>
-                                                <div class="answer-text"></div>
+                                                <h6 class="mb-2">{{ $question->question }}</h6>
+                                                <div class="answer-text">{!! $question->answer !!}</div>
                                             </div>
                                             <div class="ms-3">
-                                                <button class="btn btn-sm btn-info edit-question" data-id="" data-category-id="" data-question="" data-answer=""
-                                                        data-bs-toggle="modal" 
-                                                        data-bs-target="#editQuestionModal">
+                                                <button class="btn btn-sm btn-info edit-question"
+                                                    data-id="{{ $question->id }}"
+                                                    data-category-id="{{ $question->category_id }}"
+                                                    data-question="{{ $question->question }}"
+                                                    data-answer="{{ $question->answer }}"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#editQuestionModal">
                                                     <i class="fas fa-edit"></i>
                                                 </button>
-                                                <button class="btn btn-sm btn-danger delete-question mt-1" data-id="" data-question="">
+                                                <button class="btn btn-sm btn-danger delete-question mt-1" data-id="{{ $question->id }}" data-question="{{ $question->question }}">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </div>
                                         </div>
                                     </div>
-                                    
                                 </div>
-                            
+                            @empty
                                 <p class="text-muted">No questions in this category yet.</p>
-                            
+                            @endforelse
                         </div>
                     </div>
                 </div>
-                
             </div>
-        
+        @empty
             <div class="text-center py-4">
                 <p class="text-muted mb-3">No FAQ categories found.</p>
                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
                     Create First Category
                 </button>
             </div>
-        
+        @endforelse
     </div>
 </div>
 
@@ -83,7 +90,7 @@
 <div class="modal fade" id="addCategoryModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <form action="" method="POST">
+            <form action="{{ route('admin.faq.categories.store') }}" method="POST">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title">Add FAQ Category</h5>
@@ -92,7 +99,10 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label for="category_name" class="form-label required">Category Name</label>
-                        <input type="text" name="name" id="category_name" class="form-control" required>
+                        <input type="text" name="name" id="category_name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" required>
+                        @error('name')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                     <div class="mb-3">
                         <label for="category_slug" class="form-label">Slug</label>
@@ -144,7 +154,7 @@
 <div class="modal fade" id="addQuestionModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
-            <form action="" method="POST">
+            <form action="{{ route('admin.faq.questions.store') }}" method="POST">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title">Add FAQ Question</h5>
@@ -153,20 +163,29 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label for="question_category_id" class="form-label required">Category</label>
-                        <select name="category_id" id="question_category_id" class="form-control" required>
+                        <select name="category_id" id="question_category_id" class="form-control @error('category_id') is-invalid @enderror" required>
                             <option value="">Select Category</option>
-                            
-                                <option value=""></option>
-                            
+                            @foreach ($categories as $cat)
+                                <option value="{{ $cat->id }}" {{ old('category_id') == $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
+                            @endforeach
                         </select>
+                        @error('category_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                     <div class="mb-3">
                         <label for="question_text" class="form-label required">Question</label>
-                        <input type="text" name="question" id="question_text" class="form-control" required>
+                        <input type="text" name="question" id="question_text" class="form-control @error('question') is-invalid @enderror" value="{{ old('question') }}" required>
+                        @error('question')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                     <div class="mb-3">
                         <label for="answer_text" class="form-label required">Answer</label>
-                        <textarea name="answer" id="answer_text" class="form-control ckeditor" rows="5" required></textarea>
+                        <textarea name="answer" id="answer_text" class="form-control ckeditor" rows="5" required>{{ old('answer') }}</textarea>
+                        @error('answer')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -194,9 +213,9 @@
                         <label for="edit_question_category_id" class="form-label required">Category</label>
                         <select name="category_id" id="edit_question_category_id" class="form-control" required>
                             <option value="">Select Category</option>
-                            
-                                <option value=""></option>
-                            
+                            @foreach ($categories as $cat)
+                                <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                            @endforeach
                         </select>
                     </div>
                     <div class="mb-3">

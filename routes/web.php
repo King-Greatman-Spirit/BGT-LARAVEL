@@ -166,7 +166,13 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::delete('/gallery/{gallery_item}', [\App\Http\Controllers\Admin\Gallery\GalleryController::class, 'destroy'])->name('gallery.destroy');
 
     // FAQ
-    Route::get('/faq', function () { return view('admin.faq.index'); })->name('faq.index');
+    Route::get('/faq', [\App\Http\Controllers\Admin\Faq\FaqCategoryController::class, 'index'])->name('faq.index');
+    Route::post('/faq/categories', [\App\Http\Controllers\Admin\Faq\FaqCategoryController::class, 'store'])->name('faq.categories.store');
+    Route::put('/faq/categories/{faq_category}', [\App\Http\Controllers\Admin\Faq\FaqCategoryController::class, 'update'])->name('faq.categories.update');
+    Route::delete('/faq/categories/{faq_category}', [\App\Http\Controllers\Admin\Faq\FaqCategoryController::class, 'destroy'])->name('faq.categories.destroy');
+    Route::post('/faq/questions', [\App\Http\Controllers\Admin\Faq\FaqQuestionController::class, 'store'])->name('faq.questions.store');
+    Route::put('/faq/questions/{faq_question}', [\App\Http\Controllers\Admin\Faq\FaqQuestionController::class, 'update'])->name('faq.questions.update');
+    Route::delete('/faq/questions/{faq_question}', [\App\Http\Controllers\Admin\Faq\FaqQuestionController::class, 'destroy'])->name('faq.questions.destroy');
 
     // Leads
     Route::get('/leads', function () { return view('admin.leads.index'); })->name('leads.index');
