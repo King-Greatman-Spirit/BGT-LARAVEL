@@ -92,7 +92,9 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/dashboard', function () { return view('admin.dashboard'); })->name('dashboard');
 
     // Company
-    Route::get('/company/settings', function () { return view('admin.company.settings'); })->name('company.settings');
+    Route::get('/company/settings', [\App\Http\Controllers\Admin\Company\CompanySettingsController::class, 'edit'])->name('company.settings');
+    Route::post('/company/settings', [\App\Http\Controllers\Admin\Company\CompanySettingsController::class, 'updateDetails'])->name('company.settings.update');
+    Route::post('/company/settings/profiles', [\App\Http\Controllers\Admin\Company\CompanySettingsController::class, 'updateProfiles'])->name('company.settings.profiles');
     Route::get('/company/awards', [\App\Http\Controllers\Admin\Company\AwardController::class, 'index'])->name('company.awards.index');
     Route::get('/company/awards/create', [\App\Http\Controllers\Admin\Company\AwardController::class, 'create'])->name('company.awards.create');
     Route::post('/company/awards', [\App\Http\Controllers\Admin\Company\AwardController::class, 'store'])->name('company.awards.store');
