@@ -1,6 +1,6 @@
 @extends('public.layouts.base')
 
-@section('content')
+@section('content')background-color
 
 <div class="page">
 
@@ -111,7 +111,7 @@
 
 <section
   class="section parallax-container bg-gray-dark" data-parallax-img="{{ asset('images/parallax-2.jpg') }}"
-  style="background-color: #fff; border: 20px solid #00005b; border-radius: 40px; color: black;">
+  style="background-color: #fff; border: 7px solid #00005b; border-radius: 40px; color: black;margin-left: 9px;margin-right: 9px;">
   <div class="parallax-content">
     <div class="section-lg text-center">
       <div class="container">
