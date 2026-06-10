@@ -7,6 +7,7 @@
     <div class="card-header">
         <h3 class="card-title">Blog Posts</h3>
         <a href="{{ route('admin.cms.blog.create') }}" class="btn btn-primary float-end">Add New Post</a>
+        <a href="{{ route('admin.cms.blog.create') }}" class="btn btn-primary float-end">Add New Post</a>
     </div>
     <div class="card-body">
         @if(session('success'))
