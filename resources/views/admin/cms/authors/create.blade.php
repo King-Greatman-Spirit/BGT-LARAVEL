@@ -8,44 +8,63 @@
         <h3 class="card-title">Create Author</h3>
     </div>
     <div class="card-body">
-        <form action="#" method="POST" enctype="multipart/formdata">
+        @if($errors->any())
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('admin.cms.authors.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
 
             <div class="row">
-                <!-- Author Name -->
                 <div class="col-md-6 mb-3">
                     <label for="name" class="form-label required">Author Name</label>
-                    <input type="text" name="name" id="name" class="form-control" placeholder="Enter author name" required>
+                    <input type="text" name="name" id="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" placeholder="Enter author name" required>
+                    @error('name')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
 
-                <!-- Link to User Account -->
                 <div class="col-md-6 mb-3">
                     <label for="user_id" class="form-label">Link to User Account</label>
-                    <select name="user_id" id="user_id" class="form-control">
+                    <select name="user_id" id="user_id" class="form-control @error('user_id') is-invalid @enderror">
                         <option value="">Select a user (Optional)</option>
-                        <option value="1">John Doe (john@example.com)</option>
+                        @foreach($users as $id => $email)
+                            <option value="{{ $id }}" {{ old('user_id') == $id ? 'selected' : '' }}>{{ $email }}</option>
+                        @endforeach
                     </select>
                     <small class="text-muted">Link this author to an existing user account</small>
+                    @error('user_id')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
 
-                <!-- Biography -->
                 <div class="col-12 mb-3">
                     <label for="bio" class="form-label">Biography</label>
-                    <textarea name="bio" id="bio" class="form-control ckeditor" rows="6" placeholder="Enter author biography..."></textarea>
+                    <textarea name="bio" id="bio" class="form-control @error('bio') is-invalid @enderror" rows="6" placeholder="Enter author biography...">{{ old('bio') }}</textarea>
+                    @error('bio')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                 </div>
 
-                <!-- Author Avatar/Photo -->
                 <div class="col-12 mb-3">
                     <label for="image" class="form-label">Author Avatar / Photo</label>
-                    <input type="file" name="image" id="image" class="form-control" accept="image/*">
-                    
-                    <!-- Image Preview -->
+                    <input type="file" name="image" id="image" class="form-control @error('image') is-invalid @enderror" accept="image/*">
+                    <small class="text-muted">Max size: 2MB, square recommended</small>
+                    @error('image')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                     <div id="imagePreview" class="mt-2" style="display: none;">
                         <img id="previewImg" src="#" alt="Preview" style="max-width: 150px; max-height: 150px; border-radius: 50%;">
                     </div>
                 </div>
             </div>
 
-            <!-- Form Buttons -->
             <div class="mt-3">
                 <button type="submit" class="btn btn-primary">Create Author</button>
                 <a href="{{ route('admin.cms.authors.index') }}" class="btn btn-secondary">Cancel</a>
@@ -56,20 +75,16 @@
 @endsection
 
 @push('scripts')
-<script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
 <script>
-    classEditor.create(document.querySelector('#bio')).catch(error => {
-        console.error(error);
-    });
-
-    // Image preview
-    document.getElementById('image').addEventListener('change', functon(e) {
+    document.getElementById('image').addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (file) {
             const reader = new FileReader();
             reader.onload = function(e) {
-                document.getElementById('imagePreview')style.display = 'block';
-                document.getElementById('previewImg').src = e.target.result;
+                const preview = document.getElementById('imagePreview');
+                const img = document.getElementById('previewImg');
+                img.src = e.target.result;
+                preview.style.display = 'block';
             }
             reader.readAsDataURL(file);
         }

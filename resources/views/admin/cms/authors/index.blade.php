@@ -6,9 +6,64 @@
 <div class="card mb-4">
     <div class="card-header">
         <h3 class="card-title">Authors</h3>
+        <a href="{{ route('admin.cms.authors.create') }}" class="btn btn-primary float-end">Add New Author</a>
     </div>
     <div class="card-body">
-        <p class="text-muted">Content coming soon.</p>
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        @if($authors->count())
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Avatar</th>
+                            <th>Name</th>
+                            <th>Articles</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($authors as $author)
+                        <tr>
+                            <td>
+                                @if($author->image)
+                                    <img src="{{ asset('storage/' . $author->image) }}"
+                                         alt="{{ $author->name }}"
+                                         width="50" height="50"
+                                         style="object-fit: cover; border-radius: 50%;">
+                                @else
+                                    <span class="text-muted">No photo</span>
+                                @endif
+                            </td>
+                            <td>{{ $author->name }}</td>
+                            <td>{{ $author->articles_count }}</td>
+                            <td>
+                                <a href="{{ route('admin.cms.authors.edit', $author) }}"
+                                   class="btn btn-sm btn-info">Edit</a>
+                                <form action="{{ route('admin.cms.authors.destroy', $author) }}"
+                                      method="POST"
+                                      style="display: inline-block;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            {{ $authors->links() }}
+        @else
+            <p class="text-muted">No authors found. <a href="{{ route('admin.cms.authors.create') }}">Create one</a></p>
+        @endif
     </div>
 </div>
 @endsection

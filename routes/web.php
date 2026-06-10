@@ -144,12 +144,18 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::delete('/services/{service}', [\App\Http\Controllers\Admin\Service\ServiceController::class, 'destroy'])->name('services.destroy');
 
     // CMS
-    Route::get('/cms/authors', function () { return view('admin.cms.authors.index'); })->name('cms.authors.index');
-    Route::get('/cms/authors/create', function () { return view('admin.cms.authors.create'); })->name('cms.authors.create');
-    Route::get('/cms/authors/{author}/edit', function () { return view('admin.cms.authors.edit'); })->name('cms.authors.edit');
-    Route::get('/cms/blog', function () { return view('admin.cms.blog.index'); })->name('cms.blog.index');
-    Route::get('/cms/blog/create', function () { return view('admin.cms.blog.create'); })->name('cms.blog.create');
-    Route::get('/cms/blog/{post}/edit', function () { return view('admin.cms.blog.edit'); })->name('cms.blog.edit');
+    Route::get('/cms/authors', [\App\Http\Controllers\Admin\Cms\AuthorController::class, 'index'])->name('cms.authors.index');
+    Route::get('/cms/authors/create', [\App\Http\Controllers\Admin\Cms\AuthorController::class, 'create'])->name('cms.authors.create');
+    Route::post('/cms/authors', [\App\Http\Controllers\Admin\Cms\AuthorController::class, 'store'])->name('cms.authors.store');
+    Route::get('/cms/authors/{author}/edit', [\App\Http\Controllers\Admin\Cms\AuthorController::class, 'edit'])->name('cms.authors.edit');
+    Route::put('/cms/authors/{author}', [\App\Http\Controllers\Admin\Cms\AuthorController::class, 'update'])->name('cms.authors.update');
+    Route::delete('/cms/authors/{author}', [\App\Http\Controllers\Admin\Cms\AuthorController::class, 'destroy'])->name('cms.authors.destroy');
+    Route::get('/cms/blog', [\App\Http\Controllers\Admin\Cms\ArticleController::class, 'index'])->name('cms.blog.index');
+    Route::get('/cms/blog/create', [\App\Http\Controllers\Admin\Cms\ArticleController::class, 'create'])->name('cms.blog.create');
+    Route::post('/cms/blog', [\App\Http\Controllers\Admin\Cms\ArticleController::class, 'store'])->name('cms.blog.store');
+    Route::get('/cms/blog/{post}/edit', [\App\Http\Controllers\Admin\Cms\ArticleController::class, 'edit'])->name('cms.blog.edit');
+    Route::put('/cms/blog/{post}', [\App\Http\Controllers\Admin\Cms\ArticleController::class, 'update'])->name('cms.blog.update');
+    Route::delete('/cms/blog/{post}', [\App\Http\Controllers\Admin\Cms\ArticleController::class, 'destroy'])->name('cms.blog.destroy');
 
     // Gallery
     Route::get('/gallery', function () { return view('admin.gallery.index'); })->name('gallery.index');
