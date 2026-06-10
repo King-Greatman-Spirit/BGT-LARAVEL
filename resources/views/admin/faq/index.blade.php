@@ -23,8 +23,8 @@
             </div>
         @endif
 
-        @forelse ($categories as $category)
-            <div class="accordion" id="faqAccordion">
+        <div class="accordion" id="faqAccordion">
+            @forelse ($categories as $category)
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="heading{{ $category->id }}">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ $category->id }}" aria-expanded="false" aria-controls="collapse{{ $category->id }}">
@@ -59,11 +59,15 @@
                                                     data-answer="{{ $question->answer }}"
                                                     data-bs-toggle="modal"
                                                     data-bs-target="#editQuestionModal">
-                                                    <i class="fas fa-edit"></i>
+                                                    <i class="fas fa-edit"></i> edit
                                                 </button>
-                                                <button class="btn btn-sm btn-danger delete-question mt-1" data-id="{{ $question->id }}" data-question="{{ $question->question }}">
-                                                    <i class="fas fa-trash"></i>
-                                                </button>
+                                                <form action="{{ route('admin.faq.questions.destroy', $question->id) }}" method="POST" class="btn btn-sm btn-danger delete-question mt-1" data-id="{{ $question->id }}" data-question="{{ $question->question }}" >
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this question?')">
+                                                        <i class="fas fa-trash"></i> delete
+                                                    </button>
+                                                </form>
                                             </div>
                                         </div>
                                     </div>
@@ -74,15 +78,15 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        @empty
-            <div class="text-center py-4">
-                <p class="text-muted mb-3">No FAQ categories found.</p>
-                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
-                    Create First Category
-                </button>
-            </div>
-        @endforelse
+            @empty
+                <div class="text-center py-4">
+                    <p class="text-muted mb-3">No FAQ categories found.</p>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                        Create First Category
+                    </button>
+                </div>
+            @endforelse
+        </div>
     </div>
 </div>
 
@@ -336,6 +340,7 @@
         
         $('#edit_question_category_id').val(categoryId);
         $('#edit_question_text').val(question);
+        $('#edit_answer_text').val(answer);
         
         if (editAnswerEditor) {
             editAnswerEditor.setData(answer);
