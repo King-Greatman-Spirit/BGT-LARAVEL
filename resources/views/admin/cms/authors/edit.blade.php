@@ -58,7 +58,7 @@
 
             <div class="mt-3">
                 <button type="submit" class="btn btn-primary">Update Author</button>
-                <button type="button" class="btn btn-secondary">Cancel</button>
+                <a href="{{ route('admin.cms.authors.index') }}" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
     </div>
