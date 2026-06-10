@@ -158,9 +158,12 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::delete('/cms/blog/{post}', [\App\Http\Controllers\Admin\Cms\ArticleController::class, 'destroy'])->name('cms.blog.destroy');
 
     // Gallery
-    Route::get('/gallery', function () { return view('admin.gallery.index'); })->name('gallery.index');
-    Route::get('/gallery/create', function () { return view('admin.gallery.create'); })->name('gallery.create');
-    Route::get('/gallery/{image}/edit', function () { return view('admin.gallery.edit'); })->name('gallery.edit');
+    Route::get('/gallery', [\App\Http\Controllers\Admin\Gallery\GalleryController::class, 'index'])->name('gallery.index');
+    Route::get('/gallery/create', [\App\Http\Controllers\Admin\Gallery\GalleryController::class, 'create'])->name('gallery.create');
+    Route::post('/gallery', [\App\Http\Controllers\Admin\Gallery\GalleryController::class, 'store'])->name('gallery.store');
+    Route::get('/gallery/{gallery_item}/edit', [\App\Http\Controllers\Admin\Gallery\GalleryController::class, 'edit'])->name('gallery.edit');
+    Route::put('/gallery/{gallery_item}', [\App\Http\Controllers\Admin\Gallery\GalleryController::class, 'update'])->name('gallery.update');
+    Route::delete('/gallery/{gallery_item}', [\App\Http\Controllers\Admin\Gallery\GalleryController::class, 'destroy'])->name('gallery.destroy');
 
     // FAQ
     Route::get('/faq', function () { return view('admin.faq.index'); })->name('faq.index');

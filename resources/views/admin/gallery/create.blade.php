@@ -8,7 +8,7 @@
         <h3 class="card-title">Add Gallery Image</h3>
     </div>
     <div class="card-body">
-        <form action="#" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('admin.gallery.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             
             <div class="row">
@@ -28,7 +28,7 @@
                         <option value="">Select Event Type</option>
                         <option value="Conference" {{ old('event_type') == 'Conference' ? 'selected' : '' }}>Conference</option>
                         <option value="Site Visit" {{ old('event_type') == 'Site Visit' ? 'selected' : '' }}>Site Visit</option>
-                        <option value="Base Visit" {{ old('event_type') == 'Base Visit' ? 'selected' : '' }}>Base Visit</option>
+                        <option value="BaseVisit" {{ old('event_type') == 'BaseVisit' ? 'selected' : '' }}>Base Visit</option>
                         <option value="HandShakes" {{ old('event_type') == 'HandShakes' ? 'selected' : '' }}>HandShakes</option>
                     </select>
                     @error('event_type')
@@ -38,9 +38,9 @@
 
                 <!-- Event Date -->
                 <div class="col-md-6 mb-3">
-                    <label for="event_date" class="form-label required">Event Date</label>
-                    <input type="date" name="event_date" id="event_date" class="form-control @error('event_date') is-invalid @enderror" value="{{ old('event_date') }}" required>
-                    @error('event_date')
+                    <label for="date" class="form-label required">Event Date</label>
+                    <input type="date" name="date" id="date" class="form-control @error('date') is-invalid @enderror" value="{{ old('date') }}" required>
+                    @error('date')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
@@ -64,7 +64,7 @@
             <!-- Form Buttons -->
             <div class="mt-3">
                 <button type="submit" class="btn btn-primary">Upload Image</button>
-                <a href="#" class="btn btn-secondary">Cancel</a>
+                <a href="{{ route('admin.gallery.index') }}" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
     </div>

@@ -8,7 +8,7 @@
         <h3 class="card-title">Edit Gallery Image</h3>
     </div>
     <div class="card-body">
-        <form action="#" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('admin.gallery.update', $galleryItem) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             
@@ -16,7 +16,7 @@
                 <!-- Image Title -->
                 <div class="col-md-6 mb-3">
                     <label for="title" class="form-label required">Image Title</label>
-                    <input type="text" name="title" id="title" class="form-control @error('title') is-invalid @enderror" value="" placeholder="Enter image title" required>
+                    <input type="text" name="title" id="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title', $galleryItem->title) }}" placeholder="Enter image title" required>
                     @error('title')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
@@ -27,10 +27,10 @@
                     <label for="event_type" class="form-label required">Event Type</label>
                     <select name="event_type" id="event_type" class="form-control @error('event_type') is-invalid @enderror" required>
                         <option value="">Select Event Type</option>
-                        <option value="Conference" >Conference</option>
-                        <option value="Site Visit" >Site Visit</option>
-                        <option value="Base Visit" >Base Visit</option>
-                        <option value="HandShakes" >HandShakes</option>
+                        <option value="Conference" {{ old('event_type', $galleryItem->event_type) == 'Conference' ? 'selected' : '' }}>Conference</option>
+                        <option value="Site Visit" {{ old('event_type', $galleryItem->event_type) == 'Site Visit' ? 'selected' : '' }}>Site Visit</option>
+                        <option value="BaseVisit" {{ old('event_type', $galleryItem->event_type) == 'BaseVisit' ? 'selected' : '' }}>Base Visit</option>
+                        <option value="HandShakes" {{ old('event_type', $galleryItem->event_type) == 'HandShakes' ? 'selected' : '' }}>HandShakes</option>
                     </select>
                     @error('event_type')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -39,9 +39,9 @@
 
                 <!-- Event Date -->
                 <div class="col-md-6 mb-3">
-                    <label for="event_date" class="form-label required">Event Date</label>
-                    <input type="date" name="event_date" id="event_date" class="form-control @error('event_date') is-invalid @enderror" value="" required>
-                    @error('event_date')
+                    <label for="date" class="form-label required">Event Date</label>
+                    <input type="date" name="date" id="date" class="form-control @error('date') is-invalid @enderror" value="{{ old('date', $galleryItem->date->format('Y-m-d')) }}" required>
+                    @error('date')
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
@@ -50,14 +50,13 @@
                 <div class="col-md-6 mb-3">
                     <label for="image" class="form-label">Gallery Photo</label>
                     
-                    <!-- Current Image Display -->
-                    
+                    @if ($galleryItem->image)
                         <div class="mb-2">
-                            <img src="#" alt="Current Gallery Image" style="max-width: 200px; max-height: 150px; border-radius: 8px; border: 2px solid #ddd;">
+                            <img src="{{ Storage::url($galleryItem->image) }}" alt="{{ $galleryItem->title }}" style="max-width: 200px; max-height: 150px; border-radius: 8px; border: 2px solid #ddd;">
                             <br>
                             <small class="text-muted">Current image</small>
                         </div>
-                    
+                    @endif
                     
                     <input type="file" name="image" id="image" class="form-control @error('image') is-invalid @enderror" accept="image/jpeg,image/png,image/jpg,image/webp">
                     <small class="text-muted">Leave empty to keep current image. Max size: 4MB. Allowed formats: JPG, PNG, WEBP</small>
