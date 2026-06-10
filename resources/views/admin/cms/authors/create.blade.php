@@ -23,8 +23,6 @@
                     <select name="user_id" id="user_id" class="form-control">
                         <option value="">Select a user (Optional)</option>
                         <option value="1">John Doe (john@example.com)</option>
-                        <option value="2">Jane Smith (jane@example.com)</option>
-                        <option value="3">Mike Johnson (mike@example.com)</option>
                     </select>
                     <small class="text-muted">Link this author to an existing user account</small>
                 </div>
@@ -32,7 +30,7 @@
                 <!-- Biography -->
                 <div class="col-12 mb-3">
                     <label for="bio" class="form-label">Biography</label>
-                    <textarea name="bio" id="bio" class="form-control ckeditor" rows="6" placeholder="Enter author biography"></textarea>
+                    <textarea name="bio" id="bio" class="form-control ckeditor" rows="6" placeholder="Enter author biography..."></textarea>
                 </div>
 
                 <!-- Author Avatar/Photo -->

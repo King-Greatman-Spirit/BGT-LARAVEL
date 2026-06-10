@@ -16,7 +16,7 @@
                 <!-- Author Name -->
                 <div class="col-md-6 mb-3">
                     <label for="name" class="form-label required">Author Name</label>
-                    <input type="text" name="name" id="name" class="form-control" value="John Doe" required>   
+                    <input type="text" name="name" id="name" class="form-control" placeholder="John Doe" required>   
                 </div>
 
                 <!-- Link to User Account -->
@@ -25,15 +25,13 @@
                     <select name="user_id" id="user_id" class="form-control">
                         <option value="">Select User (Optional)</option>
                         <option value="1" selected>John Doe (john@example.com)</option>
-                        <option value="2">Jane Smith (jane@example.com)</option>
-                        <option value="3">Mike Johnson (mike@example.com)</option>
                     </select>
                 </div>
 
                 <!-- Biography -->
                 <div class="col-12 mb-3">
                     <label for="bio" class="form-label">Biography</label>
-                    <textarea name="bio" id="bio" class="form-control ckeditor" rows="6">John Doe is a seasoned writer with over 10 years of experience in technology and business journalism.</textarea>
+                    <textarea name="bio" id="bio" class="form-control ckeditor" rows="6" placeholder="Enter author biography..."></textarea>
                 </div>
 
                 <!-- Author Avatar/Photo -->
