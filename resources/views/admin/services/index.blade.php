@@ -6,9 +6,64 @@
 <div class="card mb-4">
     <div class="card-header">
         <h3 class="card-title">Services</h3>
+        <a href="{{ route('admin.services.create') }}" class="btn btn-primary float-end">Add New Service</a>
     </div>
     <div class="card-body">
-        <p class="text-muted">Content coming soon.</p>
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        @if($services->count())
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Process Steps</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($services as $service)
+                        <tr>
+                            <td>
+                                @if($service->image)
+                                    <img src="{{ asset('storage/' . $service->image) }}"
+                                         alt="{{ $service->name }}"
+                                         width="50" height="50"
+                                         style="object-fit: cover; border-radius: 8px;">
+                                @else
+                                    <span class="text-muted">No image</span>
+                                @endif
+                            </td>
+                            <td>{{ $service->name }}</td>
+                            <td>{{ $service->processes_count }}</td>
+                            <td>
+                                <a href="{{ route('admin.services.edit', $service) }}"
+                                   class="btn btn-sm btn-info">Edit</a>
+                                <form action="{{ route('admin.services.destroy', $service) }}"
+                                      method="POST"
+                                      style="display: inline-block;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            {{ $services->links() }}
+        @else
+            <p class="text-muted">No services found. <a href="{{ route('admin.services.create') }}">Create one</a></p>
+        @endif
     </div>
 </div>
 @endsection

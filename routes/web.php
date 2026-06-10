@@ -107,23 +107,39 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::delete('/company/recognitions/{recognition}', [\App\Http\Controllers\Admin\Company\RecognitionController::class, 'destroy'])->name('company.recognitions.destroy');
 
     // Projects
-    Route::get('/projects', function () { return view('admin.projects.index'); })->name('projects.index');
-    Route::get('/projects/create', function () { return view('admin.projects.create'); })->name('projects.create');
-    Route::get('/projects/{project}/edit', function () { return view('admin.projects.edit'); })->name('projects.edit');
-    Route::get('/projects/clients', function () { return view('admin.projects.clients.index'); })->name('projects.clients.index');
-    Route::get('/projects/clients/create', function () { return view('admin.projects.clients.create'); })->name('projects.clients.create');
-    Route::get('/projects/clients/{client}/edit', function () { return view('admin.projects.clients.edit'); })->name('projects.clients.edit');
-    Route::get('/projects/partners', function () { return view('admin.projects.partners.index'); })->name('projects.partners.index');
-    Route::get('/projects/partners/create', function () { return view('admin.projects.partners.create'); })->name('projects.partners.create');
-    Route::get('/projects/partners/{partner}/edit', function () { return view('admin.projects.partners.edit'); })->name('projects.partners.edit');
-    Route::get('/projects/testimonials', function () { return view('admin.projects.testimonials.index'); })->name('projects.testimonials.index');
-    Route::get('/projects/testimonials/create', function () { return view('admin.projects.testimonials.create'); })->name('projects.testimonials.create');
-    Route::get('/projects/testimonials/{testimonial}/edit', function () { return view('admin.projects.testimonials.edit'); })->name('projects.testimonials.edit');
+    Route::get('/projects', [\App\Http\Controllers\Admin\Project\ProjectController::class, 'index'])->name('projects.index');
+    Route::get('/projects/create', [\App\Http\Controllers\Admin\Project\ProjectController::class, 'create'])->name('projects.create');
+    Route::post('/projects', [\App\Http\Controllers\Admin\Project\ProjectController::class, 'store'])->name('projects.store');
+    Route::get('/projects/{project}/edit', [\App\Http\Controllers\Admin\Project\ProjectController::class, 'edit'])->name('projects.edit');
+    Route::put('/projects/{project}', [\App\Http\Controllers\Admin\Project\ProjectController::class, 'update'])->name('projects.update');
+    Route::delete('/projects/{project}', [\App\Http\Controllers\Admin\Project\ProjectController::class, 'destroy'])->name('projects.destroy');
+    Route::delete('/projects/images/{image}', [\App\Http\Controllers\Admin\Project\ProjectController::class, 'destroyImage'])->name('projects.images.destroy');
+    Route::get('/projects/clients', [\App\Http\Controllers\Admin\Project\ClientController::class, 'index'])->name('projects.clients.index');
+    Route::get('/projects/clients/create', [\App\Http\Controllers\Admin\Project\ClientController::class, 'create'])->name('projects.clients.create');
+    Route::post('/projects/clients', [\App\Http\Controllers\Admin\Project\ClientController::class, 'store'])->name('projects.clients.store');
+    Route::get('/projects/clients/{client}/edit', [\App\Http\Controllers\Admin\Project\ClientController::class, 'edit'])->name('projects.clients.edit');
+    Route::put('/projects/clients/{client}', [\App\Http\Controllers\Admin\Project\ClientController::class, 'update'])->name('projects.clients.update');
+    Route::delete('/projects/clients/{client}', [\App\Http\Controllers\Admin\Project\ClientController::class, 'destroy'])->name('projects.clients.destroy');
+    Route::get('/projects/partners', [\App\Http\Controllers\Admin\Project\PartnerController::class, 'index'])->name('projects.partners.index');
+    Route::get('/projects/partners/create', [\App\Http\Controllers\Admin\Project\PartnerController::class, 'create'])->name('projects.partners.create');
+    Route::post('/projects/partners', [\App\Http\Controllers\Admin\Project\PartnerController::class, 'store'])->name('projects.partners.store');
+    Route::get('/projects/partners/{partner}/edit', [\App\Http\Controllers\Admin\Project\PartnerController::class, 'edit'])->name('projects.partners.edit');
+    Route::put('/projects/partners/{partner}', [\App\Http\Controllers\Admin\Project\PartnerController::class, 'update'])->name('projects.partners.update');
+    Route::delete('/projects/partners/{partner}', [\App\Http\Controllers\Admin\Project\PartnerController::class, 'destroy'])->name('projects.partners.destroy');
+    Route::get('/projects/testimonials', [\App\Http\Controllers\Admin\Project\TestimonialController::class, 'index'])->name('projects.testimonials.index');
+    Route::get('/projects/testimonials/create', [\App\Http\Controllers\Admin\Project\TestimonialController::class, 'create'])->name('projects.testimonials.create');
+    Route::post('/projects/testimonials', [\App\Http\Controllers\Admin\Project\TestimonialController::class, 'store'])->name('projects.testimonials.store');
+    Route::get('/projects/testimonials/{testimonial}/edit', [\App\Http\Controllers\Admin\Project\TestimonialController::class, 'edit'])->name('projects.testimonials.edit');
+    Route::put('/projects/testimonials/{testimonial}', [\App\Http\Controllers\Admin\Project\TestimonialController::class, 'update'])->name('projects.testimonials.update');
+    Route::delete('/projects/testimonials/{testimonial}', [\App\Http\Controllers\Admin\Project\TestimonialController::class, 'destroy'])->name('projects.testimonials.destroy');
 
     // Services
-    Route::get('/services', function () { return view('admin.services.index'); })->name('services.index');
-    Route::get('/services/create', function () { return view('admin.services.create'); })->name('services.create');
-    Route::get('/services/{service}/edit', function () { return view('admin.services.edit'); })->name('services.edit');
+    Route::get('/services', [\App\Http\Controllers\Admin\Service\ServiceController::class, 'index'])->name('services.index');
+    Route::get('/services/create', [\App\Http\Controllers\Admin\Service\ServiceController::class, 'create'])->name('services.create');
+    Route::post('/services', [\App\Http\Controllers\Admin\Service\ServiceController::class, 'store'])->name('services.store');
+    Route::get('/services/{service}/edit', [\App\Http\Controllers\Admin\Service\ServiceController::class, 'edit'])->name('services.edit');
+    Route::put('/services/{service}', [\App\Http\Controllers\Admin\Service\ServiceController::class, 'update'])->name('services.update');
+    Route::delete('/services/{service}', [\App\Http\Controllers\Admin\Service\ServiceController::class, 'destroy'])->name('services.destroy');
 
     // CMS
     Route::get('/cms/authors', function () { return view('admin.cms.authors.index'); })->name('cms.authors.index');

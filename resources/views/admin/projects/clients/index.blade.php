@@ -6,9 +6,64 @@
 <div class="card mb-4">
     <div class="card-header">
         <h3 class="card-title">Clients</h3>
+        <a href="{{ route('admin.projects.clients.create') }}" class="btn btn-primary float-end">Add New Client</a>
     </div>
     <div class="card-body">
-        <p class="text-muted">Content coming soon.</p>
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        @if($clients->count())
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Logo</th>
+                            <th>Name</th>
+                            <th>Slug</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($clients as $client)
+                        <tr>
+                            <td>
+                                @if($client->logo)
+                                    <img src="{{ asset('storage/' . $client->logo) }}"
+                                         alt="{{ $client->name }}"
+                                         width="50" height="50"
+                                         style="object-fit: cover; border-radius: 8px;">
+                                @else
+                                    <span class="text-muted">No logo</span>
+                                @endif
+                            </td>
+                            <td>{{ $client->name }}</td>
+                            <td>{{ $client->slug }}</td>
+                            <td>
+                                <a href="{{ route('admin.projects.clients.edit', $client) }}"
+                                   class="btn btn-sm btn-info">Edit</a>
+                                <form action="{{ route('admin.projects.clients.destroy', $client) }}"
+                                      method="POST"
+                                      style="display: inline-block;">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit"
+                                            class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Are you sure?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            {{ $clients->links() }}
+        @else
+            <p class="text-muted">No clients found. <a href="{{ route('admin.projects.clients.create') }}">Create one</a></p>
+        @endif
     </div>
 </div>
 @endsection
