@@ -3,6 +3,10 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\PageController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\User\UserController;
+use App\Http\Controllers\LeadController;
+use App\Http\Controllers\Admin\LeadController as AdminLeadController;
+
 
 // Public-facing routes
 Route::get('/', [PageController::class, 'home'])->name('home');
@@ -144,23 +148,30 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::delete('/faq/questions/{faq_question}', [\App\Http\Controllers\Admin\Faq\FaqQuestionController::class, 'destroy'])->name('faq.questions.destroy');
 
     // Leads
-    Route::get('/leads', [\App\Http\Controllers\Admin\Lead\LeadController::class, 'index'])->name('leads.index');
-    Route::get('/leads/{lead}', [\App\Http\Controllers\Admin\Lead\LeadController::class, 'show'])->name('leads.show');
-    Route::patch('/leads/{lead}/status', [\App\Http\Controllers\Admin\Lead\LeadController::class, 'updateStatus'])->name('leads.status');
-    Route::delete('/leads/{lead}', [\App\Http\Controllers\Admin\Lead\LeadController::class, 'destroy'])->name('leads.destroy');
+    Route::get('/leads', function () { return view('admin.leads.index'); })->name('leads.index');
+    Route::get('/leads/{lead}', function () { return view('admin.leads.show'); })->name('leads.show');
 
     // HR
     Route::get('/hr/staff', function () { return view('admin.hr.staff.index'); })->name('hr.staff.index');
     Route::get('/hr/staff/create', function () { return view('admin.hr.staff.create'); })->name('hr.staff.create');
     Route::get('/hr/staff/{staff}/edit', function () { return view('admin.hr.staff.edit'); })->name('hr.staff.edit');
-    Route::get('/hr/managers', function () { return view('admin.hr.managers.index'); })->name('hr.managers.index');
-    Route::get('/hr/managers/create', function () { return view('admin.hr.managers.create'); })->name('hr.managers.create');
-    Route::get('/hr/managers/{manager}/edit', function () { return view('admin.hr.managers.edit'); })->name('hr.managers.edit');
+    Route::resource('/hr/staff', App\Http\Controllers\Admin\HR\StaffController::class)->names('hr.staff');
+    Route::resource('hr/managers', App\Http\Controllers\Admin\HR\ManagerController::class)->names('hr.managers');
 
+
+    
     // Users
-    Route::get('/users', function () { return view('admin.users.index'); })->name('users.index');
-    Route::get('/users/create', function () { return view('admin.users.create'); })->name('users.create');
-    Route::get('/users/{user}/edit', function () { return view('admin.users.edit'); })->name('users.edit');
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+
+    Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
+
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+
+    Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit');
+
+    Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
+
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 });
 
 require __DIR__.'/auth.php';

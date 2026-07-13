@@ -13,6 +13,11 @@ class Manager extends Model
         'first_name',
         'last_name',
         'position',
-        'youtube_url',
     ];
+
+    // Accessor for full name
+    public function getFullNameAttribute()
+    {
+        return $this->first_name . ' ' . $this->last_name;
+    }
 }

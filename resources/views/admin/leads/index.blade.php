@@ -7,6 +7,7 @@
     <div class="card-header">
         <h3 class="card-title">Leads</h3>
     </div>
+
     <div class="card-body">
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -74,7 +75,7 @@
             <div class="text-center py-4">
                 <p class="text-muted mb-3">No leads found.</p>
             </div>
-        @endforelse
+
     </div>
 </div>
 
