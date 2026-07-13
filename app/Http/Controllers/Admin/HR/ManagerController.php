@@ -24,8 +24,7 @@ class ManagerController extends Controller
         $validated = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'position' => 'required|string|max:255',
-            'youtube_url' => 'nullable|url|max:255'
+            'position' => 'required|string|max:255'
         ]);
 
         Manager::create($validated);
@@ -44,8 +43,7 @@ class ManagerController extends Controller
         $validated = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name' => 'required|string|max:255',
-            'position' => 'required|string|max:255',
-            'youtube_url' => 'nullable|url|max:255'
+            'position' => 'required|string|max:255'
         ]);
 
         $manager->update($validated);

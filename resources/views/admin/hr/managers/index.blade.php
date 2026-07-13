@@ -17,7 +17,6 @@
                             <th>#</th>
                             <th>Full Name</th>
                             <th>Position</th>
-                            <th>YouTube Video</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -27,17 +26,6 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $manager->first_name }} {{ $manager->last_name }}</td>
                             <td>{{ $manager->position }}</td>
-                            <td>
-                                @if($manager->youtube_url)
-                                    <a href="{{ $manager->youtube_url }}" 
-                                       target="_blank" 
-                                       class="btn btn-sm btn-danger">
-                                        <i class="fab fa-youtube"></i> Watch Video
-                                    </a>
-                                @else
-                                    <span class="text-muted">No video</span>
-                                @endif
-                            </td>
                             <td>
                                 <a href="{{ route('admin.hr.managers.edit', $manager) }}" 
                                    class="btn btn-sm btn-info">

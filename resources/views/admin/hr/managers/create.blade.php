@@ -38,18 +38,6 @@
                         <div class="invalid-feedback">{{ $message }}</div>
                     @enderror
                 </div>
-
-                <!-- YouTube Video URL -->
-                <div class="col-md-6 mb-3">
-                    <label for="youtube_url" class="form-label">YouTube Video URL</label>
-                    <input type="url" id="youtube_url" name="youtube_url" class="form-control @error('youtube_url') is-invalid @enderror" value="{{ old('youtube_url') }}" placeholder="https://www.youtube.com/watch?v=...">
-                    <small class="text-muted">
-                        Optional: Add a video overview (e.g., an introduction video).
-                    </small>
-                    @error('youtube_url')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                    @enderror
-                </div>
             </div>
             <!-- Form Buttons -->
             <div class="mt-3">
@@ -60,47 +48,3 @@
     </div>
 </div>
 @endsection
-
-@push('scripts')
-<script>
-    // YOUTUBE URL preview functionality
-    document.getElementById('youtube_url').addEventListener('input', function() {
-        const url = this.value.trim();
-        const previewDiv = document.getElementById('youtubePreview');
-        const iframe = document.getElementById('youtubeIframe');
-
-        if (url) {
-            // Extract the video ID from YouTube URL
-            const videoID = extractYouTubeId(url);
-
-            if (videoID) {
-                iframe.src = 'https://www.youtube.com/embed/' + videoID;
-                previewDiv.style.display = 'block';
-            } else {
-                previewDiv.style.display = 'none';
-            }
-        } else {
-            previewDiv.style.display = 'none';
-            iframe.src = '';
-        }
-    });
-
-    // Function to extract YouTube video ID from various URL formats
-    function extractYouTubeId(url) {
-        const patterns = [
-            /(?:youtube\.com\/watch\?v=)([^&]+)/,  // Matches standard YouTube URL
-            /(?:youtu\.be\/)([^?]+)/,             // Matches shortened YouTube URL
-            /(?:youtube\.com\/embed\/)([^?]+)/,    // Matches embedded YouTube URL
-            /(?:youtube\.com\/v\/)([^?]+)/
-        ];
-
-        for (const pattern of patterns) {
-            const match = url.match(pattern);
-            if (match) {
-                return match[1];
-            }
-        }
-        return null; // Return null if no match is found
-    }
-</script>
-@endpush
