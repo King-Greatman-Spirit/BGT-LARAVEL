@@ -194,7 +194,8 @@ Route::delete('/leads/{lead}', [AdminLeadController::class, 'destroy'])->name('l
     Route::get('/hr/staff', function () { return view('admin.hr.staff.index'); })->name('hr.staff.index');
     Route::get('/hr/staff/create', function () { return view('admin.hr.staff.create'); })->name('hr.staff.create');
     Route::get('/hr/staff/{staff}/edit', function () { return view('admin.hr.staff.edit'); })->name('hr.staff.edit');
-Route::resource('hr/managers', App\Http\Controllers\Admin\HR\ManagerController::class)->names('hr.managers');
+    Route::resource('/hr/staff', App\Http\Controllers\Admin\HR\StaffController::class)->names('hr.staff');
+    Route::resource('hr/managers', App\Http\Controllers\Admin\HR\ManagerController::class)->names('hr.managers');
 
 
     
