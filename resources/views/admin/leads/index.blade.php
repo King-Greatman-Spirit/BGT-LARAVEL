@@ -7,13 +7,15 @@
     <div class="card-header">
         <h3 class="card-title">Leads</h3>
     </div>
+
     <div class="card-body">
-        
+
+        @if($leads->count())
             <div class="table-responsive">
-                <table class="table table-bordered" id="leadsTable">
+                <table class="table table-bordered table-hover align-middle">
                     <thead>
                         <tr>
-                            <th>ID</th>
+                            <th>#</th>
                             <th>Full Name</th>
                             <th>Email</th>
                             <th>Phone</th>
@@ -21,51 +23,106 @@
                             <th>Service</th>
                             <th>Status</th>
                             <th>Date</th>
-                            <th>Actions</th>
+                            <th width="180">Actions</th>
                         </tr>
                     </thead>
+
                     <tbody>
-                        
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td>
-                                <select class="form-select form-select-sm status-update" data-id="" style="width: 120px;">
-                                    <option value="new">New</option>
-                                    <option value="contacted">Contacted</option>
-                                    <option value="qualified">Qualified</option>
-                                    <option value="proposal">Proposal Sent</option>
-                                    <option value="negotiation">Negotiation</option>
-                                    <option value="won">Won</option>
-                                    <option value="lost">Lost</option>
-                                </select>
-                            </td>
-                            <td></td>
-                            <td>
-                                <a href="#" 
-                                   class="btn btn-sm btn-info">
-                                    <i class="fas fa-eye"></i> View
-                                </a>
-                                <button class="btn btn-sm btn-danger delete-lead" data-id="" data-name="">
-                                    <i class="fas fa-trash"></i> Delete
-                                </button>
-                            </td>
-                        </tr>
-                        
+                        @foreach($leads as $lead)
+                            <tr>
+                                <td>{{ $lead->id }}</td>
+                                <td>{{ $lead->full_name }}</td>
+                                <td>{{ $lead->email }}</td>
+                                <td>{{ $lead->phone_number }}</td>
+                                <td>{{ $lead->company_name ?? '-' }}</td>
+                                <td>{{ $lead->service_requested ?? '-' }}</td>
+
+                                <td>
+                                    <form action="{{ route('admin.leads.status', $lead) }}" method="POST">
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <select name="status"
+                                                class="form-select form-select-sm"
+                                                onchange="this.form.submit()">
+
+                                            <option value="new" {{ $lead->status == 'new' ? 'selected' : '' }}>New</option>
+
+                                            <option value="contacted" {{ $lead->status == 'contacted' ? 'selected' : '' }}>
+                                                Contacted
+                                            </option>
+
+                                            <option value="qualified" {{ $lead->status == 'qualified' ? 'selected' : '' }}>
+                                                Qualified
+                                            </option>
+
+                                            <option value="proposal" {{ $lead->status == 'proposal' ? 'selected' : '' }}>
+                                                Proposal Sent
+                                            </option>
+
+                                            <option value="negotiation" {{ $lead->status == 'negotiation' ? 'selected' : '' }}>
+                                                Negotiation
+                                            </option>
+
+                                            <option value="won" {{ $lead->status == 'won' ? 'selected' : '' }}>
+                                                Won
+                                            </option>
+
+                                            <option value="lost" {{ $lead->status == 'lost' ? 'selected' : '' }}>
+                                                Lost
+                                            </option>
+
+                                        </select>
+                                    </form>
+                                </td>
+
+                                <td>{{ $lead->created_at->format('d M Y') }}</td>
+
+                                <td>
+
+                                    <a href="{{ route('admin.leads.show', $lead) }}"
+                                       class="btn btn-info btn-sm">
+                                        <i class="fas fa-eye"></i>
+                                        View
+                                    </a>
+
+                                    <form action="{{ route('admin.leads.destroy', $lead) }}"
+                                          method="POST"
+                                          class="d-inline">
+
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Delete this lead?')">
+
+                                            <i class="fas fa-trash"></i>
+                                            Delete
+
+                                        </button>
+
+                                    </form>
+
+                                </td>
+                            </tr>
+                        @endforeach
                     </tbody>
+
                 </table>
             </div>
-            <div class="mt-3">
 
+            <div class="mt-3">
+                {{ $leads->links() }}
             </div>
-        
-            <div class="text-center py-4">
-                <p class="text-muted mb-3">No leads found.</p>
+
+        @else
+
+            <div class="text-center py-5">
+                <h5 class="text-muted">No leads found.</h5>
             </div>
+
+        @endif
 
     </div>
 </div>

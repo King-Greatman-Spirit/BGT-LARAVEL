@@ -26,8 +26,8 @@
            We look forward to connecting with you!
         </p>
         @include('public.includes.alerts')
-        <form method="post" action="{{ route('contact_us') }}">
-          @csrf
+        <form action="{{ route('contact-us.store') }}" method="POST">
+        @csrf
           <div class="row align-items-md-end row-20">
 
             <div class="col-md-12">
