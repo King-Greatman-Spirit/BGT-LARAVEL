@@ -182,9 +182,8 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/hr/staff', function () { return view('admin.hr.staff.index'); })->name('hr.staff.index');
     Route::get('/hr/staff/create', function () { return view('admin.hr.staff.create'); })->name('hr.staff.create');
     Route::get('/hr/staff/{staff}/edit', function () { return view('admin.hr.staff.edit'); })->name('hr.staff.edit');
-    Route::get('/hr/managers', function () { return view('admin.hr.managers.index'); })->name('hr.managers.index');
-    Route::get('/hr/managers/create', function () { return view('admin.hr.managers.create'); })->name('hr.managers.create');
-    Route::get('/hr/managers/{manager}/edit', function () { return view('admin.hr.managers.edit'); })->name('hr.managers.edit');
+Route::resource('hr/managers', App\Http\Controllers\Admin\HR\ManagerController::class)->names('hr.managers');
+
 
     // Users
     Route::get('/users', function () { return view('admin.users.index'); })->name('users.index');
