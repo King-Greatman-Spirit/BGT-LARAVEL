@@ -31,9 +31,7 @@ class StoreArticleRequest extends FormRequest
                 'mimes:jpeg,png,jpg,webp',
                 'max:2048',
             ],
-            'paragraphs' => ['nullable', 'array'],
-            'paragraphs.*.paragraph_content' => ['required_with:paragraphs', 'string'],
-            'paragraphs.*.order' => ['nullable', 'integer', 'min:0'],
+            'content' => ['nullable', 'string'],
         ];
     }
 
@@ -46,7 +44,6 @@ class StoreArticleRequest extends FormRequest
             'image.image' => 'The file must be an image.',
             'image.mimes' => 'The image must be a JPEG, PNG, or WEBP file.',
             'image.max' => 'The image must not exceed 2MB in size.',
-            'paragraphs.*.paragraph_content.required_with' => 'Each paragraph requires content.',
         ];
     }
 }

@@ -1,52 +1,21 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Public\PageController;
 use Illuminate\Support\Facades\Route;
 
 // Public-facing routes
-Route::get('/', function () {
-    return view('public.home');
-})->name('home');
-
-Route::get('/about-us', function () {
-    return view('public.company.about_us');
-})->name('company');
-
-Route::get('/testimonials', function () {
-    return view('public.testimonial.testimonials');
-})->name('testimonial');
-
-Route::get('/blog', function () {
-    return view('public.blog.blog');
-})->name('blog');
-
-Route::get('/blog/{slug}', function ($slug) {
-    return view('public.blog.article');
-})->name('article');
-
-Route::get('/contact-us', function () {
-    return view('public.enquiry.contact_us');
-})->name('contact_us');
-
-Route::get('/careers', function () {
-    return view('public.enquiry.careers');
-})->name('career');
-
-Route::get('/gallery', function () {
-    return view('public.gallery.gallery');
-})->name('gallery');
-
-Route::get('/project/{slug}', function ($slug) {
-    return view('public.project.project');
-})->name('project');
-
-Route::get('/service/{slug}', function ($slug) {
-    return view('public.service.service');
-})->name('service');
-
-Route::get('/products', function () {
-    return view('public.service.products');
-})->name('products');
+Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('/about-us', [PageController::class, 'aboutUs'])->name('company');
+Route::get('/testimonials', [PageController::class, 'testimonials'])->name('testimonial');
+Route::get('/blog', [PageController::class, 'blog'])->name('blog');
+Route::get('/blog/{slug}', [PageController::class, 'article'])->name('article');
+Route::get('/contact-us', [PageController::class, 'contactUs'])->name('contact_us');
+Route::get('/careers', [PageController::class, 'careers'])->name('career');
+Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
+Route::get('/project/{slug}', [PageController::class, 'project'])->name('project');
+Route::get('/service/{slug}', [PageController::class, 'service'])->name('service');
+Route::get('/products', [PageController::class, 'products'])->name('products');
 
 Route::get('/404-page', function () {
     return view('public.404-page');
@@ -175,8 +144,10 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::delete('/faq/questions/{faq_question}', [\App\Http\Controllers\Admin\Faq\FaqQuestionController::class, 'destroy'])->name('faq.questions.destroy');
 
     // Leads
-    Route::get('/leads', function () { return view('admin.leads.index'); })->name('leads.index');
-    Route::get('/leads/{lead}', function () { return view('admin.leads.show'); })->name('leads.show');
+    Route::get('/leads', [\App\Http\Controllers\Admin\Lead\LeadController::class, 'index'])->name('leads.index');
+    Route::get('/leads/{lead}', [\App\Http\Controllers\Admin\Lead\LeadController::class, 'show'])->name('leads.show');
+    Route::patch('/leads/{lead}/status', [\App\Http\Controllers\Admin\Lead\LeadController::class, 'updateStatus'])->name('leads.status');
+    Route::delete('/leads/{lead}', [\App\Http\Controllers\Admin\Lead\LeadController::class, 'destroy'])->name('leads.destroy');
 
     // HR
     Route::get('/hr/staff', function () { return view('admin.hr.staff.index'); })->name('hr.staff.index');

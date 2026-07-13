@@ -6,10 +6,10 @@
 
 <section class="breadcrumbs-custom bg-image" style="background-image: url('{{ asset('images/navbar/service.jpg') }}');">
   <div class="container">
-    <h2 class="breadcrumbs-custom__title">{{ $services->full_name ?? '' }} </h2>
+    <h2 class="breadcrumbs-custom__title">{{ $service->name ?? '' }} </h2>
     <ul class="breadcrumbs-custom__path" style="font-weight: bolder;">
       <li><a href="{{ route('home') }}" style="color: #f5a63f;">Home</a></li>
-      <li class="active">{{ $services->full_name ?? '' }} </li>
+      <li class="active">{{ $service->name ?? '' }} </li>
     </ul>
   </div>
 </section>
@@ -26,7 +26,7 @@
                 <div class="slick-image">
                   <div class="product-preview">
                     @if(isset($process->image) && $process->image)
-                      <img src="{{ $process->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $process->full_name ?? '' }}" width="226" height="284"/>
+                      <img src="{{ asset('storage/' . $process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}" width="226" height="284"/>
                     @else
                       <img src="{{ asset('images/default.jpg') }}" alt="No Image Available" width="226" height="284"/>
                     @endif
@@ -44,7 +44,7 @@
                 <div class="slick-image">
                   <div class="product-preview">
                     @if(isset($process->image) && $process->image)
-                      <img src="{{ $process->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $process->full_name ?? '' }}" width="226" height="284"/>
+                      <img src="{{ asset('storage/' . $process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}" width="226" height="284"/>
                     @else
                       <img src="{{ asset('images/default.jpg') }}" alt="No Image Available" width="226" height="284"/>
                     @endif
@@ -60,7 +60,7 @@
           <div class="slick-slider carousel-parent" id="parent-carousel" data-loop="true" data-dots="false" data-swipe="true" data-items="1" data-child="#child-carousel" data-for="#child-carousel">
             <div class="item">
               <div class="slick-image">
-                <div class="product-preview"><img src="{{ $services->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $services->full_name ?? '' }}" width="226" height="284"/>
+                <div class="product-preview"><img src="{{ asset('storage/' . $service->image) }}" loading="lazy" alt="{{ $service->name ?? '' }}" width="226" height="284"/>
                 </div>
               </div>
             </div>
@@ -70,7 +70,7 @@
       <div class="layout-horizontal__main">
         <article class="single-product">
           <div class="single-product__header">
-            <h3 class="single-product__title" style="color: #f5a63f;">{{ $services->full_name ?? '' }}</h3>
+            <h3 class="single-product__title" style="color: #f5a63f;">{{ $service->name ?? '' }}</h3>
           </div>
           <div class="single-product__main">
             <div class="tabs-custom tabs-horizontal tabs-line">
@@ -80,12 +80,12 @@
               </ul>
               <div class="tab-content">
                 <div class="tab-pane fade show active" id="tabs-product-1">
-                  <p style="color: black;">{{ $services->description ?? '' }}.</p>
+                  <p style="color: black;">{{ $service->description ?? '' }}.</p>
                 </div>
                 <div class="tab-pane fade" id="tabs-product-2">
                   @if(isset($service_processes))
                     @foreach($service_processes as $process)
-                    <h5 style="color: #f5a63f;">◆ {{ $process->full_name ?? '' }}</h5>
+                    <h5 style="color: #f5a63f;">◆ {{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}</h5>
                     <p style="color: black; margin-bottom: 20px;">{{ $process->description ?? '' }}</p>
                     @endforeach
                   @endif
@@ -145,7 +145,7 @@
         @foreach($recognitions as $recognition)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ $recognition->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach
@@ -196,7 +196,7 @@
         @foreach($sites_visits as $site)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ $site->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $site->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach

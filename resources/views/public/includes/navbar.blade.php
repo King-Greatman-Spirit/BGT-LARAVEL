@@ -54,14 +54,15 @@
               </li>
 
               <li class="rd-nav-item">
-                <a class="rd-nav-link">Products & Services</a>
+                <a class="rd-nav-link" href="{{ route('products') }}">Products & Services</a>
                 <ul class="rd-menu rd-navbar-dropdown">
                   @if(isset($service_links))
                     @foreach($service_links as $service)
-                      <li class="rd-dropdown-item"><a class="rd-dropdown-link" href="{{ $service->service_url ?? '#' }}">{{ $service->full_name ?? '' }}</a>
+                      <li class="rd-dropdown-item"><a class="rd-dropdown-link" href="{{ route('service', $service->slug) }}">{{ $service->name ?? '' }}</a>
                       </li>
                     @endforeach
                   @endif
+                  <li class="rd-dropdown-item"><a class="rd-dropdown-link" href="{{ route('products') }}">View All Products</a></li>
                 </ul>
               </li>
 

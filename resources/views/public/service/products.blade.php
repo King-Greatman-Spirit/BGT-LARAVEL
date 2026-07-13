@@ -6,10 +6,10 @@
 
 <section class="breadcrumbs-custom bg-image" style="background-image: url('{{ asset('images/navbar/service.jpg') }}');">
   <div class="container">
-    <h2 class="breadcrumbs-custom__title">{{ $products->full_name ?? '' }} </h2>
+    <h2 class="breadcrumbs-custom__title">Our Products & Services</h2>
     <ul class="breadcrumbs-custom__path" style="font-weight: bolder;">
       <li><a href="{{ route('home') }}">Home</a></li>
-      <li class="active">{{ $products->full_name ?? '' }} </li>
+      <li class="active">Products & Services</li>
     </ul>
   </div>
 </section>
@@ -36,88 +36,23 @@
       </div>
       <div class="isotope" data-isotope-layout="fitRows" data-isotope-group="products">
         <div class="row">
+          @foreach($services as $service)
           <div class="col-6 col-md-4 col-lg-3 isotope-item" data-filter="Category 1">
-            <article class="product"> <a class="product__image-wrap" href="#"><img class="product__image" src="{{ asset('images/product-1-120x151.png') }}" alt="" width="120" height="151"/></a>
+            <article class="product"> <a class="product__image-wrap" href="{{ route('service', $service->slug) }}"><img class="product__image" src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->name }}" width="120" style="object-fit: cover; height: 151px;"/></a>
               <div class="product__main">
-                <p class="product__title"><a href="#">Thread Faceplate</a></p>
-                <p class="product__price">from $137</p>
+                <p class="product__title"><a href="{{ route('service', $service->slug) }}">{{ $service->name }}</a></p>
               </div>
-              <div class="product__footer"><a class="button button-xs button-gray-2" href="#">details</a></div>
+              <div class="product__footer"><a class="button button-xs button-gray-2" href="{{ route('service', $service->slug) }}">details</a></div>
             </article>
           </div>
-          <div class="col-6 col-md-4 col-lg-3 isotope-item" data-filter="Category 2">
-            <article class="product"> <a class="product__image-wrap" href="#"><img class="product__image" src="{{ asset('images/product-2-179x141.png') }}" alt="" width="179" height="141"/></a>
-              <div class="product__main">
-                <p class="product__title"><a href="#">Benchtop Drill Press</a></p>
-                <p class="product__price">from $456</p>
-              </div>
-              <div class="product__footer"><a class="button button-xs button-gray-2" href="#">details</a></div>
-            </article>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3 isotope-item" data-filter="Category 1">
-            <article class="product"> <a class="product__image-wrap" href="#"><img class="product__image" src="{{ asset('images/product-3-157x123.png') }}" alt="" width="157" height="123"/></a>
-              <div class="product__main">
-                <p class="product__title"><a href="#">Lathe Chuck</a></p>
-                <p class="product__price">from $256</p>
-              </div>
-              <div class="product__footer"><a class="button button-xs button-gray-2" href="#">details</a></div>
-            </article>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3 isotope-item" data-filter="Category 2">
-            <article class="product"> <a class="product__image-wrap" href="#"><img class="product__image" src="{{ asset('images/product-4-215x157.png') }}" alt="" width="215" height="157"/></a>
-              <div class="product__main">
-                <p class="product__title"><a href="#">Tool Sharpening System</a></p>
-                <p class="product__price">from $590</p>
-              </div>
-              <div class="product__footer"><a class="button button-xs button-gray-2" href="#">details</a></div>
-            </article>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3 isotope-item" data-filter="Category 1">
-            <article class="product"> <a class="product__image-wrap" href="#"><img class="product__image" src="{{ asset('images/product-5-121x168.png') }}" alt="" width="121" height="168"/></a>
-              <div class="product__main">
-                <p class="product__title"><a href="#">Fixed Base Router</a></p>
-                <p class="product__price">from $344</p>
-              </div>
-              <div class="product__footer"><a class="button button-xs button-gray-2" href="#">details</a></div>
-            </article>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3 isotope-item" data-filter="Category 2">
-            <article class="product"> <a class="product__image-wrap" href="#"><img class="product__image" src="{{ asset('images/product-6-202x148.png') }}" alt="" width="202" height="148"/></a>
-              <div class="product__main">
-                <p class="product__title"><a href="#">5-Speed Drill Press</a></p>
-                <p class="product__price">from $457</p>
-              </div>
-              <div class="product__footer"><a class="button button-xs button-gray-2" href="#">details</a></div>
-            </article>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3 isotope-item" data-filter="Category 1">
-            <article class="product"> <a class="product__image-wrap" href="#"><img class="product__image" src="{{ asset('images/product-7-219x98.png') }}" alt="" width="219" height="98"/></a>
-              <div class="product__main">
-                <p class="product__title"><a href="#">Planer Package</a></p>
-                <p class="product__price">from $565</p>
-              </div>
-              <div class="product__footer"><a class="button button-xs button-gray-2" href="#">details</a></div>
-            </article>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3 isotope-item" data-filter="Category 2">
-            <article class="product"> <a class="product__image-wrap" href="#"><img class="product__image" src="{{ asset('images/product-8-165x148.png') }}" alt="" width="165" height="148"/></a>
-              <div class="product__main">
-                <p class="product__title"><a href="#">Circular Saw</a></p>
-                <p class="product__price">from $678</p>
-              </div>
-              <div class="product__footer"><a class="button button-xs button-gray-2" href="#">details</a></div>
-            </article>
-          </div>
+          @endforeach
         </div>
       </div>
-      <ul class="pagination-custom">
-        <li class="pagination-control"><a href="#">Prev</a></li>
-        <li><a href="#">1</a></li>
-        <li><a href="#">2</a></li>
-        <li class="active"><a href="#">3</a></li>
-        <li><a href="#">4</a></li>
-        <li class="pagination-control"><a href="#">Next</a></li>
-      </ul>
+      @if($services instanceof \Illuminate\Pagination\LengthAwarePaginator)
+      <div class="pagination-custom-wrap text-center mt-5">
+        {{ $services->links() }}
+      </div>
+      @endif
     </div>
   </div>
 </section>

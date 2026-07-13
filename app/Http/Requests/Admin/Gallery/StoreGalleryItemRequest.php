@@ -17,7 +17,14 @@ class StoreGalleryItemRequest extends FormRequest
 
         return [
             'title' => ['required', 'string', 'max:255'],
-            'event_type' => ['required', 'string', 'in:Conference,Site Visit,BaseVisit,HandShakes'],
+            'event_type' => ['required', 'string', \Illuminate\Validation\Rule::in([
+                'Industry Awards & Recognitions',
+                'Celebrating Our Excellence',
+                'Site Visits & Field Operations',
+                'BGT Executives at Conferences',
+                'BGT Base Visit Highlights',
+                'Celebrating Distinction',
+            ])],
             'date' => ['required', 'date'],
             'image' => [
                 $itemId ? 'nullable' : 'required',

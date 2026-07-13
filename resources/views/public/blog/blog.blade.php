@@ -22,13 +22,13 @@
         @foreach($articles as $article)
         <div class="col-md-6 col-lg-4">
           <article class="post-modern">
-            <a class="post-modern__image-wrap" href="{{ $article->get_url ?? '#' }}" target="_blank" rel="noopener noreferrer">
-              <img class="post-modern__image" src="{{ $article->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $article->article_title ?? '' }}" width="365" height="215"/>
+            <a class="post-modern__image-wrap" href="{{ route('article', $article->slug) }}" target="_blank" rel="noopener noreferrer">
+              <img class="post-modern__image" src="{{ asset('storage/' . $article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" width="365" height="215"/>
             </a>
             <div class="post-modern__main">
               <p class="post-modern__title">
-                <a href="{{ $article->get_url ?? '#' }}" target="_blank" rel="noopener noreferrer" style="color: #f5a63f;">
-                  {{ $article->article_title ?? '' }}
+                <a href="{{ route('article', $article->slug) }}" target="_blank" rel="noopener noreferrer" style="color: #f5a63f;">
+                  {{ $article->title ?? '' }}
                 </a>
               </p>
 
@@ -36,8 +36,7 @@
                 <br/>
                 <div style="text-align: center;">
                   <a class="button button-primary"
-                    href="{{ $article->get_url ?? '#' }}"
-                    target="_blank" rel="noopener noreferrer"
+                    href="{{ route('article', $article->slug) }}"
                     style="padding: 10px 30px;"
                   >
                     Read more
@@ -48,18 +47,15 @@
               <ul class="post-modern__meta">
                 <li>
                   <span class="icon mdi mdi-clock"></span>
-                  <a href="{{ $article->get_url ?? '#' }}" target="_blank" rel="noopener noreferrer">
-                    {{ \Carbon\Carbon::parse($article->created_date ?? '')->format('M') }} <span>{{ \Carbon\Carbon::parse($article->created_date ?? '')->format('d, Y') }}</span>
+                  <a href="{{ route('article', $article->slug) }}">
+                    {{ \Carbon\Carbon::parse($article->created_at ?? '')->format('M') }} <span>{{ \Carbon\Carbon::parse($article->created_at ?? '')->format('d, Y') }}</span>
                   </a>
                 </li>
                 <li>
                   <span><i class="fa fa-user"></i>
                     By
-                    @if(isset($article->article_author))
-                      @foreach($article->article_author as $author)
-                        @if(!$loop->first), @endif
-                        {{ $author->full_name ?? '' }}
-                      @endforeach
+                    @if(isset($article->author))
+                      {{ $article->author->name ?? '' }}
                     @endif
                   </span>
                 </li>

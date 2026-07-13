@@ -55,7 +55,7 @@
         @foreach($recognitions as $recognition)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ $recognition->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach
@@ -102,7 +102,7 @@
 			  @foreach($awards as $award)
 				<div class="thumb-janez">
 					<figure class="thumb-janez__image-wrap">
-            <img src="{{ $award->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
+            <img src="{{ asset('storage/' . $award->image) }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
           </figure>
 					<div class="thumb-janez__content bg-gray-dark">
 						<div class="thumb-janez__content-inner">
@@ -158,7 +158,7 @@
         @foreach($sites_visits as $site)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ $site->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $site->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach
@@ -207,7 +207,7 @@
 			  @foreach($conferences as $con)
 				<div class="thumb-janez">
 					<figure class="thumb-janez__image-wrap">
-            <img src="{{ $con->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $con->name ?? '' }}" width="481" height="383"/>
+            <img src="{{ asset('storage/' . $con->image) }}" loading="lazy" alt="{{ $con->name ?? '' }}" width="481" height="383"/>
           </figure>
 					<div class="thumb-janez__content bg-gray-dark">
 						<div class="thumb-janez__content-inner">
@@ -262,7 +262,7 @@
         @foreach($base_visits as $base)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ $base->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $base->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $base->image) }}" loading="lazy" alt="{{ $base->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach
@@ -311,7 +311,7 @@
         @foreach($hand_shakes as $hand)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ $hand->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $hand->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $hand->image) }}" loading="lazy" alt="{{ $hand->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach

@@ -15,16 +15,12 @@ class Article extends Model
         'author_id',
         'title',
         'slug',
+        'content',
         'image',
     ];
 
     public function author(): BelongsTo
     {
         return $this->belongsTo(Author::class);
-    }
-
-    public function paragraphs(): HasMany
-    {
-        return $this->hasMany(Paragraph::class)->orderBy('order');
     }
 }

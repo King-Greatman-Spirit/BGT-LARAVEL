@@ -14,7 +14,7 @@ class ArticleController extends Controller
 {
     public function index(): View
     {
-        $articles = Article::with('author')->withCount('paragraphs')->latest()->paginate(10);
+        $articles = Article::with('author')->latest()->paginate(10);
 
         return view('admin.cms.blog.index', compact('articles'));
     }
@@ -34,16 +34,11 @@ class ArticleController extends Controller
             $data['image'] = $request->file('image')->store('blog', 'public');
         }
 
-        $article = Article::create($data);
-
-        if ($request->has('paragraphs')) {
-            foreach ($request->input('paragraphs') as $index => $paraData) {
-                $article->paragraphs()->create([
-                    'paragraph_content' => $paraData['paragraph_content'],
-                    'order' => $paraData['order'] ?? $index,
-                ]);
-            }
+        if (isset($data['content'])) {
+            $data['content'] = clean($data['content']);
         }
+
+        $article = Article::create($data);
 
         return redirect()->route('admin.cms.blog.edit', $article)
             ->with('success', 'Blog post created successfully.');
@@ -51,7 +46,6 @@ class ArticleController extends Controller
 
     public function edit(Article $post): View
     {
-        $post->load('paragraphs');
         $authors = Author::pluck('name', 'id');
 
         return view('admin.cms.blog.edit', compact('post', 'authors'));
@@ -68,33 +62,11 @@ class ArticleController extends Controller
             $data['image'] = $request->file('image')->store('blog', 'public');
         }
 
-        $post->update($data);
-
-        $keptIds = [];
-
-        if ($request->has('paragraphs')) {
-            foreach ($request->input('paragraphs') as $index => $paraData) {
-                if (!empty($paraData['id'])) {
-                    $existing = $post->paragraphs()->find($paraData['id']);
-                    if ($existing) {
-                        $existing->update([
-                            'paragraph_content' => $paraData['paragraph_content'],
-                            'order' => $paraData['order'] ?? $index,
-                        ]);
-                        $keptIds[] = $existing->id;
-                        continue;
-                    }
-                }
-
-                $new = $post->paragraphs()->create([
-                    'paragraph_content' => $paraData['paragraph_content'],
-                    'order' => $paraData['order'] ?? $index,
-                ]);
-                $keptIds[] = $new->id;
-            }
+        if (isset($data['content'])) {
+            $data['content'] = clean($data['content']);
         }
 
-        $post->paragraphs()->whereNotIn('id', $keptIds)->delete();
+        $post->update($data);
 
         return redirect()->route('admin.cms.blog.edit', $post)
             ->with('success', 'Blog post updated successfully.');
@@ -105,8 +77,6 @@ class ArticleController extends Controller
         if ($post->image) {
             Storage::disk('public')->delete($post->image);
         }
-
-        $post->paragraphs()->delete();
         $post->delete();
 
         return redirect()->route('admin.cms.blog.index')

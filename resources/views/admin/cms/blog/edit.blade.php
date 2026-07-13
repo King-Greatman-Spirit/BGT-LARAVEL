@@ -80,28 +80,14 @@
             </div>
 
             <div class="card mb-3">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="card-title mb-0">Paragraphs</h5>
-                    <button type="button" class="btn btn-sm btn-success" id="addParagraph">Add Paragraph</button>
+                <div class="card-header">
+                    <h5 class="card-title mb-0 required">Article Content</h5>
                 </div>
-                <div class="card-body" id="paragraphsContainer">
-                    @forelse($post->paragraphs as $pIdx => $paragraph)
-                        <div class="card bg-light mb-3 paragraph-item">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between mb-2">
-                                    <strong>Paragraph #{{ $pIdx + 1 }}</strong>
-                                    <button type="button" class="btn btn-sm btn-danger remove-paragraph">&times;</button>
-                                </div>
-                                <input type="hidden" name="paragraphs[{{ $pIdx }}][id]" value="{{ $paragraph->id }}">
-                                <input type="hidden" name="paragraphs[{{ $pIdx }}][order]" value="{{ $pIdx }}">
-                                <div class="mb-2">
-                                    <textarea name="paragraphs[{{ $pIdx }}][paragraph_content]" class="form-control ckeditor" rows="5">{{ old("paragraphs.{$pIdx}.paragraph_content", $paragraph->paragraph_content) }}</textarea>
-                                </div>
-                            </div>
-                        </div>
-                    @empty
-                        <p class="text-muted" id="noParagraphs">No paragraphs added yet.</p>
-                    @endforelse
+                <div class="card-body">
+                    <textarea name="content" id="content" class="form-control">{{ old('content', $post->content) }}</textarea>
+                    @error('content')
+                    <div class="text-danger mt-1 small">{{ $message }}</div>
+                    @enderror
                 </div>
             </div>
 
@@ -118,62 +104,7 @@
 <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
 
 <script>
-    let paraIndex = {{ max($post->paragraphs->count(), 0) }};
-
-    document.querySelectorAll('.ckeditor').forEach(textarea => {
-        ClassicEditor.create(textarea).catch(console.error);
-    });
-
-    document.getElementById('addParagraph').addEventListener('click', function() {
-        const container = document.getElementById('paragraphsContainer');
-        const noMsg = document.getElementById('noParagraphs');
-        if (noMsg) noMsg.remove();
-
-        const div = document.createElement('div');
-        div.className = 'card bg-light mb-3 paragraph-item';
-        div.innerHTML = `
-            <div class="card-body">
-                <div class="d-flex justify-content-between mb-2">
-                    <strong>Paragraph #${paraIndex + 1}</strong>
-                    <button type="button" class="btn btn-sm btn-danger remove-paragraph">&times;</button>
-                </div>
-                <input type="hidden" name="paragraphs[${paraIndex}][order]" value="${paraIndex}">
-                <div class="mb-2">
-                    <textarea name="paragraphs[${paraIndex}][paragraph_content]" class="form-control ckeditor-new" rows="5"></textarea>
-                </div>
-            </div>
-        `;
-
-        div.querySelector('.remove-paragraph').addEventListener('click', function() {
-            div.remove();
-            reindexParagraphs();
-        });
-
-        container.appendChild(div);
-
-        const textarea = div.querySelector('.ckeditor-new');
-        textarea.classList.remove('ckeditor-new');
-        textarea.classList.add('ckeditor');
-
-        ClassicEditor.create(textarea).catch(console.error);
-
-        paraIndex++;
-    });
-
-    function reindexParagraphs() {
-        const items = document.querySelectorAll('.paragraph-item');
-        items.forEach((item, idx) => {
-            item.querySelector('strong').textContent = `Paragraph #${idx + 1}`;
-            item.querySelector('[name$="[order]"]').value = idx;
-        });
-    }
-
-    document.querySelectorAll('.remove-paragraph').forEach(btn => {
-        btn.addEventListener('click', function() {
-            this.closest('.paragraph-item').remove();
-            reindexParagraphs();
-        });
-    });
+    ClassicEditor.create(document.querySelector('#content')).catch(console.error);
 
     document.getElementById('image').addEventListener('change', function(e) {
         const file = e.target.files[0];

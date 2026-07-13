@@ -152,12 +152,12 @@
       @if(isset($services))
         @foreach($services as $service)
         <div class="item">
-          <a class="thumb-corporate" href="{{ $service->service_url ?? '#' }}">
+          <a class="thumb-corporate" href="{{ route('service', $service->slug) }}">
             <div class="thumb-corporate__inner">
-              <img src="{{ $service->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $service->full_name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+              <img src="{{ asset('storage/' . $service->image) }}" loading="lazy" alt="{{ $service->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
             </div>
             <p class="thumb-corporate__title" style="color: #f5a63f; font-size: 1.4rem;">
-              {{ $service->first_name ?? '' }} <br> {{ $service->last_name ?? '' }}
+              {{ explode(' ', $service->name)[0] ?? '' }} <br> {{ explode(' ', $service->name)[1] ?? '' }}
             </p>
           </a>
         </div>
@@ -288,7 +288,7 @@
 			  @foreach($awards as $award)
 				<div class="thumb-janez">
 					<figure class="thumb-janez__image-wrap">
-            <img src="{{ $award->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
+            <img src="{{ asset('storage/' . $award->image) }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
           </figure>
 					<div class="thumb-janez__content bg-gray-dark">
 						<div class="thumb-janez__content-inner">
@@ -318,7 +318,7 @@
             <div class="carousel-testimonial-header">
               <div class="carousel-testimonial-image-wrap">
                 <img class="carousel-testimonial-image"
-                     src="{{ $testimonial->thumbnail->url ?? '' }}" 
+                     src="{{ asset('storage/' . $testimonial->image) }}" 
                      loading="lazy"
                      alt="{{ $testimonial->name ?? '' }} Picture"
                      width="120" height="120" />
@@ -389,7 +389,7 @@
         @foreach($recognitions as $recognition)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ $recognition->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach
@@ -411,7 +411,7 @@
                       @foreach($partners as $partner)
                         <div class="item">
                             <a class="link-image">
-                                <img src="{{ $partner->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $partner->name ?? '' }} Picture" width="156" height="80"/>
+                                <img src="{{ asset('storage/' . $partner->logo) }}" loading="lazy" alt="{{ $partner->name ?? '' }} Picture" width="156" height="80"/>
                             </a>
                         </div>
                       @endforeach
@@ -436,11 +436,11 @@
 		>
 			@foreach($projects as $project)
 				<div class="thumb-janez">
-					<figure class="thumb-janez__image-wrap"><img src="{{ $project->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $project->title ?? '' }}" width="481" height="383"/></figure>
+					<figure class="thumb-janez__image-wrap"><img src="{{ asset('storage/' . ($project->images->first()->image ?? '')) }}" loading="lazy" alt="{{ $project->title ?? '' }}" width="481" height="383"/></figure>
 					<div class="thumb-janez__content bg-gray-dark">
 						<div class="thumb-janez__content-inner">
 							<h5>{{ $project->title ?? '' }}</h5>
-							<p style="color: #f5a63f;">{{ $project->project_scope ?? '' }}</p>
+							<p style="color: #f5a63f;">{{ Str::limit($project->description ?? '', 100) }}</p>
 							<a class="button button-xs button-darker" href="{{ route('contact_us') }}">Get in Touch</a>
 						</div>
 					</div>
@@ -470,13 +470,13 @@
         @foreach($articles as $article)
 			<div class="col-md-6 col-lg-4 wow fadeInRightSmall">
 				<article class="post-minimal">
-          <img class="post-modern__image" src="{{ $article->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $article->article_title ?? '' }}" width="365" height="215"/>
-          <time class="post-minimal__time" datetime="2022">{{ \Carbon\Carbon::parse($article->created_date ?? '')->format('F d, Y') }}</time>
+          <img class="post-modern__image" src="{{ asset('storage/' . $article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" width="365" height="215"/>
+          <time class="post-minimal__time" datetime="2022">{{ \Carbon\Carbon::parse($article->created_at ?? now())->format('F d, Y') }}</time>
           <div class="post-minimal__divider"></div>
           <h6 class="post-minimal__title">
-						<a href="{{ $article->get_url ?? '#' }}">{{ $article->article_title ?? '' }}</a>
+						<a href="{{ route('article', $article->slug) }}">{{ $article->title ?? '' }}</a>
 					</h6>
-          <a class="button button-xs buton" href="{{ $article->get_url ?? '#' }}">
+          <a class="button button-xs buton" href="{{ route('article', $article->slug) }}">
 						read more
 					</a>
 				</article>
@@ -500,7 +500,7 @@
                       @foreach($clients as $client)
                         <div class="item">
                             <a class="link-image">
-                                <img src="{{ $client->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $client->name ?? '' }} Picture" width="156" height="80"/>
+                                <img src="{{ asset('storage/' . $client->logo) }}" loading="lazy" alt="{{ $client->name ?? '' }} Picture" width="156" height="80"/>
                             </a>
                         </div>
                       @endforeach

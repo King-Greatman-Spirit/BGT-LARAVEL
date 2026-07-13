@@ -25,7 +25,6 @@
                             <th>Image</th>
                             <th>Title</th>
                             <th>Author</th>
-                            <th>Paragraphs</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -44,7 +43,6 @@
                             </td>
                             <td>{{ $article->title }}</td>
                             <td>{{ $article->author?->name ?? '—' }}</td>
-                            <td>{{ $article->paragraphs_count }}</td>
                             <td>
                                 <a href="{{ route('admin.cms.blog.edit', $article) }}"
                                    class="btn btn-sm btn-info">Edit</a>

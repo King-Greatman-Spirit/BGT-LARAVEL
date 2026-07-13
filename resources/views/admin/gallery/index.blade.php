@@ -43,10 +43,12 @@
                                 <td>
                                     @php
                                         $badgeClass = match($item->event_type) {
-                                            'Conference' => 'badge bg-primary',
-                                            'Site Visit' => 'badge bg-info',
-                                            'BaseVisit' => 'badge bg-warning',
-                                            'HandShakes' => 'badge bg-success',
+                                            'Industry Awards & Recognitions' => 'badge bg-primary',
+                                            'Celebrating Our Excellence' => 'badge bg-success',
+                                            'Site Visits & Field Operations' => 'badge bg-info',
+                                            'BGT Executives at Conferences' => 'badge bg-warning',
+                                            'BGT Base Visit Highlights' => 'badge bg-danger',
+                                            'Celebrating Distinction' => 'badge bg-dark',
                                             default => 'badge bg-secondary',
                                         };
                                     @endphp

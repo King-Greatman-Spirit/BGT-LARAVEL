@@ -27,10 +27,12 @@
                     <label for="event_type" class="form-label required">Event Type</label>
                     <select name="event_type" id="event_type" class="form-control @error('event_type') is-invalid @enderror" required>
                         <option value="">Select Event Type</option>
-                        <option value="Conference" {{ old('event_type', $galleryItem->event_type) == 'Conference' ? 'selected' : '' }}>Conference</option>
-                        <option value="Site Visit" {{ old('event_type', $galleryItem->event_type) == 'Site Visit' ? 'selected' : '' }}>Site Visit</option>
-                        <option value="BaseVisit" {{ old('event_type', $galleryItem->event_type) == 'BaseVisit' ? 'selected' : '' }}>Base Visit</option>
-                        <option value="HandShakes" {{ old('event_type', $galleryItem->event_type) == 'HandShakes' ? 'selected' : '' }}>HandShakes</option>
+                        <option value="Industry Awards & Recognitions" {{ old('event_type', $galleryItem->event_type) == 'Industry Awards & Recognitions' ? 'selected' : '' }}>Industry Awards & Recognitions</option>
+                        <option value="Celebrating Our Excellence" {{ old('event_type', $galleryItem->event_type) == 'Celebrating Our Excellence' ? 'selected' : '' }}>Celebrating Our Excellence</option>
+                        <option value="Site Visits & Field Operations" {{ old('event_type', $galleryItem->event_type) == 'Site Visits & Field Operations' ? 'selected' : '' }}>Site Visits & Field Operations</option>
+                        <option value="BGT Executives at Conferences" {{ old('event_type', $galleryItem->event_type) == 'BGT Executives at Conferences' ? 'selected' : '' }}>BGT Executives at Conferences</option>
+                        <option value="BGT Base Visit Highlights" {{ old('event_type', $galleryItem->event_type) == 'BGT Base Visit Highlights' ? 'selected' : '' }}>BGT Base Visit Highlights</option>
+                        <option value="Celebrating Distinction" {{ old('event_type', $galleryItem->event_type) == 'Celebrating Distinction' ? 'selected' : '' }}>Celebrating Distinction</option>
                     </select>
                     @error('event_type')
                         <div class="invalid-feedback">{{ $message }}</div>

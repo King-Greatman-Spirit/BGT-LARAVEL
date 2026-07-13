@@ -28,7 +28,7 @@
                   <div class="quote-creative__header">
                       <div class="quote-creative__image-wrap">
                           <img class="quote-creative__image"
-                            src="{{ $testimonial->thumbnail->url ?? '' }}" 
+                            src="{{ asset('storage/' . $testimonial->image) }}" 
                             loading="lazy"
                             alt="{{ $testimonial->company_name ?? '' }} Picture"
                             width="200" style="height: 60px;"
@@ -112,7 +112,7 @@
 			  @foreach($awards as $award)
 				<div class="thumb-janez">
 					<figure class="thumb-janez__image-wrap">
-            <img src="{{ $award->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
+            <img src="{{ asset('storage/' . $award->image) }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
           </figure>
 					<div class="thumb-janez__content bg-gray-dark">
 						<div class="thumb-janez__content-inner">
@@ -140,7 +140,7 @@
                       @foreach($partners as $partner)
                         <div class="item">
                             <a class="link-image">
-                                <img src="{{ $partner->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $partner->name ?? '' }} Picture" width="156" height="80"/>
+                                <img src="{{ asset('storage/' . $partner->logo) }}" loading="lazy" alt="{{ $partner->name ?? '' }} Picture" width="156" height="80"/>
                             </a>
                         </div>
                       @endforeach
@@ -193,7 +193,7 @@
         @foreach($recognitions as $recognition)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ $recognition->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach
@@ -228,7 +228,7 @@
                       @foreach($clients as $client)
                         <div class="item">
                             <a class="link-image">
-                                <img src="{{ $client->thumbnail->url ?? '' }}" loading="lazy" alt="{{ $client->name ?? '' }} Picture" width="156" height="80"/>
+                                <img src="{{ asset('storage/' . $client->logo) }}" loading="lazy" alt="{{ $client->name ?? '' }} Picture" width="156" height="80"/>
                             </a>
                         </div>
                       @endforeach

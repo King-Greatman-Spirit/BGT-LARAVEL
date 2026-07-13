@@ -28,7 +28,17 @@ class GalleryController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('gallery', 'public');
+            $folderMap = [
+                'Industry Awards & Recognitions' => 'industry_awards',
+                'Celebrating Our Excellence' => 'celebrating_excellence',
+                'Site Visits & Field Operations' => 'sites_visits',
+                'BGT Executives at Conferences' => 'conferences',
+                'BGT Base Visit Highlights' => 'base_visits',
+                'Celebrating Distinction' => 'celebrating_distinction',
+            ];
+            $folderName = $folderMap[$request->event_type] ?? \Illuminate\Support\Str::slug($request->event_type, '_');
+            
+            $data['image'] = $request->file('image')->store('gallery/' . $folderName, 'public');
         }
 
         GalleryItem::create($data);
@@ -50,7 +60,18 @@ class GalleryController extends Controller
             if ($galleryItem->image) {
                 Storage::disk('public')->delete($galleryItem->image);
             }
-            $data['image'] = $request->file('image')->store('gallery', 'public');
+            
+            $folderMap = [
+                'Industry Awards & Recognitions' => 'industry_awards',
+                'Celebrating Our Excellence' => 'celebrating_excellence',
+                'Site Visits & Field Operations' => 'sites_visits',
+                'BGT Executives at Conferences' => 'conferences',
+                'BGT Base Visit Highlights' => 'base_visits',
+                'Celebrating Distinction' => 'celebrating_distinction',
+            ];
+            $folderName = $folderMap[$request->event_type] ?? \Illuminate\Support\Str::slug($request->event_type, '_');
+            
+            $data['image'] = $request->file('image')->store('gallery/' . $folderName, 'public');
         }
 
         $galleryItem->update($data);
