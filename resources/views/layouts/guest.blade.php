@@ -15,28 +15,91 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @stack('styles')
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gradient-to-br from-brand-navy via-blue-950 to-brand-navy dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
-            <div class="mb-4">
-                <a href="/">
-                    <img src="{{ asset('images/logo/logo.png') }}" alt="BGT Logo" class="h-16 w-auto" />
-                </a>
-            </div>
+    <body class="font-sans antialiased bg-gray-100">
 
-            <div class="w-full sm:max-w-md mt-2 px-8 py-6 bg-white/95 dark:bg-gray-800/95 shadow-xl backdrop-blur-sm overflow-hidden sm:rounded-xl border-t-4 border-brand-orange">
-                <!-- Brand accent line -->
-                <div class="text-center mb-6">
-                    <h2 class="text-xl font-bold text-brand-navy dark:text-white">Create Account</h2>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Join BGT - Your trusted partner in energy solutions</p>
+        <div class="min-h-screen flex">
+
+            <!-- LEFT PANEL -->
+            <div class="hidden lg:flex lg:w-[65%] relative overflow-hidden border-r-3 border-brand-orange">
+
+                <!-- Background -->
+                <img src="{{ asset('images/banner/seven.jpg') }}" class="absolute inset-0 w-full h-full object-cover"  alt="BGT">
+
+                <!-- Overlay -->
+                <div class="absolute inset-0 bg-brand-navy/20"></div>
+
+                <!-- Content -->
+                <div class="relative z-10 flex flex-col justify-center px-20 text-white max-w-2xl">
+
+                    <img src="{{ asset('images/logo/logo.png') }}" class="h-16 w-fit mb-8" alt="Logo">
+                    <h1 class="text-5xl font-bold leading-tight">
+                        Building Tomorrow, Today.
+                    </h1>
+
+                    <p class="mt-6 text-lg leading-8 text-gray-200">
+                        Join one of Nigeria's trusted engineering companies delivering
+                        innovative energy, procurement and pipeline solutions.
+                    </p>
+
+                    <div class="mt-10 space-y-4">
+
+                        <div class="flex items-center gap-3">
+                            <span class="text-brand-orange text-xl">✓</span>
+                            Engineering Excellence
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <span class="text-brand-orange text-xl">✓</span>
+                            Pipeline Construction
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <span class="text-brand-orange text-xl">✓</span>
+                            Procurement Solutions
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <span class="text-brand-orange text-xl">✓</span>
+                            Safety & Innovation
+                        </div>
+
+                    </div>
+
                 </div>
 
-                {{ $slot }}
-
-                <!-- Footer -->
-                <div class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 text-center">
-                    <p class="text-xs text-gray-400 dark:text-gray-500">&copy; {{ date('Y') }} BGT. All rights reserved.</p>
-                </div>
             </div>
+
+
+            <!-- RIGHT SIDE -->
+            <div class="w-full lg:w-[35%] bg-white shadow-2x1 flex items-center justify-center px-8 py-10 overflow-y-auto">
+                
+                <div class="w-full max-w-lg">
+                    <!-- Mobile Logo -->
+                    <div class="flex justify-center mb-8 lg:hidden">
+                        <img src="{{ asset('images/logo/logo.png') }}" class="h-14" alt="">
+                    </div>
+
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-bold text-brand-navy">
+                            Create Account
+                        </h2>
+                        <p class="text-gray-500 mt-2">
+                            Create your account to continue.
+                        </p>
+                    </div>
+
+                    {{ $slot }}
+
+                    <div class="mt-10 border-t pt-6 text-center">
+                        <p class="text-sm text-gray-400">
+                            © {{ date('Y') }} BGT. All rights reserved.
+                        </p>
+                    </div>
+                </div>
+            
+            </div>
+
         </div>
+
     </body>
 </html>
