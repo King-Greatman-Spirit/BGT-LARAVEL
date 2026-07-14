@@ -1,3 +1,4 @@
+@props(['bannerImage' => asset('images/banner/seven.jpg')])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -7,36 +8,55 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         @stack('styles')
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gradient-to-br from-brand-navy via-blue-950 to-brand-navy dark:from-gray-900 dark:via-gray-950 dark:to-gray-900">
-            <div class="mb-4">
-                <a href="/">
-                    <img src="{{ asset('images/logo/logo.png') }}" alt="BGT Logo" class="h-16 w-auto" />
-                </a>
-            </div>
+    <body class="font-sans antialiased bg-brand-navy">
 
-            <div class="w-full sm:max-w-md mt-2 px-8 py-6 bg-white/95 dark:bg-gray-800/95 shadow-xl backdrop-blur-sm overflow-hidden sm:rounded-xl border-t-4 border-brand-orange">
-                <!-- Brand accent line -->
-                <div class="text-center mb-6">
-                    <h2 class="text-xl font-bold text-brand-navy dark:text-white">Create Account</h2>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Join BGT - Your trusted partner in energy solutions</p>
+        <div class="min-h-screen flex">
+
+            <!-- LEFT PANEL -->
+            <div class="hidden lg:flex lg:w-[65%] relative overflow-hidden border-r-3 border-brand-orange">
+
+                <img src="{{ $bannerImage }}" class="absolute inset-0 w-full h-full object-cover" alt="BGT">
+
+                <div class="absolute inset-0 bg-brand-navy/20"></div>
+
+                <div class="relative z-10 flex flex-col justify-start px-16 pt-16 text-white max-w-xl h-full">
+                    <img src="{{ asset('images/logo/logo.png') }}" class="h-16 w-fit mb-4" alt="Logo">
+                    <h1 class="text-3xl font-bold leading-tight">
+                        Building Tomorrow,<br>
+                        Today.
+                    </h1>
                 </div>
 
-                {{ $slot }}
-
-                <!-- Footer -->
-                <div class="mt-6 pt-4 border-t border-gray-200 dark:border-gray-700 text-center">
-                    <p class="text-xs text-gray-400 dark:text-gray-500">&copy; {{ date('Y') }} BGT. All rights reserved.</p>
-                </div>
             </div>
+
+            <!-- RIGHT SIDE (dark card look) -->
+            <div class="w-full lg:w-[35%] bg-[#0b1220] flex items-center justify-center px-8 py-10 overflow-y-auto">
+
+                <div class="w-full max-w-md">
+
+                    <!-- Mobile Logo -->
+                    <div class="flex justify-center mb-8 lg:hidden">
+                        <img src="{{ asset('images/logo/logo.png') }}" class="h-14" alt="">
+                    </div>
+
+                    {{ $slot }}
+
+                    <div class="mt-10 border-t border-white/10 pt-6 text-center">
+                        <p class="text-sm text-white/30">
+                            © {{ date('Y') }} BGT. All rights reserved.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
+
     </body>
 </html>

@@ -31,27 +31,71 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'first_name' => ['required', 'string', 'max:255'],
-            'last_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'username' => ['required', 'string', 'max:255', 'alpha_dash', 'unique:'.User::class],
-            'phone_number' => ['nullable', 'string', 'max:20'],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
-        ]);
+        'first_name' => [
+            'required',
+            'string',
+            'max:255',
+            'regex:/^[A-Za-z]+(?:[\s\'-][A-Za-z]+)*$/',
+        ],
 
-        $user = User::create([
-            'first_name' => $request->first_name,
-            'last_name' => $request->last_name,
-            'email' => $request->email,
-            'username' => $request->username,
-            'phone_number' => $request->phone_number,
-            'password' => Hash::make($request->password),
-        ]);
+        'last_name' => [
+            'required',
+            'string',
+            'max:255',
+            'regex:/^[A-Za-z]+(?:[\s\'-][A-Za-z]+)*$/',
+        ],
 
-        event(new Registered($user));
+        'email' => [
+            'required',
+            'string',
+            'lowercase',
+            'email',
+            'max:255',
+            'unique:' . User::class,
+        ],
 
-        Auth::login($user);
+        'username' => [
+            'required',
+            'string',
+            'min:4',
+            'max:20',
+            'alpha_dash',
+            'unique:' . User::class,
+        ],
 
-        return redirect(route('dashboard', absolute: false));
+        'phone_number' => [
+            'nullable',
+            'regex:/^(?:\+234|0)[789][01]\d{8}$/',
+        ],
+
+        'password' => [
+            'required',
+            'confirmed',
+            Rules\Password::min(8)
+                ->mixedCase()
+                ->letters()
+                ->numbers()
+                ->symbols(),
+        ],
+    ],
+    [
+        'first_name.regex' => 'First name may only contain letters, spaces, apostrophes and hyphens.',
+
+        'last_name.regex' => 'Last name may only contain letters, spaces, apostrophes and hyphens.',
+
+        'username.alpha_dash' => 'Username may only contain letters, numbers, dashes and underscores.',
+
+        'username.min' => 'Username must be at least 4 characters.',
+
+        'phone_number.regex' => 'Please enter a valid Nigerian phone number.',
+
+        'password.mixed_case' => 'Password must contain both uppercase and lowercase letters.',
+
+        'password.letters' => 'Password must contain at least one letter.',
+
+        'password.numbers' => 'Password must contain at least one number.',
+
+        'password.symbols' => 'Password must contain at least one special character.',
+    ]);
     }
 }
