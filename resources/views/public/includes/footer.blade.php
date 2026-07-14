@@ -3,6 +3,39 @@
     <div class="footer-modern__inner">
     <div class="container">
       <div class="row justify-content-sm-center row-90">
+      @if(isset($company_locations) && $company_locations->count() > 0)
+        @foreach($company_locations as $location)
+        <div class="col-sm-10 col-md-6 col-lg-4">
+          <article class="box-decorated" style="margin-bottom: 20px;">
+            <h3 class="box-decorated__title feet">{{ $location->name }}</h3>
+            @if(!empty($location->address))
+            <dl class="list-terms-inline">
+              <dt style="font-weight: bolder;">Address </dt>
+              <dd>{{ $location->address }}</dd>
+            </dl>
+            @endif
+            @if(!empty($location->phone))
+            <dl class="list-terms-inline">
+              <dt style="font-weight: bolder;">Phone </dt>
+              <dd>{{ $location->phone }}</dd>
+            </dl>
+            @endif
+            @if(!empty($location->fax))
+            <dl class="list-terms-inline">
+              <dt style="font-weight: bolder;">Fax </dt>
+              <dd>{{ $location->fax }}</dd>
+            </dl>
+            @endif
+            @if(!empty($location->postal_code))
+            <dl class="list-terms-inline">
+              <dt style="font-weight: bolder;">Postal Code </dt>
+              <dd>{{ $location->postal_code }}</dd>
+            </dl>
+            @endif
+          </article>
+        </div>
+        @endforeach
+      @else
       <div class="col-sm-10 col-md-6 col-lg-4">
         <article class="box-decorated">
         <h3 class="box-decorated__title feet">Head Office</h3>
@@ -56,11 +89,12 @@
         </dl>
         </article>
       </div>
+      @endif
 
       <div class="col-sm-10 col-md-6 col-lg-4">
         <a class="brand" href="{{ route('home') }}">
-          <div class="brand__name">
-            <img src="{{ $company_links->logo ?? asset('images/logo-123x47.png') }}" alt="BGT Logo" width="350" height="100"/>
+          <div class="brand__name text-center m-auto" >
+            <img src="{{ $company_links->logo ?? asset('images/logo/logo.png') }}" alt="BGT Logo" class="text-center m-auto"/>
           </div>
         </a>
         <p class="text-small text-white">{{ $company_links->company_name ?? 'B.G. Technical Limited' }}
@@ -72,11 +106,11 @@
         <article class="box-decorated">
         <h3 class="box-decorated__title feet">Send a Message</h3>
         <dl class="list-terms-inline">
-          <dt style="font-weight: bolder;">Sales department</dt>
+          <dt style="font-weight: bolder;">Company Email</dt>
           <dd><a href="mailto:{{ $company_links->email ?? '' }}">{{ $company_links->email ?? '' }} </a></dd>
         </dl>
         <dl class="list-terms-inline">
-          <dt style="font-weight: bolder;">Website</dt>
+          <dt style="font-weight: bolder;">Company Website</dt>
           <dd>
             <a href="{{ $company_links->website_address ?? '#' }}" target="_blank" rel="noopener noreferrer">
               {{ $company_links->website_address ?? '' }}

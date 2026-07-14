@@ -1,4 +1,5 @@
 @extends('public.layouts.base')
+@section('title', 'Home')
 
 @section('content')
 
@@ -101,8 +102,8 @@
                 <div class="carousel-container" id="carousel">
                   <div class="carousel-wrapper" id="carouselWrapper">
                   </div>
-                  <button class="nav-arrow prev" id="prevBtn">‹</button>
-                  <button class="nav-arrow next" id="nextBtn">›</button>
+                  <button class="nav-arrow prev" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+                  <button class="nav-arrow next" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
                   <div class="carousel-indicators"></div>
                 </div>
             </div>
@@ -157,7 +158,7 @@
               <img src="{{ asset('storage/' . $service->image) }}" loading="lazy" alt="{{ $service->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
             </div>
             <p class="thumb-corporate__title" style="color: #f5a63f; font-size: 1.4rem;">
-              {{ explode(' ', $service->name)[0] ?? '' }} <br> {{ explode(' ', $service->name)[1] ?? '' }}
+              {{$service->name}} <br> 
             </p>
           </a>
         </div>
@@ -339,8 +340,8 @@
         @endif
       </div>
 
-      <button class="nav-arrow prev" style="background: #f5a63f;" id="prevBtn">‹</button>
-      <button class="nav-arrow next" style="background: #f5a63f;" id="nextBtn">›</button>
+      <button class="nav-arrow prev" style="background: #f5a63f;" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="nav-arrow next" style="background: #f5a63f;" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
 
       <div class="pause-overlay">Paused</div>
     </div>

@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\Company\StoreCompanySettingsRequest;
 use App\Http\Requests\Admin\Company\StoreCompanyProfilesRequest;
 use App\Models\Company\CompanyDetail;
 use App\Models\Company\CompanyProfile;
+use App\Models\Company\CompanyLocation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -17,8 +18,9 @@ class CompanySettingsController extends Controller
     {
         $company = CompanyDetail::first() ?? new CompanyDetail();
         $profiles = CompanyProfile::orderBy('order')->get();
+        $locations = CompanyLocation::orderBy('order')->get();
 
-        return view('admin.company.settings', compact('company', 'profiles'));
+        return view('admin.company.settings', compact('company', 'profiles', 'locations'));
     }
 
     public function updateDetails(StoreCompanySettingsRequest $request): RedirectResponse
@@ -82,5 +84,42 @@ class CompanySettingsController extends Controller
 
         return redirect()->route('admin.company.settings')
             ->with('success', 'Company profiles updated successfully.');
+    }
+
+    public function updateLocations(\Illuminate\Http\Request $request): RedirectResponse
+    {
+        $request->validate([
+            'locations.*.name' => 'required|string|max:255',
+            'locations.*.address' => 'nullable|string',
+            'locations.*.phone' => 'nullable|string',
+            'locations.*.fax' => 'nullable|string',
+            'locations.*.postal_code' => 'nullable|string',
+            'locations.*.order' => 'nullable|integer',
+        ]);
+
+        $keptIds = [];
+
+        if ($request->has('locations')) {
+            foreach ($request->input('locations') as $locData) {
+                $locData['order'] = $locData['order'] ?? 0;
+
+                if (!empty($locData['id'])) {
+                    $existing = CompanyLocation::find($locData['id']);
+                    if ($existing) {
+                        $existing->update($locData);
+                        $keptIds[] = $existing->id;
+                        continue;
+                    }
+                }
+
+                $new = CompanyLocation::create($locData);
+                $keptIds[] = $new->id;
+            }
+        }
+
+        CompanyLocation::whereNotIn('id', $keptIds)->delete();
+
+        return redirect()->route('admin.company.settings')
+            ->with('success', 'Company locations updated successfully.');
     }
 }

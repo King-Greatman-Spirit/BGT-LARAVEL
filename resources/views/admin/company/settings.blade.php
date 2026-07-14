@@ -26,6 +26,11 @@
                     <i class="fas fa-file-alt me-2"></i>Company Profiles
                 </button>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="company-locations-tab" data-bs-toggle="tab" data-bs-target="#company-locations" type="button" role="tab">
+                    <i class="fas fa-map-marker-alt me-2"></i>Company Locations
+                </button>
+            </li>
         </ul>
 
         <div class="tab-content" id="settingsTabContent">
@@ -74,6 +79,22 @@
                             <label for="phone_number" class="form-label required">Phone Number</label>
                             <input type="text" name="phone_number" id="phone_number" class="form-control @error('phone_number') is-invalid @enderror" value="{{ old('phone_number', $company->phone_number) }}" required>
                             @error('phone_number')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <input type="text" name="address" id="address" class="form-control @error('address') is-invalid @enderror" value="{{ old('address', $company->address) }}">
+                            @error('address')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="postal_code" class="form-label">Postal Code</label>
+                            <input type="text" name="postal_code" id="postal_code" class="form-control @error('postal_code') is-invalid @enderror" value="{{ old('postal_code', $company->postal_code) }}">
+                            @error('postal_code')
                             <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
@@ -231,6 +252,68 @@
                     </div>
                 </form>
             </div>
+            {{-- Tab 3: Company Locations --}}
+            <div class="tab-pane fade" id="company-locations" role="tabpanel">
+                @if($errors->any() && session('error_tab') === 'locations')
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('admin.company.settings.locations') }}" method="POST">
+                    @csrf
+
+                    <div id="locationsContainer">
+                        @forelse($locations as $lIdx => $location)
+                            <div class="location-item mb-4 p-3 border rounded">
+                                <input type="hidden" name="locations[{{ $lIdx }}][id]" value="{{ $location->id }}">
+                                <input type="hidden" name="locations[{{ $lIdx }}][order]" value="{{ $lIdx }}">
+                                <div class="row">
+                                    <div class="col-md-4 mb-2">
+                                        <label class="form-label required">Location Name</label>
+                                        <input type="text" name="locations[{{ $lIdx }}][name]" class="form-control" value="{{ $location->name }}" placeholder="e.g. Head Office" required>
+                                    </div>
+                                    <div class="col-md-8 mb-2">
+                                        <label class="form-label">Address</label>
+                                        <input type="text" name="locations[{{ $lIdx }}][address]" class="form-control" value="{{ $location->address }}" placeholder="Full physical address">
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label class="form-label">Phone</label>
+                                        <input type="text" name="locations[{{ $lIdx }}][phone]" class="form-control" value="{{ $location->phone }}" placeholder="Phone numbers">
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label class="form-label">Fax</label>
+                                        <input type="text" name="locations[{{ $lIdx }}][fax]" class="form-control" value="{{ $location->fax }}" placeholder="Fax numbers">
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <label class="form-label">Postal Code</label>
+                                        <input type="text" name="locations[{{ $lIdx }}][postal_code]" class="form-control" value="{{ $location->postal_code }}" placeholder="Postal code">
+                                    </div>
+                                    <div class="col-12 mt-2">
+                                        <button type="button" class="btn btn-danger btn-sm remove-location">
+                                            <i class="fas fa-trash"></i> Remove Location
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        @empty
+                            <p class="text-muted" id="noLocations">No locations added yet.</p>
+                        @endforelse
+                    </div>
+
+                    <button type="button" id="addLocation" class="btn btn-sm btn-info mt-2">
+                        <i class="fas fa-plus me-1"></i>Add Location
+                    </button>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">Save Locations</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
@@ -241,6 +324,7 @@
 
 <script>
     let profileCount = {{ max($profiles->count(), 0) }};
+    let locationCount = {{ max($locations->count(), 0) }};
 
     document.querySelectorAll('.ckeditor').forEach(textarea => {
         ClassicEditor.create(textarea).catch(console.error);
@@ -323,6 +407,56 @@
     document.querySelectorAll('.remove-profile').forEach(btn => {
         btn.addEventListener('click', function() {
             this.closest('.profile-item').remove();
+        });
+    });
+
+    // Locations handling
+    document.getElementById('addLocation')?.addEventListener('click', function() {
+        const noMsg = document.getElementById('noLocations');
+        if (noMsg) noMsg.remove();
+        const container = document.getElementById('locationsContainer');
+        const div = document.createElement('div');
+        div.className = 'location-item mb-4 p-3 border rounded';
+        div.innerHTML = `
+            <input type="hidden" name="locations[${locationCount}][order]" value="${locationCount}">
+            <div class="row">
+                <div class="col-md-4 mb-2">
+                    <label class="form-label required">Location Name</label>
+                    <input type="text" name="locations[${locationCount}][name]" class="form-control" placeholder="e.g. Head Office" required>
+                </div>
+                <div class="col-md-8 mb-2">
+                    <label class="form-label">Address</label>
+                    <input type="text" name="locations[${locationCount}][address]" class="form-control" placeholder="Full physical address">
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Phone</label>
+                    <input type="text" name="locations[${locationCount}][phone]" class="form-control" placeholder="Phone numbers">
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Fax</label>
+                    <input type="text" name="locations[${locationCount}][fax]" class="form-control" placeholder="Fax numbers">
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Postal Code</label>
+                    <input type="text" name="locations[${locationCount}][postal_code]" class="form-control" placeholder="Postal code">
+                </div>
+                <div class="col-12 mt-2">
+                    <button type="button" class="btn btn-danger btn-sm remove-location">
+                        <i class="fas fa-trash"></i> Remove Location
+                    </button>
+                </div>
+            </div>
+        `;
+        div.querySelector('.remove-location').addEventListener('click', function() {
+            div.remove();
+        });
+        container.appendChild(div);
+        locationCount++;
+    });
+
+    document.querySelectorAll('.remove-location').forEach(btn => {
+        btn.addEventListener('click', function() {
+            this.closest('.location-item').remove();
         });
     });
 </script>

@@ -1,4 +1,5 @@
 @extends('public.layouts.base')
+@section('title', $service->name ?? 'Service')
 
 @section('content')
 

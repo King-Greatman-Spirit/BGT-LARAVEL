@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="wide wow-animation" lang="en">
 <head>
-<title>BGT | @if(isset($title)){{ $title }}@endif</title>
+<title>BGT | @yield('title', 'Energy Infrastructure Services')</title>
 <meta name="keywords" content="pipeline services, well services, pipeline construction, inline inspection, upstream chemical cleaning, pigs manufacture, production enhancement, wireline services, wellhead protection, oil and gas services, pipeline pigging, pipeline cleaning, profile survey, pipeline hydro testing, nitrogen generation, leak detection, cased hole logging, open hole logging, perforations, pipe recovery, cement evaluation, gravel packing, frack packing, well stimulation, well kill, high pressure pumping, oilfield chemicals, production treating chemicals, gas treating chemicals, chemical de-waxing, chemical de-scaling, chemical de-sanding, tank cleaning, anti-tamper locks, remote monitoring, interlocks" />
 <meta name="author" content="King Greatman Spirit" />
 <meta name="robots" content="index, follow" />
@@ -41,7 +41,7 @@
     background-color: rgba(0, 0, 91, 0.8);
     color: #fff;
     border: none;
-    font-size: 24px;
+    font-size: 0px !important; /* Hide default text */
     cursor: pointer;
     transition: background-color 1s ease;
   }
@@ -59,6 +59,41 @@
   .owl-carousel .owl-nav button.owl-next:focus {
     outline: none;
   }
+
+  .owl-prev::before,
+  .owl-next::before,
+  .swiper-button-prev::after,
+  .swiper-button-next::after {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-size: 24px !important;
+  }
+  .owl-prev::before,
+  .swiper-button-prev::after {
+    content: "\f053" !important; /* fa-chevron-left */
+  }
+  .owl-next::before,
+  .swiper-button-next::after {
+    content: "\f054" !important; /* fa-chevron-right */
+  }
+  
+  /* Hide the text added by navText in JS */
+  .owl-arrow {
+    display: none !important;
+  }
+
+  .owl-outer-navigation .owl-prev::before,
+  .owl-outer-navigation .owl-next::before {
+    display: inline-block;
+  }
+
+  /* Fix breadcrumbs icon */
+  .breadcrumbs-custom li:after {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    content: "\f105" !important; /* fa-angle-right */
+  }
+
   .carousel-container {
     position: relative;
     width: 100%;

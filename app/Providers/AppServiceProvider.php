@@ -32,6 +32,12 @@ class AppServiceProvider extends ServiceProvider
             $view->with('service_links', \App\Models\Service\Service::all());
         });
 
+        // Add company_locations for the footer
+        View::share('company_locations', \App\Models\Company\CompanyLocation::orderBy('order', 'asc')->get());
+
+        // Add company_links (details) for contact info across the site
+        View::share('company_links', \App\Models\Company\CompanyDetail::first());
+
         $this->configureRateLimiting();
     }
 
@@ -40,6 +46,10 @@ class AppServiceProvider extends ServiceProvider
      */
     protected function configureRateLimiting(): void
     {
-        //
+        \Illuminate\Support\Facades\RateLimiter::for('contact-us', function (\Illuminate\Http\Request $request) {
+            return \Illuminate\Cache\RateLimiting\Limit::perDay(2)->by($request->ip())->response(function () {
+                return back()->with('info', 'You have reached the daily limit of 2 contact form submissions. Please try again tomorrow.');
+            });
+        });
     }
 }

@@ -15,6 +15,7 @@ Route::get('/testimonials', [PageController::class, 'testimonials'])->name('test
 Route::get('/blog', [PageController::class, 'blog'])->name('blog');
 Route::get('/blog/{slug}', [PageController::class, 'article'])->name('article');
 Route::get('/contact-us', [PageController::class, 'contactUs'])->name('contact_us');
+Route::post('/contact-us', [PageController::class, 'storeLead'])->middleware('throttle:contact-us')->name('contact-us.store');
 Route::get('/careers', [PageController::class, 'careers'])->name('career');
 Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
 Route::get('/project/{slug}', [PageController::class, 'project'])->name('project');
@@ -68,6 +69,7 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/company/settings', [\App\Http\Controllers\Admin\Company\CompanySettingsController::class, 'edit'])->name('company.settings');
     Route::post('/company/settings', [\App\Http\Controllers\Admin\Company\CompanySettingsController::class, 'updateDetails'])->name('company.settings.update');
     Route::post('/company/settings/profiles', [\App\Http\Controllers\Admin\Company\CompanySettingsController::class, 'updateProfiles'])->name('company.settings.profiles');
+    Route::post('/company/settings/locations', [\App\Http\Controllers\Admin\Company\CompanySettingsController::class, 'updateLocations'])->name('company.settings.locations');
     Route::get('/company/awards', [\App\Http\Controllers\Admin\Company\AwardController::class, 'index'])->name('company.awards.index');
     Route::get('/company/awards/create', [\App\Http\Controllers\Admin\Company\AwardController::class, 'create'])->name('company.awards.create');
     Route::post('/company/awards', [\App\Http\Controllers\Admin\Company\AwardController::class, 'store'])->name('company.awards.store');
@@ -148,8 +150,10 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::delete('/faq/questions/{faq_question}', [\App\Http\Controllers\Admin\Faq\FaqQuestionController::class, 'destroy'])->name('faq.questions.destroy');
 
     // Leads
-    Route::get('/leads', function () { return view('admin.leads.index'); })->name('leads.index');
-    Route::get('/leads/{lead}', function () { return view('admin.leads.show'); })->name('leads.show');
+    Route::get('/leads', [AdminLeadController::class, 'index'])->name('leads.index');
+    Route::get('/leads/{lead}', [AdminLeadController::class, 'show'])->name('leads.show');
+    Route::patch('/leads/{lead}/status', [AdminLeadController::class, 'updateStatus'])->name('leads.status.update');
+    Route::delete('/leads/{lead}', [AdminLeadController::class, 'destroy'])->name('leads.destroy');
 
     // HR
     Route::get('/hr/staff', function () { return view('admin.hr.staff.index'); })->name('hr.staff.index');

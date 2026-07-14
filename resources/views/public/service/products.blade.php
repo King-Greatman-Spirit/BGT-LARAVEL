@@ -1,4 +1,5 @@
 @extends('public.layouts.base')
+@section('title', 'Products')
 
 @section('content')
 

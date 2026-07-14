@@ -1,4 +1,5 @@
 @extends('public.layouts.base')
+@section('title', 'Testimonials')
 
 @section('content')
 
@@ -30,7 +31,7 @@
                           <img class="quote-creative__image"
                             src="{{ asset('storage/' . $testimonial->image) }}" 
                             loading="lazy"
-                            alt="{{ $testimonial->company_name ?? '' }} Picture"
+                            alt="{{ $testimonial->name ?? '' }}"
                             width="200" style="height: 60px;"
                       />
 
@@ -41,8 +42,8 @@
                           "{{ $testimonial->content ?? '' }}"
                       </p>
                       <ul class="quote-creative__meta">
-                          <li><span class="cite">{{ $testimonial->company_name ?? '' }}</span></li>|
-                          <li><span class="small">{{ $testimonial->location ?? '' }}.</span></li>
+                          <li><span class="cite">{{ $testimonial->name ?? '' }}</span></li>|
+                          <li><span class="small">{{ $testimonial->position ?? '' }}</span></li>
                       </ul>
                   </div>
               </article>
@@ -140,7 +141,7 @@
                       @foreach($partners as $partner)
                         <div class="item">
                             <a class="link-image">
-                                <img src="{{ asset('storage/' . $partner->logo) }}" loading="lazy" alt="{{ $partner->name ?? '' }} Picture" width="156" height="80"/>
+                                <img src="{{ asset('storage/' . $partner->logo) }}" loading="lazy" alt="{{ $partner->name ?? '' }}" width="156" height="80"/>
                             </a>
                         </div>
                       @endforeach
@@ -228,7 +229,7 @@
                       @foreach($clients as $client)
                         <div class="item">
                             <a class="link-image">
-                                <img src="{{ asset('storage/' . $client->logo) }}" loading="lazy" alt="{{ $client->name ?? '' }} Picture" width="156" height="80"/>
+                                <img src="{{ asset('storage/' . $client->logo) }}" loading="lazy" alt="{{ $client->name ?? '' }}" width="156" height="80"/>
                             </a>
                         </div>
                       @endforeach

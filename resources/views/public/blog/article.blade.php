@@ -1,4 +1,5 @@
 @extends('public.layouts.base')
+@section('title', $article->title ?? 'Article')
 
 @section('content')
 <div class="page">

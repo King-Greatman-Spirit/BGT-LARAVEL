@@ -1,4 +1,5 @@
 @extends('public.layouts.base')
+@section('title', 'Gallery')
 
 @section('content')
 
@@ -51,11 +52,11 @@
         }
       }'
     >
-      @if(isset($recognitions))
-        @foreach($recognitions as $recognition)
+      @if(isset($awards))
+        @foreach($awards as $item)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </div>
         </div>
         @endforeach
@@ -98,15 +99,15 @@
         }
       }'
     >
-			@if(isset($awards))
-			  @foreach($awards as $award)
+			@if(isset($our_excellence))
+			  @foreach($our_excellence as $item)
 				<div class="thumb-janez">
 					<figure class="thumb-janez__image-wrap">
-            <img src="{{ asset('storage/' . $award->image) }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
+            <img src="{{ asset('storage/' . $item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </figure>
 					<div class="thumb-janez__content bg-gray-dark">
 						<div class="thumb-janez__content-inner">
-							<h3>{{ $award->name ?? '' }}</h3>
+							<h3>{{ $item->name ?? '' }}</h3>
 						</div>
 					</div>
 				</div>
@@ -158,7 +159,7 @@
         @foreach($sites_visits as $site)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </div>
         </div>
         @endforeach
@@ -207,7 +208,7 @@
 			  @foreach($conferences as $con)
 				<div class="thumb-janez">
 					<figure class="thumb-janez__image-wrap">
-            <img src="{{ asset('storage/' . $con->image) }}" loading="lazy" alt="{{ $con->name ?? '' }}" width="481" height="383"/>
+            <img src="{{ asset('storage/' . $con->image) }}" loading="lazy" alt="{{ $con->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </figure>
 					<div class="thumb-janez__content bg-gray-dark">
 						<div class="thumb-janez__content-inner">
@@ -262,7 +263,7 @@
         @foreach($base_visits as $base)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $base->image) }}" loading="lazy" alt="{{ $base->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $base->image) }}" loading="lazy" alt="{{ $base->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </div>
         </div>
         @endforeach
@@ -311,7 +312,7 @@
         @foreach($hand_shakes as $hand)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $hand->image) }}" loading="lazy" alt="{{ $hand->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ asset('storage/' . $hand->image) }}" loading="lazy" alt="{{ $hand->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </div>
         </div>
         @endforeach

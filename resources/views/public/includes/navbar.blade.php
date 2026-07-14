@@ -8,7 +8,7 @@
           <div class="rd-navbar-panel">
             <button class="rd-navbar-toggle" data-rd-navbar-toggle=".rd-navbar-nav-wrap"><span></span></button>
             <div class="rd-navbar-brand"><a class="brand" href="{{ route('home') }}">
-                <div class="brand__name"><img src="{{ $company_links->logo ?? asset('images/logo-123x47.png') }}" alt="BGT Logo" width="123" height="47"/>
+                <div class="brand__name"><img src="{{ $company_links->logo ?? asset('images/logo/logo.png') }}" alt="BGT Logo" width="123" height="47"/>
                 </div></a></div>
           </div>
           <div class="rd-navbar-content-outer">

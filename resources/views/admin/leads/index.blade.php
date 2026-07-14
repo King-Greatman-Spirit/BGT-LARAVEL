@@ -75,6 +75,7 @@
             <div class="text-center py-4">
                 <p class="text-muted mb-3">No leads found.</p>
             </div>
+        @endforelse
 
     </div>
 </div>

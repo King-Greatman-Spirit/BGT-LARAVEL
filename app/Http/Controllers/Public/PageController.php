@@ -37,7 +37,9 @@ class PageController extends Controller
     {
         $awards = Award::latest()->get();
         $recognitions = Recognition::latest()->get();
-        return view('public.company.about_us', compact('awards', 'recognitions'));
+        $clients = Client::latest()->get();
+        $partners = Partner::latest()->get();
+        return view('public.company.about_us', compact('awards', 'recognitions', 'clients', 'partners'));
     }
 
     public function testimonials()
@@ -65,7 +67,42 @@ class PageController extends Controller
 
     public function contactUs()
     {
-        return view('public.enquiry.contact_us');
+        $services = Service::orderBy('title')->get();
+        return view('public.enquiry.contact_us', compact('services'));
+    }
+
+    public function storeLead(Request $request)
+    {
+        $validated = $request->validate([
+            'full_name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'phone_number' => 'nullable|string|max:255',
+            'company_name' => 'nullable|string|max:255',
+            'job_title' => 'nullable|string|max:255',
+            'service' => 'nullable|string|max:255',
+            'channel' => 'nullable|string|max:255',
+            'message' => 'required|string|min:10',
+            'others' => 'nullable|string|max:255',
+        ]);
+
+        $message = $validated['message'];
+        if (!empty($validated['others'])) {
+            $message .= "\n\nOther details: " . $validated['others'];
+        }
+
+        \App\Models\Lead\Lead::create([
+            'full_name' => $validated['full_name'],
+            'email' => $validated['email'],
+            'phone_number' => $validated['phone_number'] ?? null,
+            'company_name' => $validated['company_name'] ?? null,
+            'job_title' => $validated['job_title'] ?? null,
+            'service_requested' => $validated['service'] ?? null,
+            'channel' => $validated['channel'] ?? null,
+            'message' => $message,
+            'status' => 'New',
+        ]);
+
+        return back()->with('success', 'Thank you for contacting us! We will get back to you shortly.');
     }
 
     public function careers()
@@ -75,8 +112,8 @@ class PageController extends Controller
 
     public function gallery()
     {
-        $recognitions = GalleryItem::where('event_type', 'Industry Awards & Recognitions')->latest()->get();
-        $awards = GalleryItem::where('event_type', 'Celebrating Our Excellence')->latest()->get();
+        $awards = Recognition::all();
+        $our_excellence = Award::all();
         
         $sites_visits = GalleryItem::where('event_type', 'Site Visits & Field Operations')->latest()->get();
         $conferences = GalleryItem::where('event_type', 'BGT Executives at Conferences')->latest()->get();
@@ -84,7 +121,7 @@ class PageController extends Controller
         $hand_shakes = GalleryItem::where('event_type', 'Celebrating Distinction')->latest()->get();
 
         return view('public.gallery.gallery', compact(
-            'recognitions', 'awards', 'sites_visits', 'conferences', 'base_visits', 'hand_shakes'
+            'awards', 'our_excellence', 'sites_visits', 'conferences', 'base_visits', 'hand_shakes'
         ));
     }
 

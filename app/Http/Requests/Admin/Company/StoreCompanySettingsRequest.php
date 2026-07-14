@@ -18,6 +18,8 @@ class StoreCompanySettingsRequest extends FormRequest
             'website_address' => ['required', 'url', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'phone_number' => ['required', 'string', 'max:50'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'postal_code' => ['nullable', 'string', 'max:50'],
             'vision' => ['nullable', 'string'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
             'social_platforms' => ['nullable', 'array'],

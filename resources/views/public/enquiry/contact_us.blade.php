@@ -1,4 +1,5 @@
 @extends('public.layouts.base')
+@section('title', 'Contact Us')
 
 @section('content')
 
@@ -70,6 +71,11 @@
               <label class="field select form-input">
                 <select name="service" id="service" class="form-control">
                   <option value="">Select Service</option>
+                  @if(isset($services))
+                    @foreach($services as $service)
+                      <option value="{{ $service->title }}" {{ old('service') == $service->title ? 'selected' : '' }}>{{ $service->title }}</option>
+                    @endforeach
+                  @endif
                 </select>
               </label>
             </div>
@@ -78,6 +84,11 @@
               <label class="field select form-input">
                 <select name="channel" id="channel" class="form-control">
                   <option value="">Select Channel</option>
+                  <option value="Google Search" {{ old('channel') == 'Google Search' ? 'selected' : '' }}>Google Search</option>
+                  <option value="Social Media" {{ old('channel') == 'Social Media' ? 'selected' : '' }}>Social Media</option>
+                  <option value="Referral" {{ old('channel') == 'Referral' ? 'selected' : '' }}>Referral</option>
+                  <option value="Event/Conference" {{ old('channel') == 'Event/Conference' ? 'selected' : '' }}>Event/Conference</option>
+                  <option value="Other" {{ old('channel') == 'Other' ? 'selected' : '' }}>Other</option>
                 </select>
               </label>
             </div>
@@ -160,8 +171,8 @@
         <div class="unit flex-row unit-spacing-xxs">
           <div class="unit-left"></div>
           <div class="unit-body">
-            <span class="icon icon-md icon-primary material-icons-local_phone"></span>
-            <a href="callto:#">+234-916-998-9679</a>
+            <span class="icon icon-md icon-primary fa-solid fa-phone"></span>
+            <a href="callto:{{ $company_links->phone_number ?? '' }}">{{ $company_links->phone_number ?? '' }}</a>
           </div>
         </div>
       </div>
@@ -170,27 +181,36 @@
         <div class="unit flex-row unit-spacing-xxs">
           <div class="unit-left"></div>
           <div class="unit-body">
-            <span class="icon icon-md icon-primary mdi mdi-email-outline"></span>
-            <a href="mailto:#">{{ $company_links->email ?? '' }}</a>
+            <span class="icon icon-md icon-primary fa-solid fa-envelope"></span>
+            <a href="mailto:{{ $company_links->email ?? '' }}">{{ $company_links->email ?? '' }}</a>
           </div>
         </div>
       </div>
       <div class="layout-bordered__aside-item">
         <p class="heading-9" style="color: #f5a63f; margin-bottom: 15px;">Our Presence: </p>
         <div class="unit flex-row unit-spacing-xxs">
-          <div class="unit-body" style="color: black;">
-            <span class="icon icon-md icon-primary material-icons-location_on"></span>
-            {{ $company_links->address_line_1 ?? '' }}, {{ $company_links->city ?? '' }}, {{ $company_links->state ?? '' }},
-            {{ $company_links->country ?? '' }}.
-          </div>
-          <div class="unit-body" style="color: black;">
-            <span class="icon icon-md icon-primary material-icons-location_on"></span>
-            1 Femi Sule Street, Dideolu Estate, Behind Ark Towers, Off Ligali Ayorinde, Victoria Island, Lagos, Nigeria.
-          </div>
-          <div class="unit-body" style="color: black;">
-            <span class="icon icon-md icon-primary material-icons-location_on"></span>
-            12808 West Airport Blvd Suite 250, Sugar Land, TX 77478, USA.
-          </div>
+          @if(isset($company_locations) && $company_locations->count() > 0)
+            @foreach($company_locations as $location)
+              <div class="unit-body" style="color: black; margin-bottom: 10px;">
+                <span class="icon icon-md icon-primary fa-solid fa-location-dot"></span>
+                <strong>{{ $location->name }}:</strong> {{ $location->address }}
+              </div>
+            @endforeach
+          @else
+            <div class="unit-body" style="color: black; margin-bottom: 10px;">
+              <span class="icon icon-md icon-primary fa-solid fa-location-dot"></span>
+              {{ $company_links->address_line_1 ?? '' }}, {{ $company_links->city ?? '' }}, {{ $company_links->state ?? '' }},
+              {{ $company_links->country ?? '' }}.
+            </div>
+            <div class="unit-body" style="color: black; margin-bottom: 10px;">
+              <span class="icon icon-md icon-primary fa-solid fa-location-dot"></span>
+              1 Femi Sule Street, Dideolu Estate, Behind Ark Towers, Off Ligali Ayorinde, Victoria Island, Lagos, Nigeria.
+            </div>
+            <div class="unit-body" style="color: black; margin-bottom: 10px;">
+              <span class="icon icon-md icon-primary fa-solid fa-location-dot"></span>
+              12808 West Airport Blvd Suite 250, Sugar Land, TX 77478, USA.
+            </div>
+          @endif
         </div>
       </div>
     </div>

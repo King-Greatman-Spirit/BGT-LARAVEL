@@ -1,6 +1,7 @@
 @extends('public.layouts.base')
+@section('title', 'About Us')
 
-@section('content')background-color
+@section('content')
 
 <div class="page">
 
@@ -44,8 +45,8 @@
                 <div class="carousel-container" id="carousel">
                   <div class="carousel-wrapper" id="carouselWrapper">
                   </div>
-                  <button class="nav-arrow prev" id="prevBtn">‹</button>
-                  <button class="nav-arrow next" id="nextBtn">›</button>
+                  <button class="nav-arrow prev" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+                  <button class="nav-arrow next" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
                   <div class="carousel-indicators"></div>
                 </div>
             </div>
