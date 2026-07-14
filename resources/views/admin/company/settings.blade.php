@@ -138,7 +138,7 @@
                             <div class="social-link-row mb-3" id="socialLinkTemplate" style="display: none;">
                                 <div class="row">
                                     <div class="col-md-5">
-                                        <select name="social_platforms[]" class="form-control">
+                                        <select name="social_platforms[]" class="form-control" disabled>
                                             <option value="">Select Platform</option>
                                             <option value="Facebook">Facebook</option>
                                             <option value="Twitter">Twitter</option>
@@ -149,7 +149,7 @@
                                         </select>
                                     </div>
                                     <div class="col-md-5">
-                                        <input type="url" name="social_urls[]" class="form-control" placeholder="https://">
+                                        <input type="url" name="social_urls[]" class="form-control" placeholder="https://" disabled>
                                     </div>
                                     <div class="col-md-2">
                                         <button type="button" class="btn btn-danger remove-social-row">
@@ -352,8 +352,12 @@
         const newRow = template.cloneNode(true);
         newRow.style.display = 'block';
         newRow.removeAttribute('id');
-        newRow.querySelector('select').value = '';
-        newRow.querySelector('input').value = '';
+        const selectElement = newRow.querySelector('select');
+        const inputElement = newRow.querySelector('input');
+        selectElement.removeAttribute('disabled');
+        inputElement.removeAttribute('disabled');
+        selectElement.value = '';
+        inputElement.value = '';
         newRow.querySelector('.remove-social-row').addEventListener('click', function() {
             newRow.remove();
         });

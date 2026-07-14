@@ -70,10 +70,10 @@
             <div class="col-md-6">
               <label class="field select form-input">
                 <select name="service" id="service" class="form-control">
-                  <option value="">Select Service</option>
+                  <option value="" disabled selected>Select Service</option>
                   @if(isset($services))
                     @foreach($services as $service)
-                      <option value="{{ $service->title }}" {{ old('service') == $service->title ? 'selected' : '' }}>{{ $service->title }}</option>
+                      <option value="{{ $service->name }}" {{ old('service') == $service->name ? 'selected' : '' }} class="">{{ $service->name }}</option>
                     @endforeach
                   @endif
                 </select>
@@ -83,7 +83,7 @@
             <div class="col-md-6">
               <label class="field select form-input">
                 <select name="channel" id="channel" class="form-control">
-                  <option value="">Select Channel</option>
+                  <option value="" disabled selected>Where did you hear about us?</option>
                   <option value="Google Search" {{ old('channel') == 'Google Search' ? 'selected' : '' }}>Google Search</option>
                   <option value="Social Media" {{ old('channel') == 'Social Media' ? 'selected' : '' }}>Social Media</option>
                   <option value="Referral" {{ old('channel') == 'Referral' ? 'selected' : '' }}>Referral</option>

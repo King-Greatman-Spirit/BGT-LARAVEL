@@ -21,5 +21,30 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+        $this->call(ArticlesTableSeeder::class);
+        $this->call(AuthorsTableSeeder::class);
+        $this->call(AwardsTableSeeder::class);
+        $this->call(CitiesTableSeeder::class);
+        $this->call(ClientsTableSeeder::class);
+        $this->call(CompanyDetailsTableSeeder::class);
+        $this->call(CompanyLocationsTableSeeder::class);
+        $this->call(CompanyProfilesTableSeeder::class);
+        $this->call(CountriesTableSeeder::class);
+        $this->call(FaqCategoriesTableSeeder::class);
+        $this->call(FaqQuestionsTableSeeder::class);
+        $this->call(GalleryItemsTableSeeder::class);
+        $this->call(LeadsTableSeeder::class);
+        $this->call(ManagersTableSeeder::class);
+        $this->call(NewslettersTableSeeder::class);
+        $this->call(PartnersTableSeeder::class);
+        $this->call(ProjectImagesTableSeeder::class);
+        $this->call(ProjectsTableSeeder::class);
+        $this->call(RecognitionsTableSeeder::class);
+        $this->call(ServiceProcessesTableSeeder::class);
+        $this->call(ServicesTableSeeder::class);
+        $this->call(StaffTableSeeder::class);
+        $this->call(StatesTableSeeder::class);
+        $this->call(TestimonialsTableSeeder::class);
+        $this->call(UsersTableSeeder::class);
     }
 }

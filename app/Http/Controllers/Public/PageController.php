@@ -67,7 +67,7 @@ class PageController extends Controller
 
     public function contactUs()
     {
-        $services = Service::orderBy('title')->get();
+        $services = Service::orderBy('name')->get();
         return view('public.enquiry.contact_us', compact('services'));
     }
 

@@ -330,8 +330,8 @@
                 {{ $testimonial->content ?? '' }}
               </p>
               <ul class="carousel-testimonial-meta">
-                <li><span class="carousel-testimonial-name">{{ $testimonial->company_name ?? '' }}</span></li> ||
-                <li><span class="carousel-testimonial-position">{{ $testimonial->location ?? '' }}</span></li>
+                <li><span class="carousel-testimonial-name">{{ $testimonial->name ?? '' }}</span></li> ||
+                <li><span class="carousel-testimonial-position">{{ $testimonial->location ?? 'Nigeria' }}</span></li>
               </ul>
             </div>
           </article>
