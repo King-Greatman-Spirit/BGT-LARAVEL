@@ -1,7 +1,7 @@
 <x-guest-layout :banner-image="asset('images/banner/six.jpg')">
     <div class="mb-8">
-        <h2 class="text-2xl font-bold text-white">Welcome Back</h2>
-        <p class="text-sm text-white/50 mt-1">Sign in to your BGT account</p>
+        <h2 class="text-2xl font-bold text-white">Welcome Back, ADMIN</h2>
+        <p class="text-sm text-white/50 mt-1">Sign in to your BGT ADMIN account</p>
     </div>
 
     <x-auth-session-status class="mb-4" :status="session('status')" />
