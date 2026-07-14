@@ -1,3 +1,4 @@
+@props(['bannerImage' => asset('images/banner/seven.jpg')])
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
@@ -20,7 +21,7 @@
             <!-- LEFT PANEL -->
             <div class="hidden lg:flex lg:w-[65%] relative overflow-hidden border-r-3 border-brand-orange">
 
-                <img src="{{ asset('images/banner/seven.jpg') }}" class="absolute inset-0 w-full h-full object-cover" alt="BGT">
+                <img src="{{ $bannerImage }}" class="absolute inset-0 w-full h-full object-cover" alt="BGT">
 
                 <div class="absolute inset-0 bg-brand-navy/20"></div>
 
