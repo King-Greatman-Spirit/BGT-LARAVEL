@@ -29,42 +29,12 @@
                 <div class="absolute inset-0 bg-brand-navy/20"></div>
 
                 <!-- Content -->
-                <div class="relative z-10 flex flex-col justify-center px-20 text-white max-w-2xl">
-
-                    <img src="{{ asset('images/logo/logo.png') }}" class="h-16 w-fit mb-8" alt="Logo">
-                    <h1 class="text-5xl font-bold leading-tight">
-                        Building Tomorrow, Today.
+                <div class="relative z-10 flex flex-col justify-start px-16 pt-16 text-white max-w-xl h-full">
+                    <img src="{{ asset('images/logo/logo.png') }}" class="h-16 w-fit mb-4" alt="Logo">
+                    <h1 class="text-3xl font-bold leading-tight">
+                        Building Tomorrow,<br>
+                        Today.
                     </h1>
-
-                    <p class="mt-6 text-lg leading-8 text-gray-200">
-                        Join one of Nigeria's trusted engineering companies delivering
-                        innovative energy, procurement and pipeline solutions.
-                    </p>
-
-                    <div class="mt-10 space-y-4">
-
-                        <div class="flex items-center gap-3">
-                            <span class="text-brand-orange text-xl">✓</span>
-                            Engineering Excellence
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <span class="text-brand-orange text-xl">✓</span>
-                            Pipeline Construction
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <span class="text-brand-orange text-xl">✓</span>
-                            Procurement Solutions
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                            <span class="text-brand-orange text-xl">✓</span>
-                            Safety & Innovation
-                        </div>
-
-                    </div>
-
                 </div>
 
             </div>

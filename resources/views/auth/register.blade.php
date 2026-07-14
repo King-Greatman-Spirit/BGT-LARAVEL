@@ -60,32 +60,22 @@
                 </button>
             </div>
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
-            <div class="mt-3">
-
+            <div id="strnegthContainer" class="mt-3 hidden">
                 <div class="flex justify-between text-sm">
-
                     <span class="text-gray-500">
                         Password Strength
                     </span>
-
                     <span id="passwordStrengthText"
                         class="font-medium text-gray-500">
-
                         —
                     </span>
-
                 </div>
-
                 <div class="mt-2 h-2 w-full rounded-full bg-gray-200 overflow-hidden">
-
                     <div
                         id="passwordStrengthBar"
                         class="h-full w-0 rounded-full transition-all duration-300">
-
                     </div>
-
                 </div>
-
             </div>
         </div>
 
@@ -158,9 +148,8 @@ setupPasswordToggle('togglePassword', 'password', 'passwordIcon');
 setupPasswordToggle('togglePasswordConfirmation', 'password_confirmation', 'passwordConfirmationIcon');
 
 const password = document.getElementById("password");
-
+const strengthContainer = document.getElementById("strengthContainer");
 const strengthBar = document.getElementById("passwordStrengthBar");
-
 const strengthText = document.getElementById("passwordStrengthText");
 
 password.addEventListener("input", function () {
