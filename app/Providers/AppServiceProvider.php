@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Schema;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -33,10 +34,14 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Add company_locations for the footer
-        View::share('company_locations', \App\Models\Company\CompanyLocation::orderBy('order', 'asc')->get());
+        if (Schema::hasTable('company_locations')) {
+            View::share('company_locations', \App\Models\Company\CompanyLocation::orderBy('order', 'asc')->get());
+        }
 
         // Add company_links (details) for contact info across the site
-        View::share('company_links', \App\Models\Company\CompanyDetail::first());
+        if (Schema::hasTable('company_details')) {
+            View::share('company_links', \App\Models\Company\CompanyDetail::first());
+        }
 
         $this->configureRateLimiting();
     }

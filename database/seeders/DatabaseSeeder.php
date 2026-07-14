@@ -18,11 +18,12 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Test User',
+            // 'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
-        $this->call(ArticlesTableSeeder::class);
+        $this->call(UsersTableSeeder::class);
         $this->call(AuthorsTableSeeder::class);
+        $this->call(ArticlesTableSeeder::class);
         $this->call(AwardsTableSeeder::class);
         $this->call(CitiesTableSeeder::class);
         $this->call(ClientsTableSeeder::class);
@@ -37,14 +38,13 @@ class DatabaseSeeder extends Seeder
         $this->call(ManagersTableSeeder::class);
         $this->call(NewslettersTableSeeder::class);
         $this->call(PartnersTableSeeder::class);
-        $this->call(ProjectImagesTableSeeder::class);
         $this->call(ProjectsTableSeeder::class);
+        $this->call(ProjectImagesTableSeeder::class);
         $this->call(RecognitionsTableSeeder::class);
-        $this->call(ServiceProcessesTableSeeder::class);
         $this->call(ServicesTableSeeder::class);
+        $this->call(ServiceProcessesTableSeeder::class);
         $this->call(StaffTableSeeder::class);
         $this->call(StatesTableSeeder::class);
         $this->call(TestimonialsTableSeeder::class);
-        $this->call(UsersTableSeeder::class);
     }
 }
