@@ -61,6 +61,27 @@ class ProfileTest extends TestCase
         $this->assertNotNull($user->refresh()->email_verified_at);
     }
 
+    public function test_single_word_name_can_be_saved_without_error(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this
+            ->actingAs($user)
+            ->patch('/profile', [
+                'name' => 'Greatestmaneva',
+                'email' => 'single@example.com',
+            ]);
+
+        $response
+            ->assertSessionHasNoErrors()
+            ->assertRedirect('/profile');
+
+        $user->refresh();
+
+        $this->assertSame('Greatestmaneva', $user->first_name);
+        $this->assertSame('', $user->last_name);
+    }
+
     public function test_user_can_delete_their_account(): void
     {
         $user = User::factory()->create();

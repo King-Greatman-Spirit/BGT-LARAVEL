@@ -90,7 +90,10 @@
 <script>
     $(document).ready(function() {
         if (!$.fn.DataTable.isDataTable('.table-datatable')) {
-            $('.table-datatable').DataTable();
+            $('.table-datatable').DataTable({
+                pageLength: 10,
+                lengthMenu: [[3, 5, 10, 25, 50, 100], [3, 5, 10, 25, 50, 100]]
+            });
         }
     });
 </script>

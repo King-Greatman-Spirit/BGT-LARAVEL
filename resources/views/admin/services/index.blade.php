@@ -71,7 +71,17 @@
 <script>
     $(document).ready(function() {
         if (!$.fn.DataTable.isDataTable('.table-datatable')) {
-            $('.table-datatable').DataTable();
+            $('.table-datatable').DataTable({
+                paging: true,
+                searching: true,
+                ordering: true,
+                info: true,
+                pageLength: 10,
+                lengthMenu: [[3, 5, 10, 25, 50, 100], [3, 5, 10, 25, 50, 100]],
+                dom: "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>>" +
+                     "<'row'<'col-sm-12'tr>>" +
+                     "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
+            });
         }
     });
 </script>

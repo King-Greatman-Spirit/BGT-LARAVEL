@@ -39,19 +39,24 @@
                     </li>
                 </ul>
 
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item d-none d-lg-flex align-items-center me-3">
+                        <span class="text-sm fw-semibold text-muted">
+                            Hello, {{ Auth::user()->name ?: (Auth::user()->first_name ?: (Auth::user()->username ?: 'there')) }} 👋
+                        </span>
+                    </li>
                     <li class="nav-item dropdown user-menu">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                            <img src="{{ asset('images/logo/logo.png') }}" class="user-image rounded-circle shadow" alt="User Image" />
+                            <img src="{{ Auth::user()->profile_image_url }}" class="user-image rounded-circle shadow" alt="User Image" />
                             <span class="d-none d-md-inline">{{ Auth::user()->first_name ?? Auth::user()->email }}</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                             <li class="user-header text-bg-primary">
-                                <img src="{{ asset('images/logo/logo.png') }}" class="rounded-circle shadow" alt="User Image" />
+                                <img src="{{ Auth::user()->profile_image_url }}" class="rounded-circle shadow" alt="User Image" />
                                 <p>{{ Auth::user()->first_name ?? '' }} {{ Auth::user()->last_name ?? '' }}<small>{{ Auth::user()->email }}</small></p>
                             </li>
                             <li class="user-footer">
-                                <!-- <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary">Profile</a> -->
+                                <a href="{{ route('profile.edit') }}" class="btn btn-outline-secondary">Profile</a>
                                 <form method="POST" action="{{ route('logout') }}" class="d-inline">
                                     @csrf
                                     <button type="submit" class="btn btn-outline-danger float-end">Sign out</button>
