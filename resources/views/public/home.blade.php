@@ -159,7 +159,7 @@
             </div>
             <p class="thumb-corporate__title" style="color: #f5a63f; font-size: 1.4rem;">
               {{$service->name}} <br> 
-            </p>
+            </p>f
           </a>
         </div>
         @endforeach

@@ -310,6 +310,7 @@
 
 <script>
   const images = [
+    { src: "{{ asset('images/home/abt0.jpeg') }}", alt: "B.G. Technical Limited Image 1" },
     { src: "{{ asset('images/home/abt1.jpeg') }}", alt: "B.G. Technical Limited Image 1" },
     { src: "{{ asset('images/home/abt2.jpg') }}", alt: "B.G. Technical Limited Image 2" },
     { src: "{{ asset('images/home/abt3.jpg') }}", alt: "B.G. Technical Limited Image 3" },
