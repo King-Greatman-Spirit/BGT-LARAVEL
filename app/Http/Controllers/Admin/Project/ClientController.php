@@ -13,7 +13,7 @@ class ClientController extends Controller
 {
     public function index(): View
     {
-        $clients = Client::latest()->paginate(10);
+        $clients = Client::latest()->get();
 
         return view('admin.projects.clients.index', compact('clients'));
     }

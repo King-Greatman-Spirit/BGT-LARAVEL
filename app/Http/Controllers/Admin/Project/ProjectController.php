@@ -18,7 +18,7 @@ class ProjectController extends Controller
 {
     public function index(): View
     {
-        $projects = Project::with('client', 'city.state.country')->latest()->paginate(10);
+        $projects = Project::with('client', 'city.state.country')->latest()->get();
 
         return view('admin.projects.index', compact('projects'));
     }

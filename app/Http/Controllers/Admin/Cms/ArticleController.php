@@ -14,7 +14,7 @@ class ArticleController extends Controller
 {
     public function index(): View
     {
-        $articles = Article::with('author')->latest()->paginate(10);
+        $articles = Article::with('author')->latest()->get();
 
         return view('admin.cms.blog.index', compact('articles'));
     }

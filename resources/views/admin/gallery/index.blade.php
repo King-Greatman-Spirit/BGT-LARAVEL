@@ -19,7 +19,7 @@
         @forelse ($items as $item)
             @if ($loop->first)
                 <div class="table-responsive">
-                    <table class="table table-bordered">
+                    <table class="table table-bordered table-datatable">
                         <thead>
                             <tr>
                                 <th>Image</th>
@@ -69,7 +69,7 @@
                     </table>
                 </div>
                 <div class="mt-3">
-                    {{ $items->links() }}
+                    
                 </div>
             @endif
         @empty
@@ -80,4 +80,14 @@
         @endforelse
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        if (!$.fn.DataTable.isDataTable('.table-datatable')) {
+            $('.table-datatable').DataTable();
+        }
+    });
+</script>
+@endpush
 @endsection

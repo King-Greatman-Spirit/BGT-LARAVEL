@@ -18,7 +18,7 @@
 
         @if($recognitions->count())
             <div class="table-responsive">
-                <table class="table table-bordered">
+                <table class="table table-bordered table-datatable">
                     <thead>
                         <tr>
                             <th>Image</th>
@@ -60,10 +60,20 @@
                     </tbody>
                 </table>
             </div>
-            {{ $recognitions->links() }}
+            
         @else
             <p class="text-muted">No recognitions found. <a href="{{ route('admin.company.recognitions.create') }}">Create one</a></p>
         @endif
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        if (!$.fn.DataTable.isDataTable('.table-datatable')) {
+            $('.table-datatable').DataTable();
+        }
+    });
+</script>
+@endpush
 @endsection

@@ -251,6 +251,16 @@
     @csrf
     @method('DELETE')
 </form>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        if (!$.fn.DataTable.isDataTable('.table-datatable')) {
+            $('.table-datatable').DataTable();
+        }
+    });
+</script>
+@endpush
 @endsection
 
 @push('scripts')

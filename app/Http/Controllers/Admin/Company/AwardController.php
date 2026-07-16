@@ -14,7 +14,7 @@ class AwardController extends Controller
 {
     public function index(): View
     {
-        $awards = Award::latest()->paginate(10);
+        $awards = Award::latest()->get();
 
         return view('admin.company.awards.index', compact('awards'));
     }

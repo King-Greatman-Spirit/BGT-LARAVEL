@@ -14,7 +14,7 @@ class ServiceController extends Controller
 {
     public function index(): View
     {
-        $services = Service::withCount('processes')->latest()->paginate(10);
+        $services = Service::withCount('processes')->latest()->get();
 
         return view('admin.services.index', compact('services'));
     }

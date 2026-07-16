@@ -13,7 +13,7 @@ class GalleryController extends Controller
 {
     public function index(): View
     {
-        $items = GalleryItem::latest()->paginate(10);
+        $items = GalleryItem::latest()->get();
 
         return view('admin.gallery.index', compact('items'));
     }

@@ -26,7 +26,7 @@
 
             <div class="table-responsive">
 
-                <table class="table table-bordered table-hover align-middle">
+                <table class="table table-bordered table-hover align-middle table-datatable">
 
                     <thead>
                         <tr>
@@ -106,7 +106,7 @@
                 </table>
             </div>
             <div class="mt-3">
-                {{ $staff->links() }}
+                
             </div>
 
         @else
@@ -123,4 +123,14 @@
         @endif
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        if (!$.fn.DataTable.isDataTable('.table-datatable')) {
+            $('.table-datatable').DataTable();
+        }
+    });
+</script>
+@endpush
 @endsection

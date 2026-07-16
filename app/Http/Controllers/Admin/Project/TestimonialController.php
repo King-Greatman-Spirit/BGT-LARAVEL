@@ -13,7 +13,7 @@ class TestimonialController extends Controller
 {
     public function index(): View
     {
-        $testimonials = Testimonial::with('project')->latest()->paginate(10);
+        $testimonials = Testimonial::with('project')->latest()->get();
 
         return view('admin.projects.testimonials.index', compact('testimonials'));
     }

@@ -13,7 +13,7 @@ class AuthorController extends Controller
 {
     public function index(): View
     {
-        $authors = Author::withCount('articles')->latest()->paginate(10);
+        $authors = Author::withCount('articles')->latest()->get();
 
         return view('admin.cms.authors.index', compact('authors'));
     }

@@ -13,7 +13,7 @@ class RecognitionController extends Controller
 {
     public function index(): View
     {
-        $recognitions = Recognition::latest()->paginate(10);
+        $recognitions = Recognition::latest()->get();
 
         return view('admin.company.recognitions.index', compact('recognitions'));
     }

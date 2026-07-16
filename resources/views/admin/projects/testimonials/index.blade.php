@@ -18,7 +18,7 @@
 
         @if($testimonials->count())
             <div class="table-responsive">
-                <table class="table table-bordered">
+                <table class="table table-bordered table-datatable">
                     <thead>
                         <tr>
                             <th>Photo</th>
@@ -62,10 +62,20 @@
                     </tbody>
                 </table>
             </div>
-            {{ $testimonials->links() }}
+            
         @else
             <p class="text-muted">No testimonials found. <a href="{{ route('admin.projects.testimonials.create') }}">Create one</a></p>
         @endif
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        if (!$.fn.DataTable.isDataTable('.table-datatable')) {
+            $('.table-datatable').DataTable();
+        }
+    });
+</script>
+@endpush
 @endsection

@@ -10,7 +10,7 @@ class ManagerController extends Controller
 {
     public function index()
     {
-        $managers = Manager::latest()->paginate(10);
+        $managers = Manager::latest()->get();
         return view('admin.hr.managers.index', compact('managers'));
     }
 

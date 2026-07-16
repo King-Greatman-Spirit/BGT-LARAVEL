@@ -11,7 +11,7 @@
     <div class="card-body">
         @if($managers->count())
             <div class="table-responsive">
-                <table class="table table-bordered">
+                <table class="table table-bordered table-datatable">
                     <thead>
                         <tr>
                             <th>#</th>
@@ -49,7 +49,7 @@
                 </table>
             </div>
             <div class="mt-3">
-                {{ $managers->links() }}
+                
             </div>
         @else
             <div class="text-center py-4">
@@ -59,4 +59,14 @@
         @endif
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        if (!$.fn.DataTable.isDataTable('.table-datatable')) {
+            $('.table-datatable').DataTable();
+        }
+    });
+</script>
+@endpush
 @endsection

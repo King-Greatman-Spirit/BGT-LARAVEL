@@ -14,7 +14,7 @@ class StaffController extends Controller
      */
     public function index()
     {
-        $staff = Staff::latest()->paginate(10);
+        $staff = Staff::latest()->get();
 
         return view('admin.hr.staff.index', compact('staff'));
     }

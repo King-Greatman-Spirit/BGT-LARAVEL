@@ -23,7 +23,7 @@
 
             <div class="table-responsive">
 
-                <table class="table table-bordered table-hover align-middle">
+                <table class="table table-bordered table-hover align-middle table-datatable">
 
                     <thead class="table-light">
                         <tr>
@@ -131,7 +131,7 @@
             </div>
 
             <div class="mt-3">
-                {{ $users->links() }}
+                
             </div>
 
               <a href="{{ route('admin.users.create') }}" class="btn btn-primary">
@@ -159,5 +159,15 @@
     </div>
 
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        if (!$.fn.DataTable.isDataTable('.table-datatable')) {
+            $('.table-datatable').DataTable();
+        }
+    });
+</script>
+@endpush
 @endsection
 
