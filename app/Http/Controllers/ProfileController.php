@@ -42,11 +42,15 @@ class ProfileController extends Controller
         unset($data['name']);
 
         $user->fill($data);
+        $user->name = $fullName;
 
         if ($fullName !== '') {
             $nameParts = preg_split('/\s+/', $fullName, 2);
             $user->first_name = $nameParts[0] ?? '';
             $user->last_name = $nameParts[1] ?? '';
+        } else {
+            $user->first_name = '';
+            $user->last_name = '';
         }
 
         if ($user->isDirty('email')) {
