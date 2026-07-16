@@ -25,16 +25,21 @@ class PartnerController extends Controller
 
     public function store(StorePartnerRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('partners', 'public');
+            $data = $request->validated();
+
+            if ($request->hasFile('logo')) {
+                $data['logo'] = $request->file('logo')->store('partners', 'public');
+            }
+
+            Partner::create($data);
+
+            return redirect()->route('admin.projects.partners.index')
+                ->with('success', 'Partner created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        Partner::create($data);
-
-        return redirect()->route('admin.projects.partners.index')
-            ->with('success', 'Partner created successfully.');
     }
 
     public function edit(Partner $partner): View
@@ -44,19 +49,24 @@ class PartnerController extends Controller
 
     public function update(StorePartnerRequest $request, Partner $partner): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('logo')) {
-            if ($partner->logo) {
-                Storage::disk('public')->delete($partner->logo);
+            $data = $request->validated();
+
+            if ($request->hasFile('logo')) {
+                if ($partner->logo) {
+                    Storage::disk('public')->delete($partner->logo);
+                }
+                $data['logo'] = $request->file('logo')->store('partners', 'public');
             }
-            $data['logo'] = $request->file('logo')->store('partners', 'public');
+
+            $partner->update($data);
+
+            return redirect()->route('admin.projects.partners.index')
+                ->with('success', 'Partner updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $partner->update($data);
-
-        return redirect()->route('admin.projects.partners.index')
-            ->with('success', 'Partner updated successfully.');
     }
 
     public function destroy(Partner $partner): RedirectResponse

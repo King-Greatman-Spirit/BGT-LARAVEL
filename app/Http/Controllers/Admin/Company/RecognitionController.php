@@ -25,16 +25,21 @@ class RecognitionController extends Controller
 
     public function store(StoreRecognitionRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('recognitions', 'public');
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                $data['image'] = $request->file('image')->store('recognitions', 'public');
+            }
+
+            Recognition::create($data);
+
+            return redirect()->route('admin.company.recognitions.index')
+                ->with('success', 'Recognition created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        Recognition::create($data);
-
-        return redirect()->route('admin.company.recognitions.index')
-            ->with('success', 'Recognition created successfully.');
     }
 
     public function edit(Recognition $recognition): View
@@ -44,19 +49,24 @@ class RecognitionController extends Controller
 
     public function update(StoreRecognitionRequest $request, Recognition $recognition): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            if ($recognition->image) {
-                Storage::disk('public')->delete($recognition->image);
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                if ($recognition->image) {
+                    Storage::disk('public')->delete($recognition->image);
+                }
+                $data['image'] = $request->file('image')->store('recognitions', 'public');
             }
-            $data['image'] = $request->file('image')->store('recognitions', 'public');
+
+            $recognition->update($data);
+
+            return redirect()->route('admin.company.recognitions.index')
+                ->with('success', 'Recognition updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $recognition->update($data);
-
-        return redirect()->route('admin.company.recognitions.index')
-            ->with('success', 'Recognition updated successfully.');
     }
 
     public function destroy(Recognition $recognition): RedirectResponse

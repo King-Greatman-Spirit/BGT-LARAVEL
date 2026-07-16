@@ -27,16 +27,21 @@ class TestimonialController extends Controller
 
     public function store(StoreTestimonialRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('testimonials', 'public');
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                $data['image'] = $request->file('image')->store('testimonials', 'public');
+            }
+
+            Testimonial::create($data);
+
+            return redirect()->route('admin.projects.testimonials.index')
+                ->with('success', 'Testimonial created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        Testimonial::create($data);
-
-        return redirect()->route('admin.projects.testimonials.index')
-            ->with('success', 'Testimonial created successfully.');
     }
 
     public function edit(Testimonial $testimonial): View
@@ -48,19 +53,24 @@ class TestimonialController extends Controller
 
     public function update(StoreTestimonialRequest $request, Testimonial $testimonial): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            if ($testimonial->image) {
-                Storage::disk('public')->delete($testimonial->image);
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                if ($testimonial->image) {
+                    Storage::disk('public')->delete($testimonial->image);
+                }
+                $data['image'] = $request->file('image')->store('testimonials', 'public');
             }
-            $data['image'] = $request->file('image')->store('testimonials', 'public');
+
+            $testimonial->update($data);
+
+            return redirect()->route('admin.projects.testimonials.index')
+                ->with('success', 'Testimonial updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $testimonial->update($data);
-
-        return redirect()->route('admin.projects.testimonials.index')
-            ->with('success', 'Testimonial updated successfully.');
     }
 
     public function destroy(Testimonial $testimonial): RedirectResponse

@@ -28,20 +28,25 @@ class ArticleController extends Controller
 
     public function store(StoreArticleRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('blog', 'public');
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                $data['image'] = $request->file('image')->store('blog', 'public');
+            }
+
+            if (isset($data['content'])) {
+                $data['content'] = clean($data['content']);
+            }
+
+            $article = Article::create($data);
+
+            return redirect()->route('admin.cms.blog.edit', $article)
+                ->with('success', 'Blog post created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        if (isset($data['content'])) {
-            $data['content'] = clean($data['content']);
-        }
-
-        $article = Article::create($data);
-
-        return redirect()->route('admin.cms.blog.edit', $article)
-            ->with('success', 'Blog post created successfully.');
     }
 
     public function edit(Article $post): View
@@ -53,23 +58,28 @@ class ArticleController extends Controller
 
     public function update(StoreArticleRequest $request, Article $post): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            if ($post->image) {
-                Storage::disk('public')->delete($post->image);
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                if ($post->image) {
+                    Storage::disk('public')->delete($post->image);
+                }
+                $data['image'] = $request->file('image')->store('blog', 'public');
             }
-            $data['image'] = $request->file('image')->store('blog', 'public');
+
+            if (isset($data['content'])) {
+                $data['content'] = clean($data['content']);
+            }
+
+            $post->update($data);
+
+            return redirect()->route('admin.cms.blog.edit', $post)
+                ->with('success', 'Blog post updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        if (isset($data['content'])) {
-            $data['content'] = clean($data['content']);
-        }
-
-        $post->update($data);
-
-        return redirect()->route('admin.cms.blog.edit', $post)
-            ->with('success', 'Blog post updated successfully.');
     }
 
     public function destroy(Article $post): RedirectResponse

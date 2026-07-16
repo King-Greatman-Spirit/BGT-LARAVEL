@@ -69,18 +69,15 @@
           <div class="blog__aside-item">
             <p class="heading-8 blog-title">Check out our Services </p>
             <ul class="list-marked-bordered">
-              @if(isset($service_links))
-                @foreach($service_links as $service)
-                  <li><a href="{{ $service->service_url ?? '#' }}"><span>{{ $service->full_name ?? '' }} </span></a></li>
+                @foreach(\App\Models\Service\Service::latest()->take(5)->get() as $service)
+                  <li><a href="{{ route('service', $service->slug) }}"><span>{{ $service->name ?? '' }} </span></a></li>
                 @endforeach
-              @endif
             </ul>
           </div>
 
           <div class="blog__aside-item">
             <p class="heading-8 blog-title">Popular posts</p>
-            @if(isset($articles))
-              @foreach($articles as $popular)
+              @foreach(\App\Models\Cms\Article::where('id', '!=', $article->id)->latest()->take(3)->get() as $popular)
               <div class="post-inline-wrap">
                 <article class="post-inline">
                   <div class="post-inline__main">
@@ -93,7 +90,6 @@
                 </article>
               </div>
               @endforeach
-            @endif
           </div>
 
           <div class="blog__aside-item">

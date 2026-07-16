@@ -33,25 +33,30 @@ class ProjectController extends Controller
 
     public function store(StoreProjectRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        $project = Project::create($data);
+            $data = $request->validated();
 
-        if ($request->hasFile('images')) {
-            $featuredIndex = $request->input('featured_image_index');
+            $project = Project::create($data);
 
-            foreach ($request->file('images') as $index => $image) {
-                $path = $image->store('projects', 'public');
+            if ($request->hasFile('images')) {
+                $featuredIndex = $request->input('featured_image_index');
 
-                $project->images()->create([
-                    'image' => $path,
-                    'is_feature' => $index === (int) $featuredIndex,
-                ]);
+                foreach ($request->file('images') as $index => $image) {
+                    $path = $image->store('projects', 'public');
+
+                    $project->images()->create([
+                        'image' => $path,
+                        'is_feature' => $index === (int) $featuredIndex,
+                    ]);
+                }
             }
-        }
 
-        return redirect()->route('admin.projects.edit', $project)
-            ->with('success', 'Project created successfully.');
+            return redirect()->route('admin.projects.edit', $project)
+                ->with('success', 'Project created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function edit(Project $project): View
@@ -66,25 +71,30 @@ class ProjectController extends Controller
 
     public function update(StoreProjectRequest $request, Project $project): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        $project->update($data);
+            $data = $request->validated();
 
-        if ($request->hasFile('images')) {
-            $featuredIndex = $request->input('featured_image_index');
+            $project->update($data);
 
-            foreach ($request->file('images') as $index => $image) {
-                $path = $image->store('projects', 'public');
+            if ($request->hasFile('images')) {
+                $featuredIndex = $request->input('featured_image_index');
 
-                $project->images()->create([
-                    'image' => $path,
-                    'is_feature' => $index === (int) $featuredIndex,
-                ]);
+                foreach ($request->file('images') as $index => $image) {
+                    $path = $image->store('projects', 'public');
+
+                    $project->images()->create([
+                        'image' => $path,
+                        'is_feature' => $index === (int) $featuredIndex,
+                    ]);
+                }
             }
-        }
 
-        return redirect()->route('admin.projects.edit', $project)
-            ->with('success', 'Project updated successfully.');
+            return redirect()->route('admin.projects.edit', $project)
+                ->with('success', 'Project updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function destroy(Project $project): RedirectResponse
