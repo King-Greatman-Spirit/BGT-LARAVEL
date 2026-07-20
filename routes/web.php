@@ -179,3 +179,4 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 
 });
+require __DIR__.'/auth.php';

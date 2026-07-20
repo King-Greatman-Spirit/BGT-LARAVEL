@@ -81,5 +81,4 @@ class PartnerController extends Controller
             ->with('success', 'Partner deleted successfully.');
     }
 }
-}
 

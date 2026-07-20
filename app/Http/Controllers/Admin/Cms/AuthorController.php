@@ -87,3 +87,4 @@ class AuthorController extends Controller
             ->with('success', 'Author deleted successfully.');
     }
 
+}

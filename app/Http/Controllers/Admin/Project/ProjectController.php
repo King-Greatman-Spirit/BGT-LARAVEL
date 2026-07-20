@@ -83,6 +83,7 @@ class ProjectController extends Controller
 
                 foreach ($request->file('images') as $index => $image) {
 
+                    $path = $image->store('projects', 'r2');
 
                     $project->images()->create([
                         'image' => $path,
@@ -119,4 +120,3 @@ class ProjectController extends Controller
         return back()->with('success', 'Project image deleted successfully.');
     }
 }
-                    $path = $image->store('projects', 'r2');
