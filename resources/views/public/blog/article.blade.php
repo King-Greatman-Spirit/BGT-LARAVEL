@@ -21,7 +21,7 @@
 
       <div class="col-lg-8 col-xl-9 blog__main">
         <article class="post-single">
-            <img class="post-single__image" src="{{ asset('storage/' . $article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" width="870" height="412"/>
+            <img class="post-single__image" src="{{ Storage::disk('r2')->url($article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" width="870" height="412"/>
 
             <h3 class="post-single__title" style="color: #00005b;">{{ $article->title ?? '' }}</h3>
             <h5 class="post-single__subtitle" style="color: #f5a63f; margin-top: 10px;">{{ $article->subtitle ?? '' }}</h5>
@@ -81,7 +81,7 @@
               <div class="post-inline-wrap">
                 <article class="post-inline">
                   <div class="post-inline__main">
-                    <img class="post-modern__image" src="{{ asset('storage/' . $popular->image) }}" loading="lazy" alt="{{ $popular->title ?? '' }}" width="200" height="200"/>
+                    <img class="post-modern__image" src="{{ Storage::disk('r2')->url($popular->image) }}" loading="lazy" alt="{{ $popular->title ?? '' }}" width="200" height="200"/>
                     <p class="post-inline__title"><a href="{{ route('article', $popular->slug) }}">{{ $popular->title ?? '' }}</a></p>
                   </div>
                   <div class="post-inline__footer">

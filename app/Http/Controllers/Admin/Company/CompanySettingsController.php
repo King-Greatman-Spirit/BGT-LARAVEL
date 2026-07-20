@@ -30,9 +30,9 @@ class CompanySettingsController extends Controller
         if ($request->hasFile('logo')) {
             $company = CompanyDetail::first();
             if ($company && $company->logo) {
-                Storage::disk('public')->delete($company->logo);
+                Storage::disk('r2')->delete($company->logo);
             }
-            $data['logo'] = $request->file('logo')->store('company', 'public');
+            $data['logo'] = $request->file('logo')->store('company', 'r2');
         }
 
         if ($request->has('social_platforms') && $request->has('social_urls')) {

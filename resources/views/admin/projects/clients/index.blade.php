@@ -32,7 +32,7 @@
                         <tr>
                             <td>
                                 @if($client->logo)
-                                    <img src="{{ asset('storage/' . $client->logo) }}"
+                                    <img src="{{ Storage::disk('r2')->url($client->logo) }}"
                                          alt="{{ $client->name }}"
                                          width="50" height="50"
                                          style="object-fit: cover; border-radius: 8px;">

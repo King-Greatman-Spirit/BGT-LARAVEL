@@ -33,7 +33,7 @@ class ArticleController extends Controller
             $data = $request->validated();
 
             if ($request->hasFile('image')) {
-                $data['image'] = $request->file('image')->store('blog', 'public');
+                $data['image'] = $request->file('image')->store('blog', 'r2');
             }
 
             if (isset($data['content'])) {
@@ -64,9 +64,9 @@ class ArticleController extends Controller
 
             if ($request->hasFile('image')) {
                 if ($post->image) {
-                    Storage::disk('public')->delete($post->image);
+                    Storage::disk('r2')->delete($post->image);
                 }
-                $data['image'] = $request->file('image')->store('blog', 'public');
+                $data['image'] = $request->file('image')->store('blog', 'r2');
             }
 
             if (isset($data['content'])) {
@@ -85,7 +85,7 @@ class ArticleController extends Controller
     public function destroy(Article $post): RedirectResponse
     {
         if ($post->image) {
-            Storage::disk('public')->delete($post->image);
+            Storage::disk('r2')->delete($post->image);
         }
         $post->delete();
 

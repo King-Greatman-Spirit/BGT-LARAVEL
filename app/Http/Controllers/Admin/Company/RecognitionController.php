@@ -30,7 +30,7 @@ class RecognitionController extends Controller
             $data = $request->validated();
 
             if ($request->hasFile('image')) {
-                $data['image'] = $request->file('image')->store('recognitions', 'public');
+                $data['image'] = $request->file('image')->store('recognitions', 'r2');
             }
 
             Recognition::create($data);
@@ -55,9 +55,9 @@ class RecognitionController extends Controller
 
             if ($request->hasFile('image')) {
                 if ($recognition->image) {
-                    Storage::disk('public')->delete($recognition->image);
+                    Storage::disk('r2')->delete($recognition->image);
                 }
-                $data['image'] = $request->file('image')->store('recognitions', 'public');
+                $data['image'] = $request->file('image')->store('recognitions', 'r2');
             }
 
             $recognition->update($data);
@@ -72,7 +72,7 @@ class RecognitionController extends Controller
     public function destroy(Recognition $recognition): RedirectResponse
     {
         if ($recognition->image) {
-            Storage::disk('public')->delete($recognition->image);
+            Storage::disk('r2')->delete($recognition->image);
         }
 
         $recognition->delete();

@@ -30,7 +30,7 @@ class ServiceController extends Controller
             $data = $request->validated();
 
             if ($request->hasFile('image')) {
-                $data['image'] = $request->file('image')->store('services', 'public');
+                $data['image'] = $request->file('image')->store('services', 'r2');
             }
 
             $service = Service::create($data);
@@ -40,7 +40,7 @@ class ServiceController extends Controller
                     $processImage = null;
 
                     if ($request->hasFile("processes.{$index}.image")) {
-                        $processImage = $request->file("processes.{$index}.image")->store('services/processes', 'public');
+                        $processImage = $request->file("processes.{$index}.image")->store('services/processes', 'r2');
                     }
 
                     $service->processes()->create([
@@ -74,9 +74,9 @@ class ServiceController extends Controller
 
             if ($request->hasFile('image')) {
                 if ($service->image) {
-                    Storage::disk('public')->delete($service->image);
+                    Storage::disk('r2')->delete($service->image);
                 }
-                $data['image'] = $request->file('image')->store('services', 'public');
+                $data['image'] = $request->file('image')->store('services', 'r2');
             }
 
             $service->update($data);
@@ -99,12 +99,11 @@ class ServiceController extends Controller
                         if (!empty($processData['id'])) {
                             $existing = $service->processes()->find($processData['id']);
                             if ($existing && $existing->image) {
-                                Storage::disk('public')->delete($existing->image);
+                                Storage::disk('r2')->delete($existing->image);
                             }
                         }
-                        $processImage = $request->file("processes.{$index}.image")->store('services/processes', 'public');
+                        $processImage = $request->file("processes.{$index}.image")->store('services/processes', 'r2');
                     }
-
                     if (!empty($processData['id'])) {
                         $existing = $service->processes()->find($processData['id']);
                         if ($existing) {
@@ -132,7 +131,7 @@ class ServiceController extends Controller
 
             $service->processes()->whereNotIn('id', $keptIds)->get()->each(function ($process) {
                 if ($process->image) {
-                    Storage::disk('public')->delete($process->image);
+                    Storage::disk('r2')->delete($process->image);
                 }
                 $process->delete();
             });
@@ -147,12 +146,12 @@ class ServiceController extends Controller
     public function destroy(Service $service): RedirectResponse
     {
         if ($service->image) {
-            Storage::disk('public')->delete($service->image);
+            Storage::disk('r2')->delete($service->image);
         }
 
         foreach ($service->processes as $process) {
             if ($process->image) {
-                Storage::disk('public')->delete($process->image);
+                Storage::disk('r2')->delete($process->image);
             }
         }
 
@@ -163,3 +162,4 @@ class ServiceController extends Controller
             ->with('success', 'Service deleted successfully.');
     }
 }
+

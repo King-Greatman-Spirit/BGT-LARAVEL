@@ -42,7 +42,7 @@
 
                     @if($recognition->image)
                         <div class="mb-2">
-                            <img src="{{ asset('storage/' . $recognition->image) }}"
+                            <img src="{{ Storage::disk('r2')->url($recognition->image) }}"
                                  alt="Current Recognition Image"
                                  style="max-width: 100px; max-height: 100px; border-radius: 8px;">
                             <br>

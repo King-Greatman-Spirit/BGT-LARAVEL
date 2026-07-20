@@ -39,7 +39,7 @@
         <div class="row">
           @foreach($services as $service)
           <div class="col-6 col-md-4 col-lg-3 isotope-item" data-filter="Category 1">
-            <article class="product"> <a class="product__image-wrap" href="{{ route('service', $service->slug) }}"><img class="product__image" src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->name }}" width="120" style="object-fit: cover; height: 151px;"/></a>
+            <article class="product"> <a class="product__image-wrap" href="{{ route('service', $service->slug) }}"><img class="product__image" src="{{ Storage::disk('r2')->url($service->image) }}" alt="{{ $service->name }}" width="120" style="object-fit: cover; height: 151px;"/></a>
               <div class="product__main">
                 <p class="product__title"><a href="{{ route('service', $service->slug) }}">{{ $service->name }}</a></p>
               </div>

@@ -31,11 +31,11 @@ class ProfileController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
-            if ($user->image && Storage::disk('public')->exists($user->image)) {
-                Storage::disk('public')->delete($user->image);
+            if ($user->image && Storage::disk('r2')->exists($user->image)) {
+                Storage::disk('r2')->delete($user->image);
             }
 
-            $data['image'] = $request->file('image')->store('users', 'public');
+            $data['image'] = $request->file('image')->store('users', 'r2');
         }
 
         $fullName = trim($data['name'] ?? '');

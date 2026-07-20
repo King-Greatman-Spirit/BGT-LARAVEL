@@ -33,7 +33,7 @@
                         <tr>
                             <td>
                                 @if($testimonial->image)
-                                    <img src="{{ asset('storage/' . $testimonial->image) }}"
+                                    <img src="{{ Storage::disk('r2')->url($testimonial->image) }}"
                                          alt="{{ $testimonial->name }}"
                                          width="50" height="50"
                                          style="object-fit: cover; border-radius: 8px;">

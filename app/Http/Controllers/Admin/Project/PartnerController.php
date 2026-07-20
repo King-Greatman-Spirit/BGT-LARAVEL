@@ -30,7 +30,7 @@ class PartnerController extends Controller
             $data = $request->validated();
 
             if ($request->hasFile('logo')) {
-                $data['logo'] = $request->file('logo')->store('partners', 'public');
+                $data['logo'] = $request->file('logo')->store('partners', 'r2');
             }
 
             Partner::create($data);
@@ -55,9 +55,9 @@ class PartnerController extends Controller
 
             if ($request->hasFile('logo')) {
                 if ($partner->logo) {
-                    Storage::disk('public')->delete($partner->logo);
+                    Storage::disk('r2')->delete($partner->logo);
                 }
-                $data['logo'] = $request->file('logo')->store('partners', 'public');
+                $data['logo'] = $request->file('logo')->store('partners', 'r2');
             }
 
             $partner->update($data);
@@ -72,7 +72,7 @@ class PartnerController extends Controller
     public function destroy(Partner $partner): RedirectResponse
     {
         if ($partner->logo) {
-            Storage::disk('public')->delete($partner->logo);
+            Storage::disk('r2')->delete($partner->logo);
         }
 
         $partner->delete();
@@ -81,3 +81,5 @@ class PartnerController extends Controller
             ->with('success', 'Partner deleted successfully.');
     }
 }
+}
+

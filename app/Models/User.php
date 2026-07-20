@@ -60,8 +60,8 @@ class User extends Authenticatable
 
     public function getProfileImageUrlAttribute(): string
     {
-        if (!empty($this->image) && Storage::disk('public')->exists($this->image)) {
-            return asset('storage/' . $this->image);
+        if (!empty($this->image) && Storage::disk('r2')->exists($this->image)) {
+            return Storage::disk('r2')->url($this->image);
         }
 
         return asset('images/logo/logo.png');

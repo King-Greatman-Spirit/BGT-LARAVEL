@@ -57,7 +57,7 @@
 
                     @if($author->image)
                         <div class="mb-2">
-                            <img src="{{ asset('storage/' . $author->image) }}"
+                            <img src="{{ Storage::disk('r2')->url($author->image) }}"
                                  alt="Current Avatar"
                                  style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover;">
                             <br>

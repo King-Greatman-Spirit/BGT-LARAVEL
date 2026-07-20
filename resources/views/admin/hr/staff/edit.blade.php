@@ -68,7 +68,7 @@
 
                     <div class="mb-2">
                         @if($staff->image)
-                            <img src="{{ asset('storage/' . $staff->image) }}" id="previewImg" class="img-thumbnail" style="max-width:200px; max-height:200px;">
+                            <img src="{{ Storage::disk('r2')->url($staff->image) }}" id="previewImg" class="img-thumbnail" style="max-width:200px; max-height:200px;">
                         @else
                             <img src="#" id="previewImg" class="img-thumbnail" style="max-width:200px; max-height:200px; display:none;">
                             <p id="noImageText" class="text-muted">

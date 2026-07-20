@@ -32,7 +32,7 @@
                         <tr>
                             <td>
                                 @if($recognition->image)
-                                    <img src="{{ asset('storage/' . $recognition->image) }}"
+                                    <img src="{{ Storage::disk('r2')->url($recognition->image) }}"
                                          alt="{{ $recognition->name }}"
                                          width="50" height="50"
                                          style="object-fit: cover; border-radius: 8px;">

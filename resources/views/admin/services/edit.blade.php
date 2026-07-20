@@ -50,7 +50,7 @@
                     <label for="image" class="form-label">Featured Image</label>
                     @if($service->image)
                         <div class="mb-2">
-                            <img src="{{ asset('storage/' . $service->image) }}" alt="Current Image" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
+                            <img src="{{ Storage::disk('r2')->url($service->image) }}" alt="Current Image" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
                             <br>
                             <small class="text-muted">Current image</small>
                         </div>
@@ -106,7 +106,7 @@
                                         <label class="form-label small">Step Image</label>
                                         @if($process->image)
                                             <div class="mb-1">
-                                                <img src="{{ asset('storage/' . $process->image) }}" alt="Step Image" style="max-width: 80px; max-height: 80px; border-radius: 4px;">
+                                                <img src="{{ Storage::disk('r2')->url($process->image) }}" alt="Step Image" style="max-width: 80px; max-height: 80px; border-radius: 4px;">
                                                 <br>
                                                 <small class="text-muted">Current</small>
                                             </div>

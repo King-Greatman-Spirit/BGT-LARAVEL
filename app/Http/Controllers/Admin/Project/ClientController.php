@@ -30,7 +30,7 @@ class ClientController extends Controller
             $data = $request->validated();
 
             if ($request->hasFile('logo')) {
-                $data['logo'] = $request->file('logo')->store('clients', 'public');
+                $data['logo'] = $request->file('logo')->store('clients', 'r2');
             }
 
             Client::create($data);
@@ -55,9 +55,9 @@ class ClientController extends Controller
 
             if ($request->hasFile('logo')) {
                 if ($client->logo) {
-                    Storage::disk('public')->delete($client->logo);
+                    Storage::disk('r2')->delete($client->logo);
                 }
-                $data['logo'] = $request->file('logo')->store('clients', 'public');
+                $data['logo'] = $request->file('logo')->store('clients', 'r2');
             }
 
             $client->update($data);
@@ -72,7 +72,7 @@ class ClientController extends Controller
     public function destroy(Client $client): RedirectResponse
     {
         if ($client->logo) {
-            Storage::disk('public')->delete($client->logo);
+            Storage::disk('r2')->delete($client->logo);
         }
 
         $client->delete();

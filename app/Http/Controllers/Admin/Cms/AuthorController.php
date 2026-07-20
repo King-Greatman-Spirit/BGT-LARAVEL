@@ -32,7 +32,8 @@ class AuthorController extends Controller
             $data = $request->validated();
 
             if ($request->hasFile('image')) {
-                $data['image'] = $request->file('image')->store('authors', 'public');
+
+                $data['image'] = $request->file('image')->store('authors', 'r2');
             }
 
             Author::create($data);
@@ -59,9 +60,10 @@ class AuthorController extends Controller
 
             if ($request->hasFile('image')) {
                 if ($author->image) {
-                    Storage::disk('public')->delete($author->image);
+                    Storage::disk('r2')->delete($author->image);
                 }
-                $data['image'] = $request->file('image')->store('authors', 'public');
+
+                $data['image'] = $request->file('image')->store('authors', 'r2');
             }
 
             $author->update($data);
@@ -76,7 +78,7 @@ class AuthorController extends Controller
     public function destroy(Author $author): RedirectResponse
     {
         if ($author->image) {
-            Storage::disk('public')->delete($author->image);
+            Storage::disk('r2')->delete($author->image);
         }
 
         $author->delete();
@@ -84,4 +86,4 @@ class AuthorController extends Controller
         return redirect()->route('admin.cms.authors.index')
             ->with('success', 'Author deleted successfully.');
     }
-}
+

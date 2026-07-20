@@ -48,7 +48,7 @@ class StaffController extends Controller
             $validated['is_primary_contact'] = $request->has('is_primary_contact');
 
             if ($request->hasFile('image')) {
-                $validated['image'] = $request->file('image')->store('staff', 'public');
+                $validated['image'] = $request->file('image')->store('staff', 'r2');
             }
 
             Staff::create($validated);
@@ -91,11 +91,11 @@ class StaffController extends Controller
 
             if ($request->hasFile('image')) {
 
-                if ($staff->image && Storage::disk('public')->exists($staff->image)) {
-                    Storage::disk('public')->delete($staff->image);
+                if ($staff->image && Storage::disk('r2')->exists($staff->image)) {
+                    Storage::disk('r2')->delete($staff->image);
                 }
 
-                $validated['image'] = $request->file('image')->store('staff', 'public');
+                $validated['image'] = $request->file('image')->store('staff', 'r2');
             }
 
             $staff->update($validated);
@@ -113,8 +113,8 @@ class StaffController extends Controller
      */
     public function destroy(Staff $staff)
     {
-        if ($staff->image && Storage::disk('public')->exists($staff->image)) {
-            Storage::disk('public')->delete($staff->image);
+        if ($staff->image && Storage::disk('r2')->exists($staff->image)) {
+            Storage::disk('r2')->delete($staff->image);
         }
 
         $staff->delete();

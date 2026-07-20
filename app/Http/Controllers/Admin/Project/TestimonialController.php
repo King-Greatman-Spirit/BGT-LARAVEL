@@ -32,7 +32,7 @@ class TestimonialController extends Controller
             $data = $request->validated();
 
             if ($request->hasFile('image')) {
-                $data['image'] = $request->file('image')->store('testimonials', 'public');
+                $data['image'] = $request->file('image')->store('testimonials', 'r2');
             }
 
             Testimonial::create($data);
@@ -59,9 +59,9 @@ class TestimonialController extends Controller
 
             if ($request->hasFile('image')) {
                 if ($testimonial->image) {
-                    Storage::disk('public')->delete($testimonial->image);
+                    Storage::disk('r2')->delete($testimonial->image);
                 }
-                $data['image'] = $request->file('image')->store('testimonials', 'public');
+                $data['image'] = $request->file('image')->store('testimonials', 'r2');
             }
 
             $testimonial->update($data);
@@ -76,7 +76,7 @@ class TestimonialController extends Controller
     public function destroy(Testimonial $testimonial): RedirectResponse
     {
         if ($testimonial->image) {
-            Storage::disk('public')->delete($testimonial->image);
+            Storage::disk('r2')->delete($testimonial->image);
         }
 
         $testimonial->delete();

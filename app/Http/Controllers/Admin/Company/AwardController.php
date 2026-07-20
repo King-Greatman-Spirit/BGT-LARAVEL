@@ -31,7 +31,7 @@ class AwardController extends Controller
             $data = $request->validated();
 
             if ($request->hasFile('image')) {
-                $data['image'] = $request->file('image')->store('awards', 'public');
+                $data['image'] = $request->file('image')->store('awards', 'r2');
             }
 
             Award::create($data);
@@ -56,9 +56,9 @@ class AwardController extends Controller
 
             if ($request->hasFile('image')) {
                 if ($award->image) {
-                    Storage::disk('public')->delete($award->image);
+                    Storage::disk('r2')->delete($award->image);
                 }
-                $data['image'] = $request->file('image')->store('awards', 'public');
+                $data['image'] = $request->file('image')->store('awards', 'r2');
             }
 
             $award->update($data);
@@ -73,7 +73,7 @@ class AwardController extends Controller
     public function destroy(Award $award): RedirectResponse
     {
         if ($award->image) {
-            Storage::disk('public')->delete($award->image);
+            Storage::disk('r2')->delete($award->image);
         }
 
         $award->delete();

@@ -43,7 +43,8 @@ class ProjectController extends Controller
                 $featuredIndex = $request->input('featured_image_index');
 
                 foreach ($request->file('images') as $index => $image) {
-                    $path = $image->store('projects', 'public');
+
+                    $path = $image->store('projects', 'r2');
 
                     $project->images()->create([
                         'image' => $path,
@@ -81,7 +82,7 @@ class ProjectController extends Controller
                 $featuredIndex = $request->input('featured_image_index');
 
                 foreach ($request->file('images') as $index => $image) {
-                    $path = $image->store('projects', 'public');
+
 
                     $project->images()->create([
                         'image' => $path,
@@ -100,7 +101,7 @@ class ProjectController extends Controller
     public function destroy(Project $project): RedirectResponse
     {
         foreach ($project->images as $image) {
-            Storage::disk('public')->delete($image->image);
+            Storage::disk('r2')->delete($image->image);
         }
 
         $project->images()->delete();
@@ -112,9 +113,10 @@ class ProjectController extends Controller
 
     public function destroyImage(Request $request, ProjectImage $image): RedirectResponse
     {
-        Storage::disk('public')->delete($image->image);
+        Storage::disk('r2')->delete($image->image);
         $image->delete();
 
         return back()->with('success', 'Project image deleted successfully.');
     }
 }
+                    $path = $image->store('projects', 'r2');

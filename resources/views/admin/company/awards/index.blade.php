@@ -32,7 +32,7 @@
                         <tr>
                             <td>
                                 @if($award->image)
-<img src="{{ Storage::disk('local')->url($award->image) }}"
+                    <img src="{{ Storage::disk('r2')->url($award->image) }}"
                                          alt="{{ $award->name }}"
                                          width="50" height="50"
                                          style="object-fit: cover; border-radius: 8px;">

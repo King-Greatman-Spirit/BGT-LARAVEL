@@ -39,7 +39,7 @@ class GalleryController extends Controller
                 ];
                 $folderName = $folderMap[$request->event_type] ?? \Illuminate\Support\Str::slug($request->event_type, '_');
                 
-                $data['image'] = $request->file('image')->store('gallery/' . $folderName, 'public');
+                $data['image'] = $request->file('image')->store('gallery/' . $folderName, 'r2');
             }
 
             GalleryItem::create($data);
@@ -63,7 +63,7 @@ class GalleryController extends Controller
 
             if ($request->hasFile('image')) {
                 if ($galleryItem->image) {
-                    Storage::disk('public')->delete($galleryItem->image);
+                    Storage::disk('r2')->delete($galleryItem->image);
                 }
                 
                 $folderMap = [
@@ -76,7 +76,7 @@ class GalleryController extends Controller
                 ];
                 $folderName = $folderMap[$request->event_type] ?? \Illuminate\Support\Str::slug($request->event_type, '_');
                 
-                $data['image'] = $request->file('image')->store('gallery/' . $folderName, 'public');
+                $data['image'] = $request->file('image')->store('gallery/' . $folderName, 'r2');
             }
 
             $galleryItem->update($data);
@@ -91,7 +91,7 @@ class GalleryController extends Controller
     public function destroy(GalleryItem $galleryItem): RedirectResponse
     {
         if ($galleryItem->image) {
-            Storage::disk('public')->delete($galleryItem->image);
+            Storage::disk('r2')->delete($galleryItem->image);
         }
 
         $galleryItem->delete();

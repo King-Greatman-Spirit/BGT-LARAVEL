@@ -54,7 +54,7 @@
                     
                     @if ($galleryItem->image)
                         <div class="mb-2">
-                            <img src="{{ Storage::url($galleryItem->image) }}" alt="{{ $galleryItem->title }}" style="max-width: 200px; max-height: 150px; border-radius: 8px; border: 2px solid #ddd;">
+                            <img src="{{ Storage::disk('r2')->url($galleryItem->image) }}" alt="{{ $galleryItem->title }}" style="max-width: 200px; max-height: 150px; border-radius: 8px; border: 2px solid #ddd;">
                             <br>
                             <small class="text-muted">Current image</small>
                         </div>

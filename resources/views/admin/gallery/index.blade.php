@@ -34,7 +34,7 @@
                             <tr>
                                 <td>
                                     @if ($item->image)
-                                        <img src="{{ Storage::url($item->image) }}" alt="{{ $item->title }}" width="60" height="60" style="object-fit: cover; border-radius: 8px;">
+                                        <img src="{{ Storage::disk('r2')->url($item->image) }}" alt="{{ $item->title }}" width="60" height="60" style="object-fit: cover; border-radius: 8px;">
                                     @else
                                         <span class="text-muted">No Image</span>
                                     @endif

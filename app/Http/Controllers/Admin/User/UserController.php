@@ -31,7 +31,7 @@ class UserController extends Controller
             $data = $request->validated();
 
             if ($request->hasFile('image')) {
-                $data['image'] = $request->file('image')->store('users', 'public');
+                $data['image'] = $request->file('image')->store('users', 'r2');
             }
 
             $data['password'] = Hash::make($data['password']);
@@ -62,10 +62,10 @@ class UserController extends Controller
 
             if ($request->hasFile('image')) {
                 if ($user->image) {
-                    Storage::disk('public')->delete($user->image);
+                    Storage::disk('r2')->delete($user->image);
                 }
 
-                $data['image'] = $request->file('image')->store('users', 'public');
+                $data['image'] = $request->file('image')->store('users', 'r2');
             }
 
             if (!empty($data['password'])) {
@@ -91,7 +91,7 @@ class UserController extends Controller
     public function destroy(User $user): RedirectResponse
     {
         if ($user->image) {
-            Storage::disk('public')->delete($user->image);
+            Storage::disk('r2')->delete($user->image);
         }
 
         $user->delete();

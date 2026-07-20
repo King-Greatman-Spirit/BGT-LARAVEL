@@ -35,7 +35,7 @@
                             <td>
                                 @php $featured = $project->images->firstWhere('is_feature', true) ?? $project->images->first(); @endphp
                                 @if($featured)
-                                    <img src="{{ asset('storage/' . $featured->image) }}"
+                                    <img src="{{ Storage::disk('r2')->url($featured->image) }}"
                                          alt="{{ $project->title }}"
                                          width="50" height="50"
                                          style="object-fit: cover; border-radius: 8px;">

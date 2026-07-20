@@ -46,7 +46,7 @@
                                 <td>{{ $loop->iteration }}</td>
                                 <td>
                                     @if($member->image)
-                                        <img src="{{ asset('storage/' . $member->image) }}" alt="{{ $member->first_name }}" style=" width:70px; height:70px; object-fit:cover; border-radius:8px;">
+                                        <img src="{{ Storage::disk('r2')->url($member->image) }}" alt="{{ $member->first_name }}" style=" width:70px; height:70px; object-fit:cover; border-radius:8px;">
                                     @else
                                         <span class="text-muted">
                                             No Image
