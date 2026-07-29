@@ -13,7 +13,7 @@ class AuthorController extends Controller
 {
     public function index(): View
     {
-        $authors = Author::withCount('articles')->latest()->paginate(10);
+        $authors = Author::withCount('articles')->latest()->get();
 
         return view('admin.cms.authors.index', compact('authors'));
     }
@@ -27,16 +27,22 @@ class AuthorController extends Controller
 
     public function store(StoreAuthorRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('authors', 'public');
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+
+                $data['image'] = $request->file('image')->store('authors', 'r2');
+            }
+
+            Author::create($data);
+
+            return redirect()->route('admin.cms.authors.index')
+                ->with('success', 'Author created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        Author::create($data);
-
-        return redirect()->route('admin.cms.authors.index')
-            ->with('success', 'Author created successfully.');
     }
 
     public function edit(Author $author): View
@@ -48,25 +54,31 @@ class AuthorController extends Controller
 
     public function update(StoreAuthorRequest $request, Author $author): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            if ($author->image) {
-                Storage::disk('public')->delete($author->image);
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                if ($author->image) {
+                    Storage::disk('r2')->delete($author->image);
+                }
+
+                $data['image'] = $request->file('image')->store('authors', 'r2');
             }
-            $data['image'] = $request->file('image')->store('authors', 'public');
+
+            $author->update($data);
+
+            return redirect()->route('admin.cms.authors.index')
+                ->with('success', 'Author updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $author->update($data);
-
-        return redirect()->route('admin.cms.authors.index')
-            ->with('success', 'Author updated successfully.');
     }
 
     public function destroy(Author $author): RedirectResponse
     {
         if ($author->image) {
-            Storage::disk('public')->delete($author->image);
+            Storage::disk('r2')->delete($author->image);
         }
 
         $author->delete();
@@ -74,4 +86,5 @@ class AuthorController extends Controller
         return redirect()->route('admin.cms.authors.index')
             ->with('success', 'Author deleted successfully.');
     }
+
 }

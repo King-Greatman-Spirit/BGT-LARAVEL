@@ -14,7 +14,7 @@ class AwardController extends Controller
 {
     public function index(): View
     {
-        $awards = Award::latest()->paginate(10);
+        $awards = Award::latest()->get();
 
         return view('admin.company.awards.index', compact('awards'));
     }
@@ -26,16 +26,21 @@ class AwardController extends Controller
 
     public function store(StoreAwardRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('awards', 'public');
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                $data['image'] = $request->file('image')->store('awards', 'r2');
+            }
+
+            Award::create($data);
+
+            return redirect()->route('admin.company.awards.index')
+                ->with('success', 'Award created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        Award::create($data);
-
-        return redirect()->route('admin.company.awards.index')
-            ->with('success', 'Award created successfully.');
     }
 
     public function edit(Award $award): View
@@ -45,25 +50,30 @@ class AwardController extends Controller
 
     public function update(StoreAwardRequest $request, Award $award): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            if ($award->image) {
-                Storage::disk('public')->delete($award->image);
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                if ($award->image) {
+                    Storage::disk('r2')->delete($award->image);
+                }
+                $data['image'] = $request->file('image')->store('awards', 'r2');
             }
-            $data['image'] = $request->file('image')->store('awards', 'public');
+
+            $award->update($data);
+
+            return redirect()->route('admin.company.awards.index')
+                ->with('success', 'Award updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $award->update($data);
-
-        return redirect()->route('admin.company.awards.index')
-            ->with('success', 'Award updated successfully.');
     }
 
     public function destroy(Award $award): RedirectResponse
     {
         if ($award->image) {
-            Storage::disk('public')->delete($award->image);
+            Storage::disk('r2')->delete($award->image);
         }
 
         $award->delete();

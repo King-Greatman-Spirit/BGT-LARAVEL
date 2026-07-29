@@ -13,7 +13,7 @@ class ClientController extends Controller
 {
     public function index(): View
     {
-        $clients = Client::latest()->paginate(10);
+        $clients = Client::latest()->get();
 
         return view('admin.projects.clients.index', compact('clients'));
     }
@@ -25,16 +25,21 @@ class ClientController extends Controller
 
     public function store(StoreClientRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('clients', 'public');
+            $data = $request->validated();
+
+            if ($request->hasFile('logo')) {
+                $data['logo'] = $request->file('logo')->store('clients', 'r2');
+            }
+
+            Client::create($data);
+
+            return redirect()->route('admin.projects.clients.index')
+                ->with('success', 'Client created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        Client::create($data);
-
-        return redirect()->route('admin.projects.clients.index')
-            ->with('success', 'Client created successfully.');
     }
 
     public function edit(Client $client): View
@@ -44,25 +49,30 @@ class ClientController extends Controller
 
     public function update(StoreClientRequest $request, Client $client): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('logo')) {
-            if ($client->logo) {
-                Storage::disk('public')->delete($client->logo);
+            $data = $request->validated();
+
+            if ($request->hasFile('logo')) {
+                if ($client->logo) {
+                    Storage::disk('r2')->delete($client->logo);
+                }
+                $data['logo'] = $request->file('logo')->store('clients', 'r2');
             }
-            $data['logo'] = $request->file('logo')->store('clients', 'public');
+
+            $client->update($data);
+
+            return redirect()->route('admin.projects.clients.index')
+                ->with('success', 'Client updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $client->update($data);
-
-        return redirect()->route('admin.projects.clients.index')
-            ->with('success', 'Client updated successfully.');
     }
 
     public function destroy(Client $client): RedirectResponse
     {
         if ($client->logo) {
-            Storage::disk('public')->delete($client->logo);
+            Storage::disk('r2')->delete($client->logo);
         }
 
         $client->delete();

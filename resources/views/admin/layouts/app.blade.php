@@ -17,6 +17,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/home/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/home/favicon-16x16.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+    <!-- DataTables Bootstrap 5 CSS -->
+    <link href="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.1.0/datatables.min.css" rel="stylesheet">
     @stack('styles')
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
@@ -37,15 +39,20 @@
                     </li>
                 </ul>
 
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item d-none d-lg-flex align-items-center me-3">
+                        <span class="text-sm fw-semibold text-muted">
+                            Hello, {{ Auth::user()->name ?: (Auth::user()->first_name ?: (Auth::user()->username ?: 'there')) }} 👋
+                        </span>
+                    </li>
                     <li class="nav-item dropdown user-menu">
                         <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                            <img src="{{ asset('adminlte/assets/img/user2-160x160.jpg') }}" class="user-image rounded-circle shadow" alt="User Image" />
+                            <img src="{{ Auth::user()->profile_image_url }}" class="user-image rounded-circle shadow" alt="User Image" />
                             <span class="d-none d-md-inline">{{ Auth::user()->first_name ?? Auth::user()->email }}</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                             <li class="user-header text-bg-primary">
-                                <img src="{{ asset('adminlte/assets/img/user2-160x160.jpg') }}" class="rounded-circle shadow" alt="User Image" />
+                                <img src="{{ Auth::user()->profile_image_url }}" class="rounded-circle shadow" alt="User Image" />
                                 <p>{{ Auth::user()->first_name ?? '' }} {{ Auth::user()->last_name ?? '' }}<small>{{ Auth::user()->email }}</small></p>
                             </li>
                             <li class="user-footer">
@@ -280,6 +287,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
     <script src="{{ asset('adminlte/js/adminlte.min.js') }}"></script>
+    <!-- jQuery and DataTables JS -->
+    <script src="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.1.0/datatables.min.js"></script>
     @stack('scripts')
 </body>
 </html>

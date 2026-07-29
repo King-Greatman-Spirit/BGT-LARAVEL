@@ -56,7 +56,7 @@
         @foreach($awards as $item)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
+            <img src="{{ Storage::disk('r2')->url($item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </div>
         </div>
         @endforeach
@@ -103,7 +103,7 @@
 			  @foreach($our_excellence as $item)
 				<div class="thumb-janez">
 					<figure class="thumb-janez__image-wrap">
-            <img src="{{ asset('storage/' . $item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
+            <img src="{{ Storage::disk('r2')->url($item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </figure>
 					<div class="thumb-janez__content bg-gray-dark">
 						<div class="thumb-janez__content-inner">
@@ -159,7 +159,7 @@
         @foreach($sites_visits as $site)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
+            <img src="{{ Storage::disk('r2')->url($site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </div>
         </div>
         @endforeach
@@ -208,7 +208,7 @@
 			  @foreach($conferences as $con)
 				<div class="thumb-janez">
 					<figure class="thumb-janez__image-wrap">
-            <img src="{{ asset('storage/' . $con->image) }}" loading="lazy" alt="{{ $con->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
+            <img src="{{ Storage::disk('r2')->url($con->image) }}" loading="lazy" alt="{{ $con->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </figure>
 					<div class="thumb-janez__content bg-gray-dark">
 						<div class="thumb-janez__content-inner">
@@ -263,7 +263,7 @@
         @foreach($base_visits as $base)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $base->image) }}" loading="lazy" alt="{{ $base->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
+            <img src="{{ Storage::disk('r2')->url($base->image) }}" loading="lazy" alt="{{ $base->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </div>
         </div>
         @endforeach
@@ -312,7 +312,7 @@
         @foreach($hand_shakes as $hand)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $hand->image) }}" loading="lazy" alt="{{ $hand->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
+            <img src="{{ Storage::disk('r2')->url($hand->image) }}" loading="lazy" alt="{{ $hand->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
           </div>
         </div>
         @endforeach

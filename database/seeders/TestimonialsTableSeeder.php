@@ -147,7 +147,7 @@ class TestimonialsTableSeeder extends Seeder
                 'name' => 'NPDC',
                 'position' => 'Nigeria',
                 'content' => 'BGT\'s pragmatic engineering and maintenance delivery helped us de-risk operations and shorten mobilization times across multiple onshore campaigns.',
-                'image' => NULL,
+                'image' => 'testimonials/npdc.jpg',
                 'created_at' => '2026-07-14 12:05:30',
                 'updated_at' => '2026-07-14 12:05:30',
             ),
@@ -235,9 +235,9 @@ class TestimonialsTableSeeder extends Seeder
                 'name' => 'Pure Technologies',
                 'position' => 'Nigeria',
                 'content' => 'When deployed with BGT\'s local teams, our monitoring solutions have translated into actionable integrity strategies and measurable reductions in maintenance downtime.',
-                'image' => NULL,
+                'image' => 'testimonials/XwUqfZNtbq31sC9IUgK3rRznnXmiTcwuFDyL8KEc.png',
                 'created_at' => '2026-07-14 12:05:31',
-                'updated_at' => '2026-07-14 12:05:31',
+                'updated_at' => '2026-07-16 14:21:35',
             ),
             20 => 
             array (

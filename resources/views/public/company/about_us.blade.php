@@ -95,7 +95,7 @@
 			  @foreach($awards as $award)
 				<div class="thumb-janez">
 					<figure class="thumb-janez__image-wrap">
-            <img src="{{ asset('storage/' . $award->image) }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
+            <img src="{{ Storage::disk('r2')->url($award->image) }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
           </figure>
 					<div class="thumb-janez__content bg-gray-dark">
 						<div class="thumb-janez__content-inner">
@@ -205,7 +205,7 @@
         @foreach($recognitions as $recognition)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ Storage::disk('r2')->url($recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach
@@ -227,7 +227,7 @@
                       @foreach($partners as $partner)
                         <div class="item">
                             <a class="link-image">
-                                <img src="{{ asset('storage/' . $partner->logo) }}" loading="lazy" alt="{{ $partner->name ?? '' }} Picture" width="156" height="80"/>
+                                <img src="{{ Storage::disk('r2')->url($partner->logo) }}" loading="lazy" alt="{{ $partner->name ?? '' }} Picture" width="156" height="80"/>
                             </a>
                         </div>
                       @endforeach
@@ -265,7 +265,7 @@
                       @foreach($clients as $client)
                         <div class="item">
                             <a class="link-image">
-                                <img src="{{ asset('storage/' . $client->logo) }}" loading="lazy" alt="{{ $client->name ?? '' }} Picture" width="156" height="80"/>
+                                <img src="{{ Storage::disk('r2')->url($client->logo) }}" loading="lazy" alt="{{ $client->name ?? '' }} Picture" width="156" height="80"/>
                             </a>
                         </div>
                       @endforeach

@@ -14,7 +14,7 @@ class ServiceController extends Controller
 {
     public function index(): View
     {
-        $services = Service::withCount('processes')->latest()->paginate(10);
+        $services = Service::withCount('processes')->latest()->get();
 
         return view('admin.services.index', compact('services'));
     }
@@ -26,34 +26,38 @@ class ServiceController extends Controller
 
     public function store(StoreServiceRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
+            $data = $request->validated();
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('services', 'public');
-        }
-
-        $service = Service::create($data);
-
-        if ($request->has('processes')) {
-            foreach ($request->input('processes') as $index => $processData) {
-                $processImage = null;
-
-                if ($request->hasFile("processes.{$index}.image")) {
-                    $processImage = $request->file("processes.{$index}.image")->store('services/processes', 'public');
-                }
-
-                $service->processes()->create([
-                    'first_name' => $processData['first_name'],
-                    'last_name' => $processData['last_name'],
-                    'description' => $processData['description'],
-                    'image' => $processImage,
-                    'order' => $processData['order'] ?? $index,
-                ]);
+            if ($request->hasFile('image')) {
+                $data['image'] = $request->file('image')->store('services', 'r2');
             }
-        }
 
-        return redirect()->route('admin.services.edit', $service)
-            ->with('success', 'Service created successfully.');
+            $service = Service::create($data);
+
+            if ($request->has('processes')) {
+                foreach ($request->input('processes') as $index => $processData) {
+                    $processImage = null;
+
+                    if ($request->hasFile("processes.{$index}.image")) {
+                        $processImage = $request->file("processes.{$index}.image")->store('services/processes', 'r2');
+                    }
+
+                    $service->processes()->create([
+                        'first_name' => $processData['first_name'],
+                        'last_name' => $processData['last_name'],
+                        'description' => $processData['description'],
+                        'image' => $processImage,
+                        'order' => $processData['order'] ?? $index,
+                    ]);
+                }
+            }
+
+            return redirect()->route('admin.services.edit', $service)
+                ->with('success', 'Service created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function edit(Service $service): View
@@ -65,86 +69,89 @@ class ServiceController extends Controller
 
     public function update(StoreServiceRequest $request, Service $service): RedirectResponse
     {
-        $data = $request->validated();
+        try {
+            $data = $request->validated();
 
-        if ($request->hasFile('image')) {
-            if ($service->image) {
-                Storage::disk('public')->delete($service->image);
-            }
-            $data['image'] = $request->file('image')->store('services', 'public');
-        }
-
-        $service->update($data);
-
-        $keptIds = [];
-
-        if ($request->has('processes')) {
-            foreach ($request->input('processes') as $index => $processData) {
-                $processImage = null;
-
-                if (!empty($processData['id'])) {
-                    $existing = $service->processes()->find($processData['id']);
-                    if ($existing) {
-                        $processImage = $existing->image;
-                        $keptIds[] = $existing->id;
-                    }
+            if ($request->hasFile('image')) {
+                if ($service->image) {
+                    Storage::disk('r2')->delete($service->image);
                 }
+                $data['image'] = $request->file('image')->store('services', 'r2');
+            }
 
-                if ($request->hasFile("processes.{$index}.image")) {
+            $service->update($data);
+
+            $keptIds = [];
+
+            if ($request->has('processes')) {
+                foreach ($request->input('processes') as $index => $processData) {
+                    $processImage = null;
+
                     if (!empty($processData['id'])) {
                         $existing = $service->processes()->find($processData['id']);
-                        if ($existing && $existing->image) {
-                            Storage::disk('public')->delete($existing->image);
+                        if ($existing) {
+                            $processImage = $existing->image;
+                            $keptIds[] = $existing->id;
                         }
                     }
-                    $processImage = $request->file("processes.{$index}.image")->store('services/processes', 'public');
-                }
 
-                if (!empty($processData['id'])) {
-                    $existing = $service->processes()->find($processData['id']);
-                    if ($existing) {
-                        $existing->update([
-                            'first_name' => $processData['first_name'],
-                            'last_name' => $processData['last_name'],
-                            'description' => $processData['description'],
-                            'image' => $processImage,
-                            'order' => $processData['order'] ?? $index,
-                        ]);
-                        continue;
+                    if ($request->hasFile("processes.{$index}.image")) {
+                        if (!empty($processData['id'])) {
+                            $existing = $service->processes()->find($processData['id']);
+                            if ($existing && $existing->image) {
+                                Storage::disk('r2')->delete($existing->image);
+                            }
+                        }
+                        $processImage = $request->file("processes.{$index}.image")->store('services/processes', 'r2');
                     }
+                    if (!empty($processData['id'])) {
+                        $existing = $service->processes()->find($processData['id']);
+                        if ($existing) {
+                            $existing->update([
+                                'first_name' => $processData['first_name'],
+                                'last_name' => $processData['last_name'],
+                                'description' => $processData['description'],
+                                'image' => $processImage,
+                                'order' => $processData['order'] ?? $index,
+                            ]);
+                            continue;
+                        }
+                    }
+
+                    $new = $service->processes()->create([
+                        'first_name' => $processData['first_name'],
+                        'last_name' => $processData['last_name'],
+                        'description' => $processData['description'],
+                        'image' => $processImage,
+                        'order' => $processData['order'] ?? $index,
+                    ]);
+                    $keptIds[] = $new->id;
                 }
-
-                $new = $service->processes()->create([
-                    'first_name' => $processData['first_name'],
-                    'last_name' => $processData['last_name'],
-                    'description' => $processData['description'],
-                    'image' => $processImage,
-                    'order' => $processData['order'] ?? $index,
-                ]);
-                $keptIds[] = $new->id;
             }
+
+            $service->processes()->whereNotIn('id', $keptIds)->get()->each(function ($process) {
+                if ($process->image) {
+                    Storage::disk('r2')->delete($process->image);
+                }
+                $process->delete();
+            });
+
+            return redirect()->route('admin.services.edit', $service)
+                ->with('success', 'Service updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $service->processes()->whereNotIn('id', $keptIds)->get()->each(function ($process) {
-            if ($process->image) {
-                Storage::disk('public')->delete($process->image);
-            }
-            $process->delete();
-        });
-
-        return redirect()->route('admin.services.edit', $service)
-            ->with('success', 'Service updated successfully.');
     }
 
     public function destroy(Service $service): RedirectResponse
     {
         if ($service->image) {
-            Storage::disk('public')->delete($service->image);
+            Storage::disk('r2')->delete($service->image);
         }
 
         foreach ($service->processes as $process) {
             if ($process->image) {
-                Storage::disk('public')->delete($process->image);
+                Storage::disk('r2')->delete($process->image);
             }
         }
 
@@ -155,3 +162,4 @@ class ServiceController extends Controller
             ->with('success', 'Service deleted successfully.');
     }
 }
+

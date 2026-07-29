@@ -112,7 +112,7 @@
 
                             @if($company->logo)
                                 <div class="mb-2">
-                                    <img src="{{ asset('storage/' . $company->logo) }}" alt="Company Logo" style="max-width: 150px; max-height: 150px; border-radius: 8px;">
+                                    <img src="{{ Storage::disk('r2')->url($company->logo) }}" alt="Company Logo" style="max-width: 150px; max-height: 150px; border-radius: 8px;">
                                     <br>
                                     <small class="text-muted">Current logo</small>
                                 </div>

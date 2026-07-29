@@ -52,8 +52,8 @@ class AppServiceProvider extends ServiceProvider
     protected function configureRateLimiting(): void
     {
         \Illuminate\Support\Facades\RateLimiter::for('contact-us', function (\Illuminate\Http\Request $request) {
-            return \Illuminate\Cache\RateLimiting\Limit::perDay(2)->by($request->ip())->response(function () {
-                return back()->with('info', 'You have reached the daily limit of 2 contact form submissions. Please try again tomorrow.');
+            return \Illuminate\Cache\RateLimiting\Limit::perDay(10)->by($request->ip())->response(function () {
+                return back()->with('info', 'You have reached the daily limit of 10 contact form submissions. Please try again tomorrow.');
             });
         });
     }

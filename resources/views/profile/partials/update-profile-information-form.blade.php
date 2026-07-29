@@ -13,13 +13,23 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6">
+    <form method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-6 space-y-6">
         @csrf
         @method('patch')
 
+        <div class="flex items-center gap-4">
+            <img src="{{ $user->profile_image_url }}" alt="Profile Image" class="h-16 w-16 rounded-full border border-slate-200 bg-slate-100 object-cover p-1 shadow-sm">
+            <div>
+                <x-input-label for="image" :value="__('Profile Picture')" />
+                <input id="image" name="image" type="file" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" accept="image/*" />
+                <x-input-error class="mt-2" :messages="$errors->get('image')" />
+                <p class="mt-1 text-sm text-gray-500">Leave empty to keep the default BGT image.</p>
+            </div>
+        </div>
+
         <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required autofocus autocomplete="name" />
+            <x-input-label for="name" :value="__('Full Name')" />
+            <x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', trim(($user->first_name ?? '') . ' ' . ($user->last_name ?? '')) )" required autofocus autocomplete="name" />
             <x-input-error class="mt-2" :messages="$errors->get('name')" />
         </div>
 

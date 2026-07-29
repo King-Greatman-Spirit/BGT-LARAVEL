@@ -20,26 +20,36 @@ class FaqCategoryController extends Controller
 
     public function store(StoreFaqCategoryRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        $data['slug'] = $data['slug'] ?: Str::slug($data['name']);
+            $data = $request->validated();
 
-        FaqCategory::create($data);
+            $data['slug'] = $data['slug'] ?: Str::slug($data['name']);
 
-        return redirect()->route('admin.faq.index')
-            ->with('success', 'FAQ category created successfully.');
+            FaqCategory::create($data);
+
+            return redirect()->route('admin.faq.index')
+                ->with('success', 'FAQ category created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function update(StoreFaqCategoryRequest $request, FaqCategory $faqCategory): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        $data['slug'] = $data['slug'] ?: Str::slug($data['name']);
+            $data = $request->validated();
 
-        $faqCategory->update($data);
+            $data['slug'] = $data['slug'] ?: Str::slug($data['name']);
 
-        return redirect()->route('admin.faq.index')
-            ->with('success', 'FAQ category updated successfully.');
+            $faqCategory->update($data);
+
+            return redirect()->route('admin.faq.index')
+                ->with('success', 'FAQ category updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function destroy(FaqCategory $faqCategory): RedirectResponse

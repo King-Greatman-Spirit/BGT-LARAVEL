@@ -18,7 +18,7 @@
 
         @if($articles->count())
             <div class="table-responsive">
-                <table class="table table-bordered">
+                <table class="table table-bordered table-datatable">
                     <thead>
                         <tr>
                             <th>Image</th>
@@ -32,7 +32,7 @@
                         <tr>
                             <td>
                                 @if($article->image)
-                                    <img src="{{ asset('storage/' . $article->image) }}"
+                                    <img src="{{ Storage::disk('r2')->url($article->image) }}"
                                          alt="{{ $article->title }}"
                                          width="50" height="50"
                                          style="object-fit: cover; border-radius: 8px;">
@@ -60,10 +60,30 @@
                     </tbody>
                 </table>
             </div>
-            {{ $articles->links() }}
+            
         @else
             <p class="text-muted">No blog posts found. <a href="{{ route('admin.cms.blog.create') }}">Create one</a></p>
         @endif
     </div>
 </div>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        if (!$.fn.DataTable.isDataTable('.table-datatable')) {
+            $('.table-datatable').DataTable({
+                paging: true,
+                searching: true,
+                ordering: true,
+                info: true,
+                pageLength: 10,
+                lengthMenu: [[3, 5, 10, 25, 50, 100], [3, 5, 10, 25, 50, 100]],
+                dom: "<'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>>" +
+                     "<'row'<'col-sm-12'tr>>" +
+                     "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
+            });
+        }
+    });
+</script>
+@endpush
 @endsection

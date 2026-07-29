@@ -24,7 +24,7 @@
         <div class="col-md-6 col-lg-4">
           <article class="post-modern">
             <a class="post-modern__image-wrap" href="{{ route('article', $article->slug) }}" target="_blank" rel="noopener noreferrer">
-              <img class="post-modern__image" src="{{ asset('storage/' . $article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" width="365" height="215"/>
+              <img class="post-modern__image" src="{{ Storage::disk('r2')->url($article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" width="365" height="215"/>
             </a>
             <div class="post-modern__main">
               <p class="post-modern__title">

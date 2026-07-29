@@ -14,7 +14,7 @@ class StaffController extends Controller
      */
     public function index()
     {
-        $staff = Staff::latest()->paginate(10);
+        $staff = Staff::latest()->get();
 
         return view('admin.hr.staff.index', compact('staff'));
     }
@@ -32,28 +32,33 @@ class StaffController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'first_name'         => 'required|string|max:255',
-            'last_name'          => 'required|string|max:255',
-            'position'           => 'required|string|max:255',
-            'description'        => 'nullable|string',
-            'is_management'      => 'nullable|boolean',
-            'is_primary_contact' => 'nullable|boolean',
-            'image'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ]);
+        try {
 
-        $validated['is_management'] = $request->has('is_management');
-        $validated['is_primary_contact'] = $request->has('is_primary_contact');
+            $validated = $request->validate([
+                'first_name'         => 'required|string|max:255',
+                'last_name'          => 'required|string|max:255',
+                'position'           => 'required|string|max:255',
+                'description'        => 'nullable|string',
+                'is_management'      => 'nullable|boolean',
+                'is_primary_contact' => 'nullable|boolean',
+                'image'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            ]);
 
-        if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('staff', 'public');
+            $validated['is_management'] = $request->has('is_management');
+            $validated['is_primary_contact'] = $request->has('is_primary_contact');
+
+            if ($request->hasFile('image')) {
+                $validated['image'] = $request->file('image')->store('staff', 'r2');
+            }
+
+            Staff::create($validated);
+
+            return redirect()
+                ->route('admin.hr.staff.index')
+                ->with('success', 'Staff member created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        Staff::create($validated);
-
-        return redirect()
-            ->route('admin.hr.staff.index')
-            ->with('success', 'Staff member created successfully.');
     }
 
     /**
@@ -69,33 +74,38 @@ class StaffController extends Controller
      */
     public function update(Request $request, Staff $staff)
     {
-        $validated = $request->validate([
-            'first_name'         => 'required|string|max:255',
-            'last_name'          => 'required|string|max:255',
-            'position'           => 'required|string|max:255',
-            'description'        => 'nullable|string',
-            'is_management'      => 'nullable|boolean',
-            'is_primary_contact' => 'nullable|boolean',
-            'image'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ]);
+        try {
 
-        $validated['is_management'] = $request->has('is_management');
-        $validated['is_primary_contact'] = $request->has('is_primary_contact');
+            $validated = $request->validate([
+                'first_name'         => 'required|string|max:255',
+                'last_name'          => 'required|string|max:255',
+                'position'           => 'required|string|max:255',
+                'description'        => 'nullable|string',
+                'is_management'      => 'nullable|boolean',
+                'is_primary_contact' => 'nullable|boolean',
+                'image'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            ]);
 
-        if ($request->hasFile('image')) {
+            $validated['is_management'] = $request->has('is_management');
+            $validated['is_primary_contact'] = $request->has('is_primary_contact');
 
-            if ($staff->image && Storage::disk('public')->exists($staff->image)) {
-                Storage::disk('public')->delete($staff->image);
+            if ($request->hasFile('image')) {
+
+                if ($staff->image && Storage::disk('r2')->exists($staff->image)) {
+                    Storage::disk('r2')->delete($staff->image);
+                }
+
+                $validated['image'] = $request->file('image')->store('staff', 'r2');
             }
 
-            $validated['image'] = $request->file('image')->store('staff', 'public');
+            $staff->update($validated);
+
+            return redirect()
+                ->route('admin.hr.staff.index')
+                ->with('success', 'Staff member updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $staff->update($validated);
-
-        return redirect()
-            ->route('admin.hr.staff.index')
-            ->with('success', 'Staff member updated successfully.');
     }
 
     /**
@@ -103,8 +113,8 @@ class StaffController extends Controller
      */
     public function destroy(Staff $staff)
     {
-        if ($staff->image && Storage::disk('public')->exists($staff->image)) {
-            Storage::disk('public')->delete($staff->image);
+        if ($staff->image && Storage::disk('r2')->exists($staff->image)) {
+            Storage::disk('r2')->delete($staff->image);
         }
 
         $staff->delete();

@@ -15,7 +15,7 @@ class UserController extends Controller
 {
     public function index(): View
     {
-        $users = User::latest()->paginate(10);
+        $users = User::latest()->get();
 
         return view('admin.users.index', compact('users'));
     }
@@ -27,23 +27,27 @@ class UserController extends Controller
 
     public function store(StoreUserRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
+            $data = $request->validated();
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('users', 'public');
+            if ($request->hasFile('image')) {
+                $data['image'] = $request->file('image')->store('users', 'r2');
+            }
+
+            $data['password'] = Hash::make($data['password']);
+
+            $data['is_admin'] = $request->boolean('is_admin');
+            $data['is_staff'] = $request->boolean('is_staff');
+            $data['is_active'] = $request->boolean('is_active');
+
+            $user = User::create($data);
+
+            return redirect()
+                ->route('admin.users.edit', $user)
+                ->with('success', 'User created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $data['password'] = Hash::make($data['password']);
-
-        $data['is_admin'] = $request->boolean('is_admin');
-        $data['is_staff'] = $request->boolean('is_staff');
-        $data['is_active'] = $request->boolean('is_active');
-
-        $user = User::create($data);
-
-        return redirect()
-            ->route('admin.users.edit', $user)
-            ->with('success', 'User created successfully.');
     }
 
     public function edit(User $user): View
@@ -53,37 +57,41 @@ class UserController extends Controller
 
     public function update(UpdateUserRequest $request, User $user)
     {
-        $data = $request->validated();
+        try {
+            $data = $request->validated();
 
-        if ($request->hasFile('image')) {
-            if ($user->image) {
-                Storage::disk('public')->delete($user->image);
+            if ($request->hasFile('image')) {
+                if ($user->image) {
+                    Storage::disk('r2')->delete($user->image);
+                }
+
+                $data['image'] = $request->file('image')->store('users', 'r2');
             }
 
-            $data['image'] = $request->file('image')->store('users', 'public');
+            if (!empty($data['password'])) {
+                $data['password'] = Hash::make($data['password']);
+            } else {
+                unset($data['password']);
+            }
+
+            $data['is_admin'] = $request->boolean('is_admin');
+            $data['is_staff'] = $request->boolean('is_staff');
+            $data['is_active'] = $request->boolean('is_active');
+
+            $user->update($data);
+
+            return redirect()
+                ->route('admin.users.edit', $user)
+                ->with('success', 'User updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        if (!empty($data['password'])) {
-            $data['password'] = Hash::make($data['password']);
-        } else {
-            unset($data['password']);
-        }
-
-        $data['is_admin'] = $request->boolean('is_admin');
-        $data['is_staff'] = $request->boolean('is_staff');
-        $data['is_active'] = $request->boolean('is_active');
-
-        $user->update($data);
-
-        return redirect()
-            ->route('admin.users.edit', $user)
-            ->with('success', 'User updated successfully.');
     }
 
     public function destroy(User $user): RedirectResponse
     {
         if ($user->image) {
-            Storage::disk('public')->delete($user->image);
+            Storage::disk('r2')->delete($user->image);
         }
 
         $user->delete();

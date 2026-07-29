@@ -12,7 +12,7 @@ class LeadController extends Controller
 {
     public function index(): View
     {
-        $leads = Lead::latest()->paginate(10);
+        $leads = Lead::latest()->get();
 
         return view('admin.leads.index', compact('leads'));
     }

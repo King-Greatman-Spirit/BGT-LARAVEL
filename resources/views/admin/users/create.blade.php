@@ -85,12 +85,27 @@
                 <!-- Password -->
                 <div class="col-md-6 mb-3">
                     <label for="password" class="form-label required">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        class="form-control @error('password') is-invalid @enderror"
-                        required>
+                    <div class="position-relative">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control pe-5 @error('password') is-invalid @enderror"
+                            required>
+                        <button type="button" id="togglePassword" class="btn btn-link position-absolute top-50 end-0 translate-middle-y me-2 p-0 text-secondary" aria-label="Toggle password visibility">
+                            <span id="passwordIcon"></span>
+                        </button>
+                    </div>
+
+                    <div id="strengthContainer" class="mt-2 d-none">
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>Password Strength</span>
+                            <span id="passwordStrengthText">—</span>
+                        </div>
+                        <div class="progress mt-1" style="height: 6px;">
+                            <div id="passwordStrengthBar" class="progress-bar" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                    </div>
 
                     @error('password')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -103,12 +118,17 @@
                         Confirm Password
                     </label>
 
-                    <input
-                        type="password"
-                        id="password_confirmation"
-                        name="password_confirmation"
-                        class="form-control @error('password_confirmation') is-invalid @enderror"
-                        required>
+                    <div class="position-relative">
+                        <input
+                            type="password"
+                            id="password_confirmation"
+                            name="password_confirmation"
+                            class="form-control pe-5 @error('password_confirmation') is-invalid @enderror"
+                            required>
+                        <button type="button" id="togglePasswordConfirmation" class="btn btn-link position-absolute top-50 end-0 translate-middle-y me-2 p-0 text-secondary" aria-label="Toggle password visibility">
+                            <span id="passwordConfirmationIcon"></span>
+                        </button>
+                    </div>
 
                     @error('password_confirmation')
                         <div class="invalid-feedback">{{ $message }}</div>
@@ -238,6 +258,89 @@
         </form>
     </div>
 </div>
+
+<script>
+const eyeIcon = `
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 18px; height: 18px;">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+</svg>`;
+
+const eyeSlashIcon = `
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 18px; height: 18px;">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+</svg>`;
+
+function setupPasswordToggle(buttonId, inputId, iconId) {
+    const button = document.getElementById(buttonId);
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+
+    if (!button || !input || !icon) return;
+
+    icon.innerHTML = eyeIcon;
+
+    button.addEventListener('click', function () {
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.innerHTML = eyeSlashIcon;
+        } else {
+            input.type = 'password';
+            icon.innerHTML = eyeIcon;
+        }
+    });
+}
+
+setupPasswordToggle('togglePassword', 'password', 'passwordIcon');
+setupPasswordToggle('togglePasswordConfirmation', 'password_confirmation', 'passwordConfirmationIcon');
+
+const passwordInput = document.getElementById('password');
+const strengthContainer = document.getElementById('strengthContainer');
+const strengthBar = document.getElementById('passwordStrengthBar');
+const strengthText = document.getElementById('passwordStrengthText');
+
+if (passwordInput) {
+    passwordInput.addEventListener('input', function () {
+        if (passwordInput.value.length === 0) {
+            strengthContainer.classList.add('d-none');
+            return;
+        }
+
+        strengthContainer.classList.remove('d-none');
+
+        const value = passwordInput.value;
+        let score = 0;
+
+        if (value.length >= 8) score++;
+        if (/[A-Z]/.test(value)) score++;
+        if (/[a-z]/.test(value)) score++;
+        if (/\d/.test(value)) score++;
+        if (/[^A-Za-z0-9]/.test(value)) score++;
+
+        let width = '0%';
+        let colorClass = 'bg-danger';
+        let label = 'Weak';
+
+        if (score >= 4) {
+            width = '100%';
+            colorClass = 'bg-success';
+            label = 'Strong';
+        } else if (score >= 2) {
+            width = '60%';
+            colorClass = 'bg-warning';
+            label = 'Medium';
+        } else {
+            width = '20%';
+            colorClass = 'bg-danger';
+            label = 'Weak';
+        }
+
+        strengthBar.style.width = width;
+        strengthBar.className = `progress-bar ${colorClass}`;
+        strengthText.textContent = label;
+    });
+}
+</script>
 @endsection
 
 @push('scripts')

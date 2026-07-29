@@ -13,7 +13,7 @@ class RecognitionController extends Controller
 {
     public function index(): View
     {
-        $recognitions = Recognition::latest()->paginate(10);
+        $recognitions = Recognition::latest()->get();
 
         return view('admin.company.recognitions.index', compact('recognitions'));
     }
@@ -25,16 +25,21 @@ class RecognitionController extends Controller
 
     public function store(StoreRecognitionRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('recognitions', 'public');
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                $data['image'] = $request->file('image')->store('recognitions', 'r2');
+            }
+
+            Recognition::create($data);
+
+            return redirect()->route('admin.company.recognitions.index')
+                ->with('success', 'Recognition created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        Recognition::create($data);
-
-        return redirect()->route('admin.company.recognitions.index')
-            ->with('success', 'Recognition created successfully.');
     }
 
     public function edit(Recognition $recognition): View
@@ -44,25 +49,30 @@ class RecognitionController extends Controller
 
     public function update(StoreRecognitionRequest $request, Recognition $recognition): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('image')) {
-            if ($recognition->image) {
-                Storage::disk('public')->delete($recognition->image);
+            $data = $request->validated();
+
+            if ($request->hasFile('image')) {
+                if ($recognition->image) {
+                    Storage::disk('r2')->delete($recognition->image);
+                }
+                $data['image'] = $request->file('image')->store('recognitions', 'r2');
             }
-            $data['image'] = $request->file('image')->store('recognitions', 'public');
+
+            $recognition->update($data);
+
+            return redirect()->route('admin.company.recognitions.index')
+                ->with('success', 'Recognition updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $recognition->update($data);
-
-        return redirect()->route('admin.company.recognitions.index')
-            ->with('success', 'Recognition updated successfully.');
     }
 
     public function destroy(Recognition $recognition): RedirectResponse
     {
         if ($recognition->image) {
-            Storage::disk('public')->delete($recognition->image);
+            Storage::disk('r2')->delete($recognition->image);
         }
 
         $recognition->delete();

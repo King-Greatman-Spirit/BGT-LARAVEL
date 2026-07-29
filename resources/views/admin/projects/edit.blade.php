@@ -115,7 +115,7 @@
                     <div class="row">
                         @foreach($project->images as $image)
                             <div class="col-md-3 col-6 mb-2 text-center">
-                                <img src="{{ asset('storage/' . $image->image) }}"
+                                <img src="{{ Storage::disk('r2')->url($image->image) }}"
                                      alt="Project Image"
                                      style="max-width: 100%; max-height: 120px; border-radius: 8px; object-fit: cover;">
                                 <br>

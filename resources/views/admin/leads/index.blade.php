@@ -19,10 +19,10 @@
         @forelse ($leads as $lead)
             @if ($loop->first)
                 <div class="table-responsive">
-                    <table class="table table-bordered" id="leadsTable">
+                    <table class="table table-bordered table-datatable" id="leadsTable">
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <!-- <th>ID</th> -->
                                 <th>Full Name</th>
                                 <th>Email</th>
                                 <th>Phone</th>
@@ -36,7 +36,7 @@
                         <tbody>
             @endif
                             <tr>
-                                <td>#{{ $lead->id }}</td>
+                                <!-- <td>#{{ $lead->id }}</td> -->
                                 <td>{{ $lead->full_name }}</td>
                                 <td>{{ $lead->email }}</td>
                                 <td>{{ $lead->phone_number ?? '-' }}</td>
@@ -68,7 +68,7 @@
                     </table>
                 </div>
                 <div class="mt-3">
-                    {{ $leads->links() }}
+                    
                 </div>
             @endif
         @empty
@@ -85,6 +85,19 @@
     @csrf
     @method('DELETE')
  </form>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        if (!$.fn.DataTable.isDataTable('.table-datatable')) {
+            $('.table-datatable').DataTable({
+                pageLength: 10,
+                lengthMenu: [[3, 5, 10, 25, 50, 100], [3, 5, 10, 25, 50, 100]]
+            });
+        }
+    });
+</script>
+@endpush
 @endsection
 
 @push('scripts')

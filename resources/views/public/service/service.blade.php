@@ -27,7 +27,7 @@
                 <div class="slick-image">
                   <div class="product-preview">
                     @if(isset($process->image) && $process->image)
-                      <img src="{{ asset('storage/' . $process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}" width="226" height="284"/>
+                      <img src="{{ Storage::disk('r2')->url($process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}" width="226" height="284"/>
                     @else
                       <img src="{{ asset('images/default.jpg') }}" alt="No Image Available" width="226" height="284"/>
                     @endif
@@ -45,7 +45,7 @@
                 <div class="slick-image">
                   <div class="product-preview">
                     @if(isset($process->image) && $process->image)
-                      <img src="{{ asset('storage/' . $process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}" width="226" height="284"/>
+                      <img src="{{ Storage::disk('r2')->url($process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}" width="226" height="284"/>
                     @else
                       <img src="{{ asset('images/default.jpg') }}" alt="No Image Available" width="226" height="284"/>
                     @endif
@@ -61,7 +61,7 @@
           <div class="slick-slider carousel-parent" id="parent-carousel" data-loop="true" data-dots="false" data-swipe="true" data-items="1" data-child="#child-carousel" data-for="#child-carousel">
             <div class="item">
               <div class="slick-image">
-                <div class="product-preview"><img src="{{ asset('storage/' . $service->image) }}" loading="lazy" alt="{{ $service->name ?? '' }}" width="226" height="284"/>
+                <div class="product-preview"><img src="{{ Storage::disk('r2')->url($service->image) }}" loading="lazy" alt="{{ $service->name ?? '' }}" width="226" height="284"/>
                 </div>
               </div>
             </div>
@@ -146,7 +146,7 @@
         @foreach($recognitions as $recognition)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ Storage::disk('r2')->url($recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach
@@ -197,7 +197,7 @@
         @foreach($sites_visits as $site)
         <div class="item">
           <div class="thumb-corporate__inner">
-            <img src="{{ asset('storage/' . $site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
+            <img src="{{ Storage::disk('r2')->url($site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
           </div>
         </div>
         @endforeach

@@ -11,25 +11,35 @@ class FaqQuestionController extends Controller
 {
     public function store(StoreFaqQuestionRequest $request): RedirectResponse
     {
-        $maxOrder = FaqQuestion::where('category_id', $request->category_id)->max('order');
+        try {
 
-        FaqQuestion::create([
-            'category_id' => $request->category_id,
-            'question' => $request->question,
-            'answer' => $request->answer,
-            'order' => ($maxOrder ?? 0) + 1,
-        ]);
+            $maxOrder = FaqQuestion::where('category_id', $request->category_id)->max('order');
 
-        return redirect()->route('admin.faq.index')
-            ->with('success', 'FAQ question created successfully.');
+            FaqQuestion::create([
+                'category_id' => $request->category_id,
+                'question' => $request->question,
+                'answer' => $request->answer,
+                'order' => ($maxOrder ?? 0) + 1,
+            ]);
+
+            return redirect()->route('admin.faq.index')
+                ->with('success', 'FAQ question created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function update(StoreFaqQuestionRequest $request, FaqQuestion $faqQuestion): RedirectResponse
     {
-        $faqQuestion->update($request->validated());
+        try {
 
-        return redirect()->route('admin.faq.index')
-            ->with('success', 'FAQ question updated successfully.');
+            $faqQuestion->update($request->validated());
+
+            return redirect()->route('admin.faq.index')
+                ->with('success', 'FAQ question updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function destroy(FaqQuestion $faqQuestion): RedirectResponse

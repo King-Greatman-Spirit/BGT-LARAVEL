@@ -21,7 +21,7 @@
 
       <div class="col-lg-8 col-xl-9 blog__main">
         <article class="post-single">
-            <img class="post-single__image" src="{{ asset('storage/' . $article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" width="870" height="412"/>
+            <img class="post-single__image" src="{{ Storage::disk('r2')->url($article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" width="870" height="412"/>
 
             <h3 class="post-single__title" style="color: #00005b;">{{ $article->title ?? '' }}</h3>
             <h5 class="post-single__subtitle" style="color: #f5a63f; margin-top: 10px;">{{ $article->subtitle ?? '' }}</h5>
@@ -69,22 +69,19 @@
           <div class="blog__aside-item">
             <p class="heading-8 blog-title">Check out our Services </p>
             <ul class="list-marked-bordered">
-              @if(isset($service_links))
-                @foreach($service_links as $service)
-                  <li><a href="{{ $service->service_url ?? '#' }}"><span>{{ $service->full_name ?? '' }} </span></a></li>
+                @foreach(\App\Models\Service\Service::latest()->take(5)->get() as $service)
+                  <li><a href="{{ route('service', $service->slug) }}"><span>{{ $service->name ?? '' }} </span></a></li>
                 @endforeach
-              @endif
             </ul>
           </div>
 
           <div class="blog__aside-item">
             <p class="heading-8 blog-title">Popular posts</p>
-            @if(isset($articles))
-              @foreach($articles as $popular)
+              @foreach(\App\Models\Cms\Article::where('id', '!=', $article->id)->latest()->take(3)->get() as $popular)
               <div class="post-inline-wrap">
                 <article class="post-inline">
                   <div class="post-inline__main">
-                    <img class="post-modern__image" src="{{ asset('storage/' . $popular->image) }}" loading="lazy" alt="{{ $popular->title ?? '' }}" width="200" height="200"/>
+                    <img class="post-modern__image" src="{{ Storage::disk('r2')->url($popular->image) }}" loading="lazy" alt="{{ $popular->title ?? '' }}" width="200" height="200"/>
                     <p class="post-inline__title"><a href="{{ route('article', $popular->slug) }}">{{ $popular->title ?? '' }}</a></p>
                   </div>
                   <div class="post-inline__footer">
@@ -93,7 +90,6 @@
                 </article>
               </div>
               @endforeach
-            @endif
           </div>
 
           <div class="blog__aside-item">

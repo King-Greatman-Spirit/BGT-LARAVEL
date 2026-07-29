@@ -56,7 +56,7 @@
                     <label for="image" class="form-label">Client Photo</label>
                     @if($testimonial->image)
                         <div class="mb-2">
-                            <img src="{{ asset('storage/' . $testimonial->image) }}" alt="Current Photo" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
+                            <img src="{{ Storage::disk('r2')->url($testimonial->image) }}" alt="Current Photo" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
                             <br>
                             <small class="text-muted">Current photo</small>
                         </div>

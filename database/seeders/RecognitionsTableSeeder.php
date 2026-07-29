@@ -141,6 +141,15 @@ class RecognitionsTableSeeder extends Seeder
                 'created_at' => '2026-07-14 08:46:11',
                 'updated_at' => '2026-07-14 08:46:11',
             ),
+            13 => 
+            array (
+                'id' => 14,
+                'name' => 'Safety Excellence Award 2026',
+                'description' => 'BG Technical Limited was honoured with a Safety Excellence Award in recognition of its outstanding commitment to safety. The award was presented to our Chairman, Engr. Geoff Onuoha, and reflects the dedication of our team in maintaining a strong culture of safety and operational excellence.',
+                'image' => 'recognitions/6s76MpmdQETg8fgkuWLWjosJUA5DgLeM9cBI4JC4.jpg',
+                'created_at' => '2026-07-16 11:54:20',
+                'updated_at' => '2026-07-16 11:54:20',
+            ),
         ));
         
         

@@ -5,13 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreLeadRequest;
 use App\Models\Lead\Lead;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\LeadNotificationMail;
 
 class LeadController extends Controller
 {
 public function store(StoreLeadRequest $request): RedirectResponse
 {
-    dd($request->all());
-
     $data = $request->validated();
 
     $data['status'] = 'new';
@@ -21,7 +21,10 @@ public function store(StoreLeadRequest $request): RedirectResponse
         unset($data['service']);
     }
 
-    Lead::create($data);
+    $lead = Lead::create($data);
+
+    Mail::to(env('CONTACT_FORM_RECIPIENT'))
+        ->send(new LeadNotificationMail($lead));
 
     return back()->with('success', 'Your enquiry has been submitted successfully.');
 }

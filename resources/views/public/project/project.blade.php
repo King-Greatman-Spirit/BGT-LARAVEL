@@ -27,7 +27,7 @@
             <div class="layout-horizontal__aside">
               <div class="slick-slider carousel-parent" id="parent-carousel-1" data-loop="true" data-dots="false" data-swipe="true" data-items="1" data-child="#child-carousel-1" data-for="#child-carousel-1">
                 <div class="item">
-                  <div class="slick-image"><img src="{{ $project->images->first() ? asset('storage/' . $project->images->first()->image) : '' }}" loading="lazy" alt="{{ $project->title ?? '' }}" width="565" height="401"/>
+                  <div class="slick-image"><img src="{{ $project->images->first() ? Storage::disk('r2')->url($project->images->first()->image ?? '') : '' }}" loading="lazy" alt="{{ $project->title ?? '' }}" width="565" height="401"/>
                   </div>
                 </div>
               </div>

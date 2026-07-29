@@ -13,7 +13,7 @@ class PartnerController extends Controller
 {
     public function index(): View
     {
-        $partners = Partner::latest()->paginate(10);
+        $partners = Partner::latest()->get();
 
         return view('admin.projects.partners.index', compact('partners'));
     }
@@ -25,16 +25,21 @@ class PartnerController extends Controller
 
     public function store(StorePartnerRequest $request): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('logo')) {
-            $data['logo'] = $request->file('logo')->store('partners', 'public');
+            $data = $request->validated();
+
+            if ($request->hasFile('logo')) {
+                $data['logo'] = $request->file('logo')->store('partners', 'r2');
+            }
+
+            Partner::create($data);
+
+            return redirect()->route('admin.projects.partners.index')
+                ->with('success', 'Partner created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        Partner::create($data);
-
-        return redirect()->route('admin.projects.partners.index')
-            ->with('success', 'Partner created successfully.');
     }
 
     public function edit(Partner $partner): View
@@ -44,25 +49,30 @@ class PartnerController extends Controller
 
     public function update(StorePartnerRequest $request, Partner $partner): RedirectResponse
     {
-        $data = $request->validated();
+        try {
 
-        if ($request->hasFile('logo')) {
-            if ($partner->logo) {
-                Storage::disk('public')->delete($partner->logo);
+            $data = $request->validated();
+
+            if ($request->hasFile('logo')) {
+                if ($partner->logo) {
+                    Storage::disk('r2')->delete($partner->logo);
+                }
+                $data['logo'] = $request->file('logo')->store('partners', 'r2');
             }
-            $data['logo'] = $request->file('logo')->store('partners', 'public');
+
+            $partner->update($data);
+
+            return redirect()->route('admin.projects.partners.index')
+                ->with('success', 'Partner updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
         }
-
-        $partner->update($data);
-
-        return redirect()->route('admin.projects.partners.index')
-            ->with('success', 'Partner updated successfully.');
     }
 
     public function destroy(Partner $partner): RedirectResponse
     {
         if ($partner->logo) {
-            Storage::disk('public')->delete($partner->logo);
+            Storage::disk('r2')->delete($partner->logo);
         }
 
         $partner->delete();
@@ -71,3 +81,4 @@ class PartnerController extends Controller
             ->with('success', 'Partner deleted successfully.');
     }
 }
+

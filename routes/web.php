@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\User\UserController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\Admin\LeadController as AdminLeadController;
+use Illuminate\Support\Facades\Storage;
 
 
 // Public-facing routes
@@ -63,7 +64,7 @@ Route::middleware('auth')->group(function () {
 
 // Admin routes
 Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', function () { return view('admin.dashboard'); })->name('dashboard');
+    Route::get('/dashboard', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 
     // Company
     Route::get('/company/settings', [\App\Http\Controllers\Admin\Company\CompanySettingsController::class, 'edit'])->name('company.settings');
@@ -176,6 +177,6 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
 
     Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
-});
 
+});
 require __DIR__.'/auth.php';

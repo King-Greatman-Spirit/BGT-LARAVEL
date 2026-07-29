@@ -10,7 +10,7 @@ class ManagerController extends Controller
 {
     public function index()
     {
-        $managers = Manager::latest()->paginate(10);
+        $managers = Manager::latest()->get();
         return view('admin.hr.managers.index', compact('managers'));
     }
 
@@ -21,16 +21,21 @@ class ManagerController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-            'position' => 'required|string|max:255'
-        ]);
+        try {
 
-        Manager::create($validated);
+            $validated = $request->validate([
+                'first_name' => 'required|string|max:255',
+                'last_name' => 'required|string|max:255',
+                'position' => 'required|string|max:255'
+            ]);
 
-        return redirect()->route('admin.hr.managers.index')
-                         ->with('success', 'Manager created successfully.');
+            Manager::create($validated);
+
+            return redirect()->route('admin.hr.managers.index')
+                             ->with('success', 'Manager created successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function edit(Manager $manager)
@@ -40,16 +45,21 @@ class ManagerController extends Controller
 
     public function update(Request $request, Manager $manager)
     {
-        $validated = $request->validate([
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-            'position' => 'required|string|max:255'
-        ]);
+        try {
 
-        $manager->update($validated);
+            $validated = $request->validate([
+                'first_name' => 'required|string|max:255',
+                'last_name' => 'required|string|max:255',
+                'position' => 'required|string|max:255'
+            ]);
 
-        return redirect()->route('admin.hr.managers.index')
-                         ->with('success', 'Manager updated successfully.');
+            $manager->update($validated);
+
+            return redirect()->route('admin.hr.managers.index')
+                             ->with('success', 'Manager updated successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Something went wrong: ' . $e->getMessage())->withInput();
+        }
     }
 
     public function destroy(Manager $manager)

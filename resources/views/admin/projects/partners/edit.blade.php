@@ -51,7 +51,7 @@
                     <label for="logo" class="form-label">Partner Logo</label>
                     @if($partner->logo)
                         <div class="mb-2">
-                            <img src="{{ asset('storage/' . $partner->logo) }}" alt="Current Logo" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
+                            <img src="{{ Storage::disk('r2')->url($partner->logo) }}" alt="Current Logo" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
                             <br>
                             <small class="text-muted">Current logo</small>
                         </div>

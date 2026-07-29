@@ -63,7 +63,7 @@
                     <label for="image" class="form-label">Cover Image</label>
                     @if($post->image)
                         <div class="mb-2">
-                            <img src="{{ asset('storage/' . $post->image) }}" alt="Current Image" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
+                            <img src="{{ Storage::disk('r2')->url($post->image) }}" alt="Current Image" style="max-width: 100px; max-height: 100px; border-radius: 8px;">
                             <br>
                             <small class="text-muted">Current image</small>
                         </div>

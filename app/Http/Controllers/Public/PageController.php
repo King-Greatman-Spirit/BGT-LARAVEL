@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Mail\ContactInquiryMail;
 use App\Models\Service\Service;
 use App\Models\Project\Project;
 use App\Models\Project\Client;
@@ -13,6 +14,7 @@ use App\Models\Company\Recognition;
 use App\Models\Cms\Article;
 use App\Models\Gallery\GalleryItem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class PageController extends Controller
 {
@@ -101,6 +103,27 @@ class PageController extends Controller
             'message' => $message,
             'status' => 'New',
         ]);
+
+        $recipient = env('CONTACT_FORM_RECIPIENT', config('mail.from.address'));
+
+        try {
+            Mail::to($recipient)->send(new ContactInquiryMail([
+                'full_name' => $validated['full_name'],
+                'email' => $validated['email'],
+                'phone_number' => $validated['phone_number'] ?? null,
+                'company_name' => $validated['company_name'] ?? null,
+                'job_title' => $validated['job_title'] ?? null,
+                'service' => $validated['service'] ?? null,
+                'channel' => $validated['channel'] ?? null,
+                'message' => $message,
+                'others' => $validated['others'] ?? null,
+            ]));
+        } catch (\Throwable $e) {
+            \Log::warning('Contact form email could not be sent.', [
+                'recipient' => $recipient,
+                'error' => $e->getMessage(),
+            ]);
+        }
 
         return back()->with('success', 'Thank you for contacting us! We will get back to you shortly.');
     }
