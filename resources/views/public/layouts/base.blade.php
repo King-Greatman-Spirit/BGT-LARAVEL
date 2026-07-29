@@ -16,11 +16,15 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Roboto+Mono:300,400,500,700">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="{{ asset('css/bootstrap.css') }}">
 <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 <link rel="stylesheet" href="{{ asset('css/gmap.css') }}">
+<link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
 
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
@@ -381,5 +385,106 @@
 
 <script src="{{ asset('js/core.min.js') }}"></script>
 <script src="{{ asset('js/script.js') }}"></script>
+<script>
+(function() {
+    'use strict';
+
+    var header = document.getElementById('bgt-header');
+    var mobileToggle = document.getElementById('bgt-mobile-toggle');
+    var mobileMenu = document.getElementById('bgt-mobile-menu');
+    var overlay = document.getElementById('bgt-overlay');
+
+    if (!header) return;
+
+    function isMobile() {
+        return window.innerWidth <= 900;
+    }
+
+    function toggleMobileMenu(open) {
+        if (!mobileMenu || !mobileToggle || !overlay) return;
+        var isOpen = arguments.length ? open : !mobileMenu.classList.contains('is-open');
+        mobileMenu.classList.toggle('is-open', isOpen);
+        mobileToggle.classList.toggle('is-active', isOpen);
+        overlay.classList.toggle('is-visible', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    function closeMobileMenu() {
+        toggleMobileMenu(false);
+    }
+
+    function handleScroll() {
+        var rect = header.getBoundingClientRect();
+        if (rect.top <= 0) {
+            header.classList.add('is-sticky');
+        } else {
+            header.classList.remove('is-sticky');
+        }
+    }
+
+    function onScroll() {
+        handleScroll();
+    }
+
+    function init() {
+        handleScroll();
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleMobileMenu();
+            });
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', closeMobileMenu);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('is-open')) {
+                closeMobileMenu();
+            }
+        });
+
+        var mobileArrowBtns = document.querySelectorAll('.bgt-mobile-nav__arrow-btn');
+        mobileArrowBtns.forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                e.preventDefault();
+                var wrapper = this.closest('.bgt-mobile-nav__item--dropdown');
+                if (!wrapper) return;
+                var dropdown = wrapper.querySelector('.bgt-mobile-dropdown');
+                if (!dropdown) return;
+                var isOpen = dropdown.classList.contains('is-open');
+                dropdown.classList.toggle('is-open', !isOpen);
+                this.classList.toggle('is-active', !isOpen);
+            });
+        });
+
+        var mobileLinks = document.querySelectorAll('.bgt-mobile-nav__link');
+        mobileLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                if (this.getAttribute('href') && this.getAttribute('href') !== '#') {
+                    setTimeout(closeMobileMenu, 100);
+                }
+            });
+        });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', function() {
+        if (!isMobile() && mobileMenu && mobileMenu.classList.contains('is-open')) {
+            closeMobileMenu();
+        }
+        handleScroll();
+    });
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
 </body>
 </html>
