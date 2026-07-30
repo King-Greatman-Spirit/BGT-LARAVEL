@@ -15,95 +15,71 @@
   </div>
 </section>
 
-<section class="section section-lg bg-gray-4 text-center">
+<section class="bgt-blog-listing bgt-animate" data-bgt-animate>
   <div class="container">
-    <div class="row row-30">
-
-      @if(isset($articles) && count($articles) > 0)
-        @foreach($articles as $article)
-        <div class="col-md-6 col-lg-4">
-          <article class="post-modern">
-            <a class="post-modern__image-wrap" href="{{ route('article', $article->slug) }}" target="_blank" rel="noopener noreferrer">
-              <img class="post-modern__image" src="{{ Storage::disk('r2')->url($article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" width="365" height="215"/>
-            </a>
-            <div class="post-modern__main">
-              <p class="post-modern__title">
-                <a href="{{ route('article', $article->slug) }}" target="_blank" rel="noopener noreferrer" style="color: #f5a63f;">
-                  {{ $article->title ?? '' }}
-                </a>
-              </p>
-
-              <p class="post-modern__text">
-                <br/>
-                <div style="text-align: center;">
-                  <a class="button button-primary"
-                    href="{{ route('article', $article->slug) }}"
-                    style="padding: 10px 30px;"
-                  >
-                    Read more
-                  </a>
-                </div>
-              </p>
-
-              <ul class="post-modern__meta">
-                <li>
-                  <span class="icon mdi mdi-clock"></span>
-                  <a href="{{ route('article', $article->slug) }}">
-                    {{ \Carbon\Carbon::parse($article->created_at ?? '')->format('M') }} <span>{{ \Carbon\Carbon::parse($article->created_at ?? '')->format('d, Y') }}</span>
-                  </a>
-                </li>
-                <li>
-                  <span><i class="fa fa-user"></i>
-                    By
-                    @if(isset($article->author))
-                      {{ $article->author->name ?? '' }}
-                    @endif
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </article>
-        </div>
-        @endforeach
-      @else
-        <div class="col-12">
-          <div class="no-results" style="text-align: center; margin-top: 50px;">
-            <h2 style="color: #e63946; font-weight: bold; font-size: 28px;">
-              ❌ No keywords found matching your search!
-            </h2>
-            <p style="font-size: 22px; margin-top: 15px; color: #333;">
-              😞 Oops! We couldn't find anything for your search.
-            </p>
-            <a href="{{ route('blog') }}"
-               style="display: inline-block; margin-top: 25px; padding: 14px 30px;
-                      background-color: #f5a63f; color: #fff; font-size: 22px; font-weight: bold;
-                      border-radius: 12px; text-decoration: none; transition: 0.3s;">
-              🔙 Go Back to Blog
-            </a>
-          </div>
-        </div>
-      @endif
-
+    <div class="bgt-blog-listing__header">
+      <h2 class="bgt-blog-listing__title">
+        <span class="bgt-blog-listing__title--navy">Latest </span>
+        <span class="bgt-blog-listing__title--orange">News</span>
+      </h2>
     </div>
 
-    @if(isset($articles) && $articles instanceof \Illuminate\Pagination\LengthAwarePaginator)
-    <ul class="pagination-custom">
-      @if($articles->onFirstPage())
-        <li class="pagination-control"><a href="{{ $articles->previousPageUrl() }}">Prev</a></li>
-      @endif
+    @if(isset($articles) && count($articles) > 0)
+      <div class="bgt-blog-listing__grid">
+        @foreach($articles as $article)
+        <article class="bgt-blog-listing__card">
+          <a class="bgt-blog-listing__card-image" href="{{ route('article', $article->slug) }}">
+            <img src="{{ Storage::disk('r2')->url($article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" />
+          </a>
+          <div class="bgt-blog-listing__card-body">
+            <time class="bgt-blog-listing__card-date" datetime="{{ $article->created_at ?? '' }}">{{ \Carbon\Carbon::parse($article->created_at ?? '')->format('F d, Y') }}</time>
+            <h3 class="bgt-blog-listing__card-title">
+              <a href="{{ route('article', $article->slug) }}">{{ $article->title ?? '' }}</a>
+            </h3>
+            <div class="bgt-blog-listing__card-meta">
+              @if(isset($article->author))
+              <span class="bgt-blog-listing__card-author">
+                <i class="fa-regular fa-user"></i> {{ $article->author->name ?? '' }}
+              </span>
+              @endif
+            </div>
+            <a class="bgt-blog-listing__card-btn" href="{{ route('article', $article->slug) }}">Read More</a>
+          </div>
+        </article>
+        @endforeach
+      </div>
 
-      @for($num = 1; $num <= $articles->lastPage(); $num++)
-        @if($articles->currentPage() == $num)
-          <li class="active"><a href="{{ $articles->url($num) }}">{{ $num }}</a></li>
+      @if(isset($articles) && $articles instanceof \Illuminate\Pagination\LengthAwarePaginator)
+      <div class="bgt-blog-listing__pagination">
+        @if($articles->onFirstPage())
+          <span class="bgt-blog-listing__page bgt-blog-listing__page--prev bgt-blog-listing__page--disabled"><i class="fa-solid fa-chevron-left"></i> Prev</span>
         @else
-          <li><a href="{{ $articles->url($num) }}">{{ $num }}</a></li>
+          <a class="bgt-blog-listing__page bgt-blog-listing__page--prev" href="{{ $articles->previousPageUrl() }}"><i class="fa-solid fa-chevron-left"></i> Prev</a>
         @endif
-      @endfor
 
-      @if($articles->hasMorePages())
-        <li class="pagination-control"><a href="{{ $articles->nextPageUrl() }}">Next</a></li>
+        @for($num = 1; $num <= $articles->lastPage(); $num++)
+          @if($articles->currentPage() == $num)
+            <span class="bgt-blog-listing__page bgt-blog-listing__page--active">{{ $num }}</span>
+          @else
+            <a class="bgt-blog-listing__page" href="{{ $articles->url($num) }}">{{ $num }}</a>
+          @endif
+        @endfor
+
+        @if($articles->hasMorePages())
+          <a class="bgt-blog-listing__page bgt-blog-listing__page--next" href="{{ $articles->nextPageUrl() }}">Next <i class="fa-solid fa-chevron-right"></i></a>
+        @else
+          <span class="bgt-blog-listing__page bgt-blog-listing__page--next bgt-blog-listing__page--disabled">Next <i class="fa-solid fa-chevron-right"></i></span>
+        @endif
+      </div>
       @endif
-    </ul>
+
+    @else
+      <div class="bgt-blog-listing__empty">
+        <div class="bgt-blog-listing__empty-icon"><i class="fa-regular fa-newspaper"></i></div>
+        <h2 class="bgt-blog-listing__empty-title">No Articles Found</h2>
+        <p class="bgt-blog-listing__empty-text">There are no blog posts available at this time. Please check back later.</p>
+        <a class="bgt-btn bgt-btn--primary" href="{{ route('home') }}">Back to Home</a>
+      </div>
     @endif
 
   </div>

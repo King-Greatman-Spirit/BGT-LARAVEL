@@ -1,0 +1,308 @@
+.bgt-blog-listing {
+    padding: 52px 0 64px;
+    background: var(--bgt-white);
+}
+
+.bgt-blog-listing__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.bgt-blog-listing__title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.bgt-blog-listing__title--navy {
+    color: var(--bgt-navy);
+}
+
+.bgt-blog-listing__title--orange {
+    color: var(--bgt-navy);
+}
+
+.bgt-blog-listing__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.bgt-blog-listing__card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid #eef2f6;
+}
+
+.bgt-blog-listing__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgb(0 0 0 / 0.08);
+    border-color: #e2e8f0;
+}
+
+.bgt-blog-listing__card-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: var(--bgt-gray-100);
+}
+
+.bgt-blog-listing__card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: block;
+}
+
+.bgt-blog-listing__card:hover .bgt-blog-listing__card-image img {
+    transform: scale(1.06);
+}
+
+.bgt-blog-listing__card-body {
+    padding: 24px 26px 26px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.bgt-blog-listing__card-date {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--bgt-gray-500);
+    letter-spacing: 0.01em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.bgt-blog-listing__card-title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin: 0 0 auto;
+}
+
+.bgt-blog-listing__card-title a {
+    color: var(--bgt-navy);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.bgt-blog-listing__card-title a:hover {
+    color: var(--bgt-orange);
+}
+
+.bgt-blog-listing__card-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--bgt-gray-100);
+}
+
+.bgt-blog-listing__card-author {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--bgt-gray-500);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bgt-blog-listing__card-author i {
+    color: var(--bgt-orange);
+    font-size: 12px;
+}
+
+.bgt-blog-listing__card-btn {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bgt-orange);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.25s ease;
+    align-self: flex-start;
+    margin-top: 14px;
+}
+
+.bgt-blog-listing__card-btn::after {
+    content: '\f178';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 11px;
+    transition: transform 0.25s ease;
+}
+
+.bgt-blog-listing__card-btn:hover {
+    color: var(--bgt-navy);
+}
+
+.bgt-blog-listing__card-btn:hover::after {
+    transform: translateX(4px);
+}
+
+/* --- Pagination --- */
+.bgt-blog-listing__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+}
+
+.bgt-blog-listing__page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bgt-gray-500);
+    background: #fff;
+    border: 1px solid var(--bgt-gray-200);
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.bgt-blog-listing__page:hover {
+    border-color: var(--bgt-orange);
+    color: var(--bgt-orange);
+    background: rgb(245 166 63 / 0.05);
+}
+
+.bgt-blog-listing__page--active {
+    background: var(--bgt-navy);
+    border-color: var(--bgt-navy);
+    color: #fff;
+}
+
+.bgt-blog-listing__page--active:hover {
+    background: var(--bgt-navy);
+    border-color: var(--bgt-navy);
+    color: #fff;
+}
+
+.bgt-blog-listing__page--prev,
+.bgt-blog-listing__page--next {
+    gap: 6px;
+}
+
+.bgt-blog-listing__page--disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* --- Empty State --- */
+.bgt-blog-listing__empty {
+    text-align: center;
+    padding: 64px 20px;
+}
+
+.bgt-blog-listing__empty-icon {
+    font-size: 48px;
+    color: var(--bgt-gray-300);
+    margin-bottom: 20px;
+}
+
+.bgt-blog-listing__empty-title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--bgt-navy);
+    margin: 0 0 12px;
+}
+
+.bgt-blog-listing__empty-text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    color: var(--bgt-gray-500);
+    margin: 0 0 24px;
+}
+
+@media (max-width: 1023px) {
+    .bgt-blog-listing__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+    .bgt-blog-listing__title {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 767px) {
+    .bgt-blog-listing {
+        padding: 28px 0 40px;
+    }
+    .bgt-blog-listing__header {
+        margin-bottom: 28px;
+    }
+    .bgt-blog-listing__title {
+        font-size: 26px;
+    }
+    .bgt-blog-listing__grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .bgt-blog-listing__card-body {
+        padding: 18px 20px 22px;
+    }
+    .bgt-blog-listing__card-title {
+        font-size: 16px;
+    }
+    .bgt-blog-listing__pagination {
+        gap: 6px;
+        margin-top: 36px;
+    }
+    .bgt-blog-listing__page {
+        min-width: 38px;
+        height: 38px;
+        font-size: 13px;
+    }
+}
+
+/* --- Scroll Reveal --- */
+.bgt-blog-listing.bgt-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.bgt-blog-listing.bgt-animate.bgt-animate--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bgt-blog-listing.bgt-animate {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .bgt-blog-listing__card:hover {
+        transform: none;
+    }
+}

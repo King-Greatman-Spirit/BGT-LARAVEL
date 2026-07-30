@@ -7,82 +7,65 @@
 
 <section class="breadcrumbs-custom bg-image" style="background-image: url('{{ asset('images/navbar/contact.jpg') }}');">
   <div class="container">
-    <h2 class="breadcrumbs-custom__title">Contacts</h2>
+    <h2 class="breadcrumbs-custom__title">Contact Us</h2>
     <ul class="breadcrumbs-custom__path" style="font-weight: bolder;">
       <li><a href="{{ route('home') }}" style="color: #f5a63f;">Home</a></li>
-      <li class="active">Contacts</li>
+      <li class="active">Contact Us</li>
     </ul>
   </div>
 </section>
-<div class="clearfix"></div>
 
-<section class="section section-xl bg-default">
-<div class="container">
-  <div class="layout-bordered">
-    <div class="layout-bordered__main text-center">
-      <div class="layout-bordered__main-inner">
-        <h3 style="color: #f5a63f;">Get In Touch</h3>
-        <p style="text-align: justify;">
-          We value your inquiries and feedback! Please fill out the contact form below, and we will get back to you as soon as possible.
-           We look forward to connecting with you!
-        </p>
-        @include('public.includes.alerts')
-        <form action="{{ route('contact-us.store') }}" method="POST">
-        @csrf
-          <div class="row align-items-md-end row-20">
+<section class="bgt-contact bgt-animate" data-bgt-animate>
+  <div class="container">
+    <div class="bgt-contact__grid">
 
-            <div class="col-md-12">
-              <label for="full_name" class="field prepend-icon form-input">
-                <input type="text" name="full_name" id="full_name" class="form-control" placeholder="Full Name" value="{{ old('full_name') }}">
-              </label>
-                @error('full_name')
-                  <small class="text-danger">{{ $message }}</small>
-                @enderror
-            </div>
+      <div class="bgt-contact__main">
+        <div class="bgt-contact__card">
+          <div class="bgt-contact__header">
+            <h2 class="bgt-contact__title">Get In Touch</h2>
+            <p class="bgt-contact__desc">We value your inquiries and feedback! Please fill out the form below, and we will get back to you as soon as possible. We look forward to connecting with you!</p>
+          </div>
 
-            <div class="col-md-6">
-              <label for="email" class="field prepend-icon form-input">
-                <input type="email" name="email" id="email" class="form-control" placeholder="Email Address" value="{{ old('email') }}">
-              </label>
-                @error('email')
-                  <small class="text-danger">{{ $message }}</small>
-                @enderror
-            </div>
+          @include('public.includes.alerts')
 
-            <div class="col-md-6">
-              <label class="field prepend-icon form-input">
-                <input type="text" name="phone_number" id="phone_number" class="form-control" placeholder="Phone Number" value="{{ old('phone_number') }}">
-              </label>
-            </div>
+          <form class="bgt-contact__form" action="{{ route('contact-us.store') }}" method="POST">
+          @csrf
+            <div class="row">
+              <div class="col-md-12 bgt-contact__form-group">
+                <input type="text" name="full_name" id="full_name" class="bgt-contact__input" placeholder="Full Name" value="{{ old('full_name') }}">
+                @error('full_name')<small class="text-danger">{{ $message }}</small>@enderror
+              </div>
 
-            <div class="col-md-12">
-              <label class="field prepend-icon form-input">
-                <input type="text" name="company_name" id="company_name" class="form-control" placeholder="Company Name" value="{{ old('company_name') }}">
-              </label>
-            </div>
+              <div class="col-md-6 bgt-contact__form-group">
+                <input type="email" name="email" id="email" class="bgt-contact__input" placeholder="Email Address" value="{{ old('email') }}">
+                @error('email')<small class="text-danger">{{ $message }}</small>@enderror
+              </div>
 
-            <div class="col-md-6">
-              <label class="field prepend-icon form-input">
-                <input type="text" name="job_title" id="job_title" class="form-control" placeholder="Job Title" value="{{ old('job_title') }}">
-              </label>
-            </div>
+              <div class="col-md-6 bgt-contact__form-group">
+                <input type="text" name="phone_number" id="phone_number" class="bgt-contact__input" placeholder="Phone Number" value="{{ old('phone_number') }}">
+              </div>
 
-            <div class="col-md-6">
-              <label class="field select form-input">
-                <select name="service" id="service" class="form-control">
+              <div class="col-md-12 bgt-contact__form-group">
+                <input type="text" name="company_name" id="company_name" class="bgt-contact__input" placeholder="Company Name" value="{{ old('company_name') }}">
+              </div>
+
+              <div class="col-md-6 bgt-contact__form-group">
+                <input type="text" name="job_title" id="job_title" class="bgt-contact__input" placeholder="Job Title" value="{{ old('job_title') }}">
+              </div>
+
+              <div class="col-md-6 bgt-contact__form-group">
+                <select name="service" id="service" class="bgt-contact__select">
                   <option value="" disabled selected>Select Service</option>
                   @if(isset($services))
                     @foreach($services as $service)
-                      <option value="{{ $service->name }}" {{ old('service') == $service->name ? 'selected' : '' }} class="">{{ $service->name }}</option>
+                      <option value="{{ $service->name }}" {{ old('service') == $service->name ? 'selected' : '' }}>{{ $service->name }}</option>
                     @endforeach
                   @endif
                 </select>
-              </label>
-            </div>
+              </div>
 
-            <div class="col-md-6">
-              <label class="field select form-input">
-                <select name="channel" id="channel" class="form-control">
+              <div class="col-md-6 bgt-contact__form-group">
+                <select name="channel" id="channel" class="bgt-contact__select">
                   <option value="" disabled selected>Where did you hear about us?</option>
                   <option value="Google Search" {{ old('channel') == 'Google Search' ? 'selected' : '' }}>Google Search</option>
                   <option value="Social Media" {{ old('channel') == 'Social Media' ? 'selected' : '' }}>Social Media</option>
@@ -90,144 +73,114 @@
                   <option value="Event/Conference" {{ old('channel') == 'Event/Conference' ? 'selected' : '' }}>Event/Conference</option>
                   <option value="Other" {{ old('channel') == 'Other' ? 'selected' : '' }}>Other</option>
                 </select>
-              </label>
-            </div>
+              </div>
 
-            <div class="col-md-6">
-              <label class="field prepend-icon form-input">
-                <input type="text" name="others" id="others" class="form-control" placeholder="Other Details" value="{{ old('others') }}">
-              </label>
-            </div>
+              <div class="col-md-6 bgt-contact__form-group">
+                <input type="text" name="others" id="others" class="bgt-contact__input" placeholder="Other Details" value="{{ old('others') }}">
+              </div>
 
-            <div class="col-md-12">
-              <label class="field prepend-icon form-input">
-                <textarea name="message" id="message" class="form-control" placeholder="Your Message" rows="4">{{ old('message') }}</textarea>
-                <span class="field-icon"><i style="color:#00005b;" class="fa fa-comments"></i></span> <span class="input-hint"> <strong>Hint:</strong> Please enter between 80 - 300 characters.</span> </label>
-            </div>
+              <div class="col-md-12 bgt-contact__form-group">
+                <textarea name="message" id="message" class="bgt-contact__textarea" placeholder="Your Message" rows="4">{{ old('message') }}</textarea>
+                <span class="bgt-contact__hint"><strong>Hint:</strong> Please enter between 80 - 300 characters.</span>
+              </div>
 
-            <div class="col-md-12">
-              <button class="button button-block button-primary" type="submit">Send Message</button>
+              <div class="col-md-12 bgt-contact__form-group" style="margin-bottom: 0;">
+                <button class="bgt-contact__submit" type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+              </div>
             </div>
-          </div>
-        </form>
-      </div>
-    </div>
-    <div class="layout-bordered__aside">
-      <div class="layout-bordered__aside-item">
-        <p class="heading-9" style="color: #f5a63f;">Connect With Us </p>
-        <ul class="custom-social-list">
-                <li>
-                    <a class="custom-social-icon custom-social-x"
-                       href="{{ $company_links->twitter ?? '#' }}"
-                       title="Follow us on X"
-                       target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-x-twitter"></i>
-                    </a>
-                </li>
-                <li>
-                    <a class="custom-social-icon custom-social-facebook"
-                       href="{{ $company_links->facebook ?? '#' }}"
-                       title="Like us on Facebook"
-                       target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
-                </li>
-                <li>
-                    <a class="custom-social-icon custom-social-instagram"
-                       href="{{ $company_links->instagram ?? '#' }}"
-                       title="Follow us on Instagram"
-                       target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                </li>
-                <li>
-                    <a class="custom-social-icon custom-social-linkedin"
-                       href="{{ $company_links->linkedin ?? '#' }}"
-                       title="Connect on LinkedIn"
-                       target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-                </li>
-                <li>
-                    <a class="custom-social-icon custom-social-youtube"
-                       href="{{ $company_links->youtube ?? '#' }}"
-                       title="Subscribe on YouTube"
-                       target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-youtube"></i>
-                    </a>
-                </li>
-                <li>
-                    <a class="custom-social-icon custom-social-whatsapp"
-                       href="{{ $company_links->whatsapp ?? '#' }}"
-                       title="Chat on WhatsApp"
-                       target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-                </li>
-              </ul>
-      </div>
-      <div class="layout-bordered__aside-item">
-        <p class="heading-9" style="color: #f5a63f;">Reach Us: </p>
-        <div class="unit flex-row unit-spacing-xxs">
-          <div class="unit-left"></div>
-          <div class="unit-body">
-            <span class="icon icon-md icon-primary fa-solid fa-phone"></span>
-            <a href="callto:{{ $company_links->phone_number ?? '' }}">{{ $company_links->phone_number ?? '' }}</a>
-          </div>
+          </form>
         </div>
       </div>
-      <div class="layout-bordered__aside-item">
-        <p class="heading-9" style="color: #f5a63f;">Drop a Mail: </p>
-        <div class="unit flex-row unit-spacing-xxs">
-          <div class="unit-left"></div>
-          <div class="unit-body">
-            <span class="icon icon-md icon-primary fa-solid fa-envelope"></span>
-            <a href="mailto:{{ $company_links->email ?? '' }}">{{ $company_links->email ?? '' }}</a>
+
+      <aside class="bgt-contact__aside">
+        <div class="bgt-contact__info-card">
+          <h3 class="bgt-contact__info-title"><i class="fa-solid fa-share-nodes"></i> Connect With Us</h3>
+          <div class="bgt-contact__social">
+            @php
+              $socialLinks = [
+                'x-twitter' => $company_links->twitter ?? '#',
+                'facebook-f' => $company_links->facebook ?? '#',
+                'instagram' => $company_links->instagram ?? '#',
+                'linkedin-in' => $company_links->linkedin ?? '#',
+                'youtube' => $company_links->youtube ?? '#',
+                'whatsapp' => $company_links->whatsapp ?? '#',
+              ];
+              $socialIconMap = [
+                'x-twitter' => 'x', 'facebook-f' => 'facebook', 'instagram' => 'instagram',
+                'linkedin-in' => 'linkedin', 'youtube' => 'youtube', 'whatsapp' => 'whatsapp',
+              ];
+            @endphp
+            @foreach($socialLinks as $icon => $url)
+              @if($url && $url !== '#')
+              <a class="bgt-contact__social-link bgt-contact__social-link--{{ $socialIconMap[$icon] ?? $icon }}" href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $icon }}">
+                <i class="fa-brands fa-{{ $icon }}"></i>
+              </a>
+              @endif
+            @endforeach
           </div>
         </div>
-      </div>
-      <div class="layout-bordered__aside-item">
-        <p class="heading-9" style="color: #f5a63f; margin-bottom: 15px;">Our Presence: </p>
-        <div class="unit flex-row unit-spacing-xxs">
+
+        <div class="bgt-contact__info-card">
+          <h3 class="bgt-contact__info-title"><i class="fa-solid fa-phone"></i> Reach Us</h3>
+          <div class="bgt-contact__detail">
+            <div class="bgt-contact__detail-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="bgt-contact__detail-text">
+              <a href="tel:{{ $company_links->phone_number ?? '' }}">{{ $company_links->phone_number ?? '' }}</a>
+            </div>
+          </div>
+          <div class="bgt-contact__detail">
+            <div class="bgt-contact__detail-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="bgt-contact__detail-text">
+              <a href="mailto:{{ $company_links->email ?? '' }}">{{ $company_links->email ?? '' }}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bgt-contact__info-card">
+          <h3 class="bgt-contact__info-title"><i class="fa-solid fa-location-dot"></i> Our Presence</h3>
           @if(isset($company_locations) && $company_locations->count() > 0)
             @foreach($company_locations as $location)
-              <div class="unit-body" style="color: black; margin-bottom: 10px;">
-                <span class="icon icon-md icon-primary fa-solid fa-location-dot"></span>
-                <strong>{{ $location->name }}:</strong> {{ $location->address }}
+              <div class="bgt-contact__location">
+                <div class="bgt-contact__location-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <span class="bgt-contact__location-name">{{ $location->name }}</span>
+                  <span class="bgt-contact__location-address">{{ $location->address }}</span>
+                </div>
               </div>
             @endforeach
           @else
-            <div class="unit-body" style="color: black; margin-bottom: 10px;">
-              <span class="icon icon-md icon-primary fa-solid fa-location-dot"></span>
-              {{ $company_links->address_line_1 ?? '' }}, {{ $company_links->city ?? '' }}, {{ $company_links->state ?? '' }},
-              {{ $company_links->country ?? '' }}.
+            <div class="bgt-contact__location">
+              <div class="bgt-contact__location-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <span class="bgt-contact__location-name">Head Office</span>
+                <span class="bgt-contact__location-address">{{ $company_links->address_line_1 ?? '' }}, {{ $company_links->city ?? '' }}, {{ $company_links->state ?? '' }}, {{ $company_links->country ?? '' }}.</span>
+              </div>
             </div>
-            <div class="unit-body" style="color: black; margin-bottom: 10px;">
-              <span class="icon icon-md icon-primary fa-solid fa-location-dot"></span>
-              1 Femi Sule Street, Dideolu Estate, Behind Ark Towers, Off Ligali Ayorinde, Victoria Island, Lagos, Nigeria.
+            <div class="bgt-contact__location">
+              <div class="bgt-contact__location-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <span class="bgt-contact__location-name">Lagos Office</span>
+                <span class="bgt-contact__location-address">1 Femi Sule Street, Dideolu Estate, Behind Ark Towers, Off Ligali Ayorinde, Victoria Island, Lagos, Nigeria.</span>
+              </div>
             </div>
-            <div class="unit-body" style="color: black; margin-bottom: 10px;">
-              <span class="icon icon-md icon-primary fa-solid fa-location-dot"></span>
-              12808 West Airport Blvd Suite 250, Sugar Land, TX 77478, USA.
+            <div class="bgt-contact__location">
+              <div class="bgt-contact__location-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <span class="bgt-contact__location-name">USA Office</span>
+                <span class="bgt-contact__location-address">12808 West Airport Blvd Suite 250, Sugar Land, TX 77478, USA.</span>
+              </div>
             </div>
           @endif
         </div>
-      </div>
+      </aside>
+
     </div>
   </div>
-</div>
 </section>
 
-<section id="bgt-map" class="locations">
-  <div class="map">
-    <iframe
-      src="https://www.google.com/maps/d/embed?mid=1znqvsi0MhWps_RUxKGEpkTI3kv9l0ds&ehbc=2E312F"
-      width="100%"
-      height="500"
-      style="border:0; border-radius:12px;"
-      allowfullscreen
-      loading="lazy">
-    </iframe>
+<section class="bgt-contact__map bgt-animate" data-bgt-animate>
+  <div class="container">
+    <iframe src="https://www.google.com/maps/d/embed?mid=1znqvsi0MhWps_RUxKGEpkTI3kv9l0ds&ehbc=2E312F" height="420" allowfullscreen loading="lazy"></iframe>
   </div>
 </section>
 

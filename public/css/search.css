@@ -1,0 +1,195 @@
+.bgt-search {
+    padding: 52px 0 64px;
+    background: var(--bgt-white);
+}
+
+.bgt-search__form {
+    max-width: 640px;
+    margin: 0 auto 48px;
+}
+
+.bgt-search__bar {
+    position: relative;
+}
+
+.bgt-search__input {
+    width: 100%;
+    padding: 16px 56px 16px 24px;
+    border: 2px solid var(--bgt-gray-200);
+    border-radius: 56px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--bgt-text);
+    background: #fff;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
+}
+
+.bgt-search__input:focus {
+    outline: none;
+    border-color: var(--bgt-orange);
+    box-shadow: 0 0 0 4px rgb(245 166 63 / 0.08), 0 4px 24px rgb(0 0 0 / 0.04);
+}
+
+.bgt-search__input::placeholder {
+    color: var(--bgt-gray-400);
+}
+
+.bgt-search__submit {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: var(--bgt-navy);
+    color: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgb(0 0 91 / 0.2);
+}
+
+.bgt-search__submit:hover {
+    background: var(--bgt-orange);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgb(245 166 63 / 0.35);
+}
+
+/* --- Results --- */
+.bgt-search__header {
+    margin-bottom: 32px;
+}
+
+.bgt-search__count {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--bgt-gray-500);
+    margin: 0;
+}
+
+.bgt-search__count strong {
+    color: var(--bgt-navy);
+    font-weight: 700;
+}
+
+.bgt-search__results {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.bgt-search__result {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 30px;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.04), 0 4px 24px rgb(0 0 0 / 0.04);
+    border: 1px solid var(--bgt-gray-100);
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.bgt-search__result:hover {
+    border-color: rgb(245 166 63 / 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.06);
+}
+
+.bgt-search__result-title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.bgt-search__result-title a {
+    color: var(--bgt-navy);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.bgt-search__result-title a:hover {
+    color: var(--bgt-orange);
+}
+
+.bgt-search__result-meta {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--bgt-gray-400);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bgt-search__result-meta a {
+    color: var(--bgt-orange);
+    text-decoration: none;
+}
+
+.bgt-search__result-excerpt {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--bgt-gray-500);
+    margin: 0;
+}
+
+.bgt-search__result-excerpt mark {
+    background: rgb(245 166 63 / 0.15);
+    color: var(--bgt-navy);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+.bgt-search__empty {
+    text-align: center;
+    padding: 64px 20px;
+}
+
+.bgt-search__empty-icon {
+    font-size: 48px;
+    color: var(--bgt-gray-300);
+    margin-bottom: 20px;
+}
+
+.bgt-search__empty-title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--bgt-navy);
+    margin: 0 0 12px;
+}
+
+.bgt-search__empty-text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    color: var(--bgt-gray-500);
+    margin: 0 0 24px;
+}
+
+@media (max-width: 767px) {
+    .bgt-search {
+        padding: 28px 0 40px;
+    }
+    .bgt-search__form {
+        margin-bottom: 32px;
+    }
+    .bgt-search__input {
+        padding: 14px 50px 14px 18px;
+        font-size: 15px;
+    }
+    .bgt-search__result {
+        padding: 22px 20px;
+    }
+    .bgt-search__result-title {
+        font-size: 17px;
+    }
+}

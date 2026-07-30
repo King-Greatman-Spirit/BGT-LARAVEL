@@ -48,6 +48,11 @@
 <link rel="stylesheet" href="{{ asset('css/testimonials-page.css') }}">
 <link rel="stylesheet" href="{{ asset('css/project-detail.css') }}">
 <link rel="stylesheet" href="{{ asset('css/privacy.css') }}">
+<link rel="stylesheet" href="{{ asset('css/blog-listing.css') }}">
+<link rel="stylesheet" href="{{ asset('css/blog-article.css') }}">
+<link rel="stylesheet" href="{{ asset('css/contact.css') }}">
+<link rel="stylesheet" href="{{ asset('css/about-page.css') }}">
+<link rel="stylesheet" href="{{ asset('css/search.css') }}">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">

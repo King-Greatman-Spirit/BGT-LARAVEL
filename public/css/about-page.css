@@ -1,0 +1,338 @@
+.bgt-about-page {
+    padding: 52px 0 64px;
+    background: var(--bgt-white);
+}
+
+.bgt-about-page__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.bgt-about-page__content {
+    max-width: 540px;
+}
+
+.bgt-about-page__subtitle {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--bgt-orange);
+    margin: 0 0 12px;
+    line-height: 1.35;
+}
+
+.bgt-about-page__subtitle:nth-of-type(2) {
+    margin-top: 24px;
+}
+
+.bgt-about-page__text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--bgt-gray-600);
+    margin: 0;
+}
+
+.bgt-about-page__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 14px 32px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: var(--bgt-navy);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgb(0 0 91 / 0.2);
+}
+
+.bgt-about-page__btn:hover {
+    background: var(--bgt-orange);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(245 166 63 / 0.35);
+}
+
+/* --- Mission / Vision / Values Section --- */
+.bgt-values {
+    padding: 64px 0;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.bgt-values__hierarchy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.bgt-values__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.bgt-values__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+    border-radius: 16px;
+    padding: 36px 30px 28px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.04), 0 4px 24px rgb(0 0 0 / 0.04);
+    border: 1px solid var(--bgt-gray-100);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+}
+
+.bgt-values__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgb(0 0 91 / 0.1);
+    border-color: var(--bgt-orange);
+}
+
+.bgt-values__card-image {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 16px;
+    display: block;
+    border: 3px solid var(--bgt-gray-100);
+    transition: border-color 0.3s ease, transform 0.4s ease;
+}
+
+.bgt-values__card:hover .bgt-values__card-image {
+    border-color: var(--bgt-orange);
+    transform: scale(1.06);
+}
+
+.bgt-values__card-title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--bgt-navy);
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+}
+
+.bgt-values__preview {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.bgt-values__preview-text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--bgt-gray-500);
+    margin: 0;
+}
+
+.bgt-values__preview-text ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bgt-values__preview-text li {
+    display: block;
+    padding: 4px 0;
+    font-size: 14px;
+    color: var(--bgt-gray-500);
+    text-align: center;
+}
+
+.bgt-values__preview-text li::before {
+    content: '\f005';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 8px;
+    color: var(--bgt-orange);
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* --- Read More Link --- */
+.bgt-values__read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bgt-navy);
+    cursor: pointer;
+    transition: color 0.25s ease;
+    align-self: center;
+}
+
+.bgt-values__read-more:hover {
+    color: var(--bgt-orange);
+}
+
+.bgt-values__read-more i {
+    font-size: 11px;
+    transition: transform 0.3s ease;
+}
+
+.bgt-values__card.is-expanded .bgt-values__read-more i {
+    transform: rotate(180deg);
+}
+
+/* --- Full Content (expandable) --- */
+.bgt-values__full {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.35s ease, margin 0.4s ease;
+    opacity: 0;
+    width: 100%;
+}
+
+.bgt-values__card.is-expanded .bgt-values__full {
+    max-height: 800px;
+    opacity: 1;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--bgt-gray-100);
+}
+
+.bgt-values__full-text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--bgt-gray-500);
+    margin: 0;
+    text-align: left;
+}
+
+.bgt-values__full-text p {
+    margin-bottom: 10px;
+}
+
+.bgt-values__full-text p:last-child {
+    margin-bottom: 0;
+}
+
+.bgt-values__full-text ul {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0;
+}
+
+.bgt-values__full-text li {
+    display: block;
+    padding: 3px 0;
+    font-size: 13px;
+    color: var(--bgt-gray-500);
+}
+
+.bgt-values__full-text li::before {
+    content: '\f105';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 11px;
+    color: var(--bgt-orange);
+    margin-right: 10px;
+}
+
+/* --- Shared CTA --- */
+.bgt-values__cta {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.bgt-values__cta .bgt-btn {
+    padding: 16px 44px;
+    font-size: 15px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1023px) {
+    .bgt-about-page__grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .bgt-about-page__content {
+        max-width: 100%;
+        text-align: center;
+    }
+    .bgt-values__cards {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .bgt-about-page {
+        padding: 40px 0 48px;
+    }
+    .bgt-about-page__subtitle {
+        font-size: 18px;
+    }
+    .bgt-about-page__text {
+        font-size: 15px;
+    }
+    .bgt-about-page__btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .bgt-values {
+        padding: 40px 0;
+    }
+    .bgt-values__card {
+        padding: 28px 22px 24px;
+    }
+    .bgt-values__cta .bgt-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* --- Scroll Reveal --- */
+.bgt-values.bgt-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.bgt-values.bgt-animate.bgt-animate--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bgt-values.bgt-animate {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .bgt-values__card:hover {
+        transform: none;
+    }
+    .bgt-values__full {
+        transition: none;
+    }
+}
