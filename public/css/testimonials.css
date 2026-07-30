@@ -24,7 +24,7 @@
 }
 
 .bgt-testimonials__title--orange {
-    color: var(--bgt-orange);
+    color: #fff;
 }
 
 .bgt-testimonials__trust {
@@ -84,6 +84,7 @@
     height: 52px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: center top;
     flex-shrink: 0;
     border: 2px solid var(--bgt-orange);
 }
@@ -147,6 +148,10 @@
     text-decoration: none;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 4px 16px rgb(245, 166, 63, 0.3);
+}
+
+.bgt-testimonials__btn:visited {
+    color: #fff;
 }
 
 .bgt-testimonials__btn:hover {

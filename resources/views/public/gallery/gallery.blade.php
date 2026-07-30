@@ -5,322 +5,227 @@
 
 <div class="page">
 
-<section class="breadcrumbs-custom bg-image" style="background-image: url('{{ asset('images/navbar/gallery.png') }}');">
+<section class="bgt-gallery-hero" style="background-image: url('{{ asset('images/navbar/gallery.png') }}');">
   <div class="container">
-    <h2 class="breadcrumbs-custom__title">Media (gallery)</h2>
-    <ul class="breadcrumbs-custom__path" style="font-weight: bolder;">
-        <li><a href="{{ route('home') }}" style="color: #f5a63f;">Home</a></li>
-      <li class="active">Media (gallery)</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section section-lg bg-default text-center">
-  <div class="container container-wide wow fadeInUpSmall" data-wow-offset="150">
-    <h2>
-      <span style="color:#00005b;">Industry</span>
-      <span style="color:#f5a63f;">Awards</span>
-      <span style="color:#00005b;">& Recog</span><span style="color:#f5a63f;">nitions</span>
-    </h2>
-
-    <div class="owl-carousel owl-carousel_style-2 wow fadeIn"
-      data-items="1"
-      data-md-items="2"
-      data-lg-items="3"
-      data-xl-items="3"
-      data-loop="true"
-      data-stage-padding="0"
-      data-sm-stage-padding="20"
-      data-md-stage-padding="0"
-      data-sm-margin="15"
-      data-lg-margin="0"
-      data-owl='{
-        "nav": true,
-        "dots": true,
-        "mouseDrag": true,
-        "touchDrag": true,
-        "loop": true,
-        "autoplay": true,
-        "autoplayTimeout": 1000,
-        "autoplayHoverPause": true,
-        "responsiveClass": true,
-        "responsive": {
-          "0": {"items": 1},
-          "576": {"items": 2},
-          "992": {"items": 3},
-          "1200": {"items": 3}
-        }
-      }'
-    >
-      @if(isset($awards))
-        @foreach($awards as $item)
-        <div class="item">
-          <div class="thumb-corporate__inner">
-            <img src="{{ Storage::disk('r2')->url($item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
-          </div>
-        </div>
-        @endforeach
-      @endif
+    <div class="bgt-gallery-hero__content">
+      <ul class="bgt-gallery-hero__breadcrumbs">
+        <li><a href="{{ route('home') }}">Home</a></li>
+        <li class="active">Media (gallery)</li>
+      </ul>
+      <h2 class="bgt-gallery-hero__title">Media (gallery)</h2>
     </div>
   </div>
 </section>
 
-<section class="section section-lg bg-default text-center">
-  <div class="container-fullwidth">
-	<h2 style="margin-top: 30px;"> 
-      <span style="color: #00005b;">Celebrating O</span><span style="color: #f5a63f;">ur Excellence </span> 
-    </h2>
-		<div class="owl-carousel owl-carousel_style-2 wow fadeIn"
-			data-items="1" 
-      data-md-items="2" 
-      data-lg-items="3"
-			data-xl-items="4" 
-      data-loop="true" 
-      data-stage-padding="0"
-			data-sm-stage-padding="20" 
-      data-md-stage-padding="0"
-			data-sm-margin="15" 
-      data-lg-margin="0"
-      data-owl='{
-        "nav": true,
-        "dots": true,
-        "mouseDrag": true,
-        "touchDrag": true,
-        "loop": true,
-        "autoplay": true,
-        "autoplayTimeout": 2000,
-        "autoplayHoverPause": true,
-        "responsiveClass": true,
-        "responsive": {
-          "0": {"items": 1},
-          "576": {"items": 2},
-          "992": {"items": 3},
-          "1200": {"items": 3}
-        }
-      }'
-    >
-			@if(isset($our_excellence))
-			  @foreach($our_excellence as $item)
-				<div class="thumb-janez">
-					<figure class="thumb-janez__image-wrap">
-            <img src="{{ Storage::disk('r2')->url($item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
-          </figure>
-					<div class="thumb-janez__content bg-gray-dark">
-						<div class="thumb-janez__content-inner">
-							<h3>{{ $item->name ?? '' }}</h3>
-						</div>
-					</div>
-				</div>
-			  @endforeach
-			@endif
-	  </div>
-  </div>
-</section>
-
-<section class="section section-lg bg-default text-center">
-  <div class="container container-wide wow fadeInUpSmall" data-wow-offset="150">
-    <h2>
-      <span style="color:#00005b;">Site</span>
-      <span style="color:#f5a63f;">Visits</span>
-      <span style="color:#00005b;">& Field Op</span><span style="color:#f5a63f;">erations</span>
-    </h2>
-
-    <div class="owl-carousel owl-carousel_style-2 wow fadeIn"
-      data-items="1"
-      data-md-items="2"
-      data-lg-items="3"
-      data-xl-items="3"
-      data-loop="true"
-      data-stage-padding="0"
-      data-sm-stage-padding="20"
-      data-md-stage-padding="0"
-      data-sm-margin="15"
-      data-lg-margin="0"
-      data-owl='{
-        "nav": true,
-        "dots": true,
-        "mouseDrag": true,
-        "touchDrag": true,
-        "loop": true,
-        "autoplay": true,
-        "autoplayTimeout": 1000,
-        "autoplayHoverPause": true,
-        "rtl": true,
-        "responsiveClass": true,
-        "responsive": {
-          "0": {"items": 1},
-          "576": {"items": 2},
-          "992": {"items": 3},
-          "1200": {"items": 3}
-        }
-      }'
-    >
-      @if(isset($sites_visits))
-        @foreach($sites_visits as $site)
-        <div class="item">
-          <div class="thumb-corporate__inner">
-            <img src="{{ Storage::disk('r2')->url($site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
-          </div>
-        </div>
-        @endforeach
-      @endif
+<section class="bgt-gallery-filters bgt-animate" data-bgt-animate>
+  <div class="container">
+    <div class="bgt-gallery-filters__pills">
+      <button class="bgt-gallery-filters__pill active" data-filter="all">All</button>
+      <button class="bgt-gallery-filters__pill" data-filter="awards">Industry Awards</button>
+      <button class="bgt-gallery-filters__pill" data-filter="excellence">Our Excellence</button>
+      <button class="bgt-gallery-filters__pill" data-filter="visits">Site Visits</button>
+      <button class="bgt-gallery-filters__pill" data-filter="conferences">Conferences</button>
+      <button class="bgt-gallery-filters__pill" data-filter="base_visits">Base Visits</button>
+      <button class="bgt-gallery-filters__pill" data-filter="distinction">Distinction</button>
     </div>
   </div>
 </section>
 
-<section class="section section-lg bg-default text-center">
-  <div class="container-fullwidth">
-	<h2 style="margin-top: 30px;">
-    <span style="color:#f5a63f;">BGT Ex</span><span style="color:#00005b;">ecutives</span>
-    <span style="color:#f5a63f;"> at Conf</span><span style="color:#00005b;">erences</span>
-  </h2>
+<section class="bgt-gallery-grid bgt-animate" data-bgt-animate>
+  <div class="container">
+    <div id="bgtGalleryContainer" data-lightgallery="group">
 
-		<div class="owl-carousel owl-carousel_style-2 wow fadeIn"
-			data-items="1" 
-      data-md-items="2" 
-      data-lg-items="3"
-			data-xl-items="4" 
-      data-loop="true" 
-      data-stage-padding="0"
-			data-sm-stage-padding="20" 
-      data-md-stage-padding="0"
-			data-sm-margin="15" 
-      data-lg-margin="0"
-      data-owl='{
-        "nav": true,
-        "dots": true,
-        "mouseDrag": true,
-        "touchDrag": true,
-        "loop": true,
-        "autoplay": true,
-        "autoplayTimeout": 2000,
-        "autoplayHoverPause": true,
-        "responsiveClass": true,
-        "responsive": {
-          "0": {"items": 1},
-          "576": {"items": 2},
-          "992": {"items": 3},
-          "1200": {"items": 3}
-        }
-      }'
-    >
-			@if(isset($conferences))
-			  @foreach($conferences as $con)
-				<div class="thumb-janez">
-					<figure class="thumb-janez__image-wrap">
-            <img src="{{ Storage::disk('r2')->url($con->image) }}" loading="lazy" alt="{{ $con->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
-          </figure>
-					<div class="thumb-janez__content bg-gray-dark">
-						<div class="thumb-janez__content-inner">
-							<h3>{{ $con->name ?? '' }}</h3>
-						</div>
-					</div>
-				</div>
-			  @endforeach
-			@endif
-	  </div>
-  </div>
-</section>
-
-<section class="section section-lg bg-default text-center">
-  <div class="container container-wide wow fadeInUpSmall" data-wow-offset="150">
-    <h2>
-      <span style="color:#00005b;">BGT</span>
-      <span style="color:#00005b;">Bas</span><span style="color:#f5a63f;">e Visit High</span><span style="color:#00005b;">lights</span>
-    </h2>
-
-    <div class="owl-carousel owl-carousel_style-2 wow fadeIn"
-      data-items="1"
-      data-md-items="2"
-      data-lg-items="3"
-      data-xl-items="3"
-      data-loop="true"
-      data-stage-padding="0"
-      data-sm-stage-padding="20"
-      data-md-stage-padding="0"
-      data-sm-margin="15"
-      data-lg-margin="0"
-      data-owl='{
-        "nav": true,
-        "dots": true,
-        "mouseDrag": true,
-        "touchDrag": true,
-        "loop": true,
-        "autoplay": true,
-        "autoplayTimeout": 1000,
-        "autoplayHoverPause": true,
-        "rtl": true,
-        "responsiveClass": true,
-        "responsive": {
-          "0": {"items": 1},
-          "576": {"items": 2},
-          "992": {"items": 3},
-          "1200": {"items": 3}
-        }
-      }'
-    >
-      @if(isset($base_visits))
-        @foreach($base_visits as $base)
-        <div class="item">
-          <div class="thumb-corporate__inner">
-            <img src="{{ Storage::disk('r2')->url($base->image) }}" loading="lazy" alt="{{ $base->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
-          </div>
+      {{-- Industry Awards & Recognitions --}}
+      <div class="bgt-gallery-grid__section" data-category="awards">
+        <div class="bgt-gallery-grid__header">
+          <h2 class="bgt-gallery-grid__title">
+            <span class="bgt-gallery-grid__title--navy">Industry</span>
+            <span class="bgt-gallery-grid__title--orange"> Awards</span>
+            <span class="bgt-gallery-grid__title--navy">& Recog</span><span class="bgt-gallery-grid__title--orange">nitions</span>
+          </h2>
         </div>
-        @endforeach
-      @endif
-    </div>
-  </div>
-</section>
-
-<section class="section section-lg bg-default text-center">
-  <div class="container container-wide wow fadeInUpSmall" data-wow-offset="150">
-    <h2>
-      <span style="color:#00005b;">Celebrating</span>
-      <span style="color:#f5a63f;">Distinction</span>
-    </h2>
-
-    <div class="owl-carousel owl-carousel_style-2 wow fadeIn"
-      data-items="1"
-      data-md-items="2"
-      data-lg-items="3"
-      data-xl-items="3"
-      data-loop="true"
-      data-stage-padding="0"
-      data-sm-stage-padding="20"
-      data-md-stage-padding="0"
-      data-sm-margin="15"
-      data-lg-margin="0"
-      data-owl='{
-        "nav": true,
-        "dots": true,
-        "mouseDrag": true,
-        "touchDrag": true,
-        "loop": true,
-        "autoplay": true,
-        "autoplayTimeout": 1000,
-        "autoplayHoverPause": true,
-        "responsiveClass": true,
-        "responsive": {
-          "0": {"items": 1},
-          "576": {"items": 2},
-          "992": {"items": 3},
-          "1200": {"items": 3}
-        }
-      }'
-    >
-      @if(isset($hand_shakes))
-        @foreach($hand_shakes as $hand)
-        <div class="item">
-          <div class="thumb-corporate__inner">
-            <img src="{{ Storage::disk('r2')->url($hand->image) }}" loading="lazy" alt="{{ $hand->name ?? '' }}" style="width: 100%; height: 400px; object-fit: cover; aspect-ratio: 3/2;"/>
-          </div>
+        @if(isset($awards))
+        <div class="bgt-gallery-grid__items">
+          @foreach($awards as $item)
+          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($item->image) }}" data-lightgallery="item" data-sub-html="{{ $item->name ?? '' }}">
+            <img src="{{ Storage::disk('r2')->url($item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}"/>
+            <div class="bgt-gallery-grid__overlay">
+              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            @if($item->name)
+            <div class="bgt-gallery-grid__label">
+              <p class="bgt-gallery-grid__label-text">{{ $item->name }}</p>
+            </div>
+            @endif
+          </a>
+          @endforeach
         </div>
-        @endforeach
-      @endif
+        @endif
+      </div>
+
+      {{-- Celebrating Our Excellence --}}
+      <div class="bgt-gallery-grid__section" data-category="excellence">
+        <div class="bgt-gallery-grid__header">
+          <h2 class="bgt-gallery-grid__title">
+            <span class="bgt-gallery-grid__title--navy">Celebrating O</span><span class="bgt-gallery-grid__title--orange">ur Excellence</span>
+          </h2>
+        </div>
+        @if(isset($our_excellence))
+        <div class="bgt-gallery-grid__items">
+          @foreach($our_excellence as $item)
+          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($item->image) }}" data-lightgallery="item" data-sub-html="{{ $item->name ?? '' }}">
+            <img src="{{ Storage::disk('r2')->url($item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}"/>
+            <div class="bgt-gallery-grid__overlay">
+              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            @if($item->name)
+            <div class="bgt-gallery-grid__label">
+              <p class="bgt-gallery-grid__label-text">{{ $item->name }}</p>
+            </div>
+            @endif
+          </a>
+          @endforeach
+        </div>
+        @endif
+      </div>
+
+      {{-- Site Visits & Field Operations --}}
+      <div class="bgt-gallery-grid__section" data-category="visits">
+        <div class="bgt-gallery-grid__header">
+          <h2 class="bgt-gallery-grid__title">
+            <span class="bgt-gallery-grid__title--navy">Site</span>
+            <span class="bgt-gallery-grid__title--orange"> Visits</span>
+            <span class="bgt-gallery-grid__title--navy">& Field Op</span><span class="bgt-gallery-grid__title--orange">erations</span>
+          </h2>
+        </div>
+        @if(isset($sites_visits))
+        <div class="bgt-gallery-grid__items">
+          @foreach($sites_visits as $site)
+          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($site->image) }}" data-lightgallery="item" data-sub-html="{{ $site->name ?? '' }}">
+            <img src="{{ Storage::disk('r2')->url($site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}"/>
+            <div class="bgt-gallery-grid__overlay">
+              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            @if($site->name)
+            <div class="bgt-gallery-grid__label">
+              <p class="bgt-gallery-grid__label-text">{{ $site->name }}</p>
+            </div>
+            @endif
+          </a>
+          @endforeach
+        </div>
+        @endif
+      </div>
+
+      {{-- BGT Executives at Conferences --}}
+      <div class="bgt-gallery-grid__section" data-category="conferences">
+        <div class="bgt-gallery-grid__header">
+          <h2 class="bgt-gallery-grid__title">
+            <span class="bgt-gallery-grid__title--orange">BGT Ex</span><span class="bgt-gallery-grid__title--navy">ecutives</span>
+            <span class="bgt-gallery-grid__title--orange"> at Conf</span><span class="bgt-gallery-grid__title--navy">erences</span>
+          </h2>
+        </div>
+        @if(isset($conferences))
+        <div class="bgt-gallery-grid__items">
+          @foreach($conferences as $con)
+          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($con->image) }}" data-lightgallery="item" data-sub-html="{{ $con->name ?? '' }}">
+            <img src="{{ Storage::disk('r2')->url($con->image) }}" loading="lazy" alt="{{ $con->name ?? '' }}"/>
+            <div class="bgt-gallery-grid__overlay">
+              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            @if($con->name)
+            <div class="bgt-gallery-grid__label">
+              <p class="bgt-gallery-grid__label-text">{{ $con->name }}</p>
+            </div>
+            @endif
+          </a>
+          @endforeach
+        </div>
+        @endif
+      </div>
+
+      {{-- BGT Base Visit Highlights --}}
+      <div class="bgt-gallery-grid__section" data-category="base_visits">
+        <div class="bgt-gallery-grid__header">
+          <h2 class="bgt-gallery-grid__title">
+            <span class="bgt-gallery-grid__title--navy">BGT</span>
+            <span class="bgt-gallery-grid__title--navy"> Bas</span><span class="bgt-gallery-grid__title--orange">e Visit High</span><span class="bgt-gallery-grid__title--navy">lights</span>
+          </h2>
+        </div>
+        @if(isset($base_visits))
+        <div class="bgt-gallery-grid__items">
+          @foreach($base_visits as $base)
+          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($base->image) }}" data-lightgallery="item" data-sub-html="{{ $base->name ?? '' }}">
+            <img src="{{ Storage::disk('r2')->url($base->image) }}" loading="lazy" alt="{{ $base->name ?? '' }}"/>
+            <div class="bgt-gallery-grid__overlay">
+              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            @if($base->name)
+            <div class="bgt-gallery-grid__label">
+              <p class="bgt-gallery-grid__label-text">{{ $base->name }}</p>
+            </div>
+            @endif
+          </a>
+          @endforeach
+        </div>
+        @endif
+      </div>
+
+      {{-- Celebrating Distinction --}}
+      <div class="bgt-gallery-grid__section" data-category="distinction">
+        <div class="bgt-gallery-grid__header">
+          <h2 class="bgt-gallery-grid__title">
+            <span class="bgt-gallery-grid__title--navy">Celebrating</span>
+            <span class="bgt-gallery-grid__title--orange"> Distinction</span>
+          </h2>
+        </div>
+        @if(isset($hand_shakes))
+        <div class="bgt-gallery-grid__items">
+          @foreach($hand_shakes as $hand)
+          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($hand->image) }}" data-lightgallery="item" data-sub-html="{{ $hand->name ?? '' }}">
+            <img src="{{ Storage::disk('r2')->url($hand->image) }}" loading="lazy" alt="{{ $hand->name ?? '' }}"/>
+            <div class="bgt-gallery-grid__overlay">
+              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
+            </div>
+            @if($hand->name)
+            <div class="bgt-gallery-grid__label">
+              <p class="bgt-gallery-grid__label-text">{{ $hand->name }}</p>
+            </div>
+            @endif
+          </a>
+          @endforeach
+        </div>
+        @endif
+      </div>
+
     </div>
   </div>
 </section>
 
 </div>
+
+<script>
+(function() {
+    var pills = document.querySelectorAll('.bgt-gallery-filters__pill');
+    var sections = document.querySelectorAll('.bgt-gallery-grid__section');
+
+    pills.forEach(function(pill) {
+        pill.addEventListener('click', function() {
+            var filter = this.getAttribute('data-filter');
+
+            pills.forEach(function(p) { p.classList.remove('active'); });
+            this.classList.add('active');
+
+            sections.forEach(function(section) {
+                if (filter === 'all' || section.getAttribute('data-category') === filter) {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+        });
+    });
+})();
+</script>
 
 @endsection

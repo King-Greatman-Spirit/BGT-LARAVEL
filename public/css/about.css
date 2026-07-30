@@ -76,6 +76,10 @@
     box-shadow: 0 4px 12px rgb(0, 0, 91, 0.2);
 }
 
+.bgt-about__btn:visited {
+    color: #fff;
+}
+
 .bgt-about__btn:hover {
     background: var(--bgt-orange);
     color: #fff;

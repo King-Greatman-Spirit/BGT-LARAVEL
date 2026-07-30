@@ -24,7 +24,7 @@
 }
 
 .bgt-recognitions__title--orange {
-    color: var(--bgt-orange);
+    color: var(--bgt-navy);
 }
 
 .bgt-recognitions__subtitle {
@@ -158,6 +158,10 @@
     transition: gap 0.3s ease;
 }
 
+.bgt-recognitions__card-btn:visited {
+    color: var(--bgt-orange);
+}
+
 .bgt-recognitions__card:hover .bgt-recognitions__card-btn {
     gap: 10px;
 }
@@ -221,6 +225,10 @@
     text-decoration: none;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 4px 12px rgb(0, 0, 91, 0.2);
+}
+
+.bgt-recognitions__btn:visited {
+    color: #fff;
 }
 
 .bgt-recognitions__btn:hover {

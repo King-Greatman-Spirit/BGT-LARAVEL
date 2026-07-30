@@ -38,7 +38,7 @@
 }
 
 .bgt-news__title--orange {
-    color: var(--bgt-orange);
+    color: var(--bgt-navy);
 }
 
 .bgt-news__link {
@@ -52,6 +52,10 @@
     gap: 6px;
     transition: color 0.25s ease;
     margin-top: 12px;
+}
+
+.bgt-news__link:visited {
+    color: var(--bgt-navy);
 }
 
 .bgt-news__link::after {
@@ -165,6 +169,10 @@
     margin-top: 16px;
     transition: color 0.25s ease;
     align-self: flex-start;
+}
+
+.bgt-news__card-btn:visited {
+    color: var(--bgt-orange);
 }
 
 .bgt-news__card-btn::after {

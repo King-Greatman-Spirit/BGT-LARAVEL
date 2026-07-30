@@ -1,0 +1,566 @@
+/* ============================================================
+   BGT Careers Page - Enterprise Careers
+   ============================================================ */
+
+/* --- Hero / Breadcrumb --- */
+.bgt-careers-hero {
+    position: relative;
+    padding: 140px 0 100px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.bgt-careers-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgb(0, 0, 0, 0.78) 0%,
+        rgb(0, 0, 0, 0.40) 50%,
+        rgb(0, 0, 0, 0.10) 100%
+    );
+    z-index: 1;
+}
+
+.bgt-careers-hero__content {
+    position: relative;
+    z-index: 2;
+}
+
+.bgt-careers-hero__breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.bgt-careers-hero__breadcrumbs li {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgb(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bgt-careers-hero__breadcrumbs li + li::before {
+    content: '/';
+    color: rgb(255, 255, 255, 0.3);
+    font-weight: 300;
+}
+
+.bgt-careers-hero__breadcrumbs a {
+    color: var(--bgt-orange);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.bgt-careers-hero__breadcrumbs a:hover {
+    color: #fff;
+}
+
+.bgt-careers-hero__breadcrumbs .active {
+    color: rgb(255, 255, 255, 0.9);
+}
+
+.bgt-careers-hero__title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin: 0;
+    text-shadow: 0 2px 20px rgb(0, 0, 0, 0.15);
+}
+
+/* --- Training Section --- */
+.bgt-careers-training {
+    padding: 72px 0;
+    background: var(--bgt-white);
+    overflow: hidden;
+}
+
+.bgt-careers-training__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+}
+
+.bgt-careers-training__heading {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--bgt-navy);
+    margin: 0 0 18px;
+    line-height: 1.35;
+}
+
+.bgt-careers-training__intro {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--bgt-gray-600);
+    margin: 0 0 36px;
+}
+
+/* --- Accordion --- */
+.bgt-careers-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bgt-careers-accordion__card {
+    background: #fff;
+    border: 1px solid #eef2f6;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.bgt-careers-accordion__card:hover {
+    border-color: rgb(245, 166, 63, 0.2);
+    box-shadow: 0 4px 16px rgb(0, 0, 0, 0.04);
+}
+
+.bgt-careers-accordion__header {
+    margin: 0;
+}
+
+.bgt-careers-accordion__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 18px 22px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--bgt-navy);
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+    transition: color 0.25s ease;
+    gap: 12px;
+}
+
+.bgt-careers-accordion__trigger:visited {
+    color: var(--bgt-navy);
+}
+
+.bgt-careers-accordion__trigger:hover {
+    color: var(--bgt-orange);
+}
+
+.bgt-careers-accordion__trigger[aria-expanded="true"] {
+    color: var(--bgt-orange);
+}
+
+.bgt-careers-accordion__arrow {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgb(0, 0, 91, 0.06);
+    transition: transform 0.3s ease, background 0.3s ease;
+    color: var(--bgt-navy);
+    font-size: 11px;
+}
+
+.bgt-careers-accordion__trigger[aria-expanded="true"] .bgt-careers-accordion__arrow {
+    transform: rotate(180deg);
+    background: var(--bgt-orange);
+    color: #fff;
+}
+
+.bgt-careers-accordion__body {
+    padding: 0 22px 20px;
+}
+
+.bgt-careers-accordion__body p {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--bgt-gray-600);
+    margin: 0;
+}
+
+/* --- Training Media --- */
+.bgt-careers-training__media {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.bgt-careers-training__image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.bgt-careers-training__image-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgb(0, 0, 0, 0.06);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.bgt-careers-training__image-wrap:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgb(0, 0, 0, 0.10);
+}
+
+.bgt-careers-training__image-wrap img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.bgt-careers-training__image-wrap:hover img {
+    transform: scale(1.05);
+}
+
+.bgt-careers-training__action {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.bgt-careers-training__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 36px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--bgt-navy);
+    background: transparent;
+    border: 2px solid var(--bgt-navy);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+}
+
+.bgt-careers-training__btn:hover {
+    background: var(--bgt-navy);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(0, 0, 91, 0.20);
+}
+
+/* --- Benefits Section --- */
+.bgt-careers-benefits {
+    padding: 72px 0;
+    background: var(--bgt-navy);
+    overflow: hidden;
+}
+
+.bgt-careers-benefits__header {
+    text-align: center;
+    margin-bottom: 52px;
+}
+
+.bgt-careers-benefits__title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0 0 16px;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.bgt-careers-benefits__title span {
+    color: #fff;
+}
+
+.bgt-careers-benefits__subtitle {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgb(255, 255, 255, 0.75);
+    margin: 0;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.65;
+}
+
+.bgt-careers-benefits__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.bgt-careers-benefits__card {
+    display: block;
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 30px 30px;
+    text-decoration: none;
+    border: 1px solid rgb(0, 0, 91, 0.06);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 2px 12px rgb(0, 0, 0, 0.05);
+}
+
+.bgt-careers-benefits__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgb(0, 0, 0, 0.12);
+    border-color: rgb(245, 166, 63, 0.20);
+}
+
+.bgt-careers-benefits__card-title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--bgt-navy);
+    margin: 0 0 16px;
+    line-height: 1.4;
+}
+
+.bgt-careers-benefits__card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bgt-careers-benefits__card-meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--bgt-gray-500);
+}
+
+.bgt-careers-benefits__card-meta i {
+    font-size: 14px;
+    color: var(--bgt-orange);
+    width: 14px;
+    text-align: center;
+}
+
+/* --- Map Section --- */
+.bgt-careers-map {
+    padding: 48px 0 40px;
+    background: var(--bgt-white);
+}
+
+.bgt-careers-map__wrapper {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgb(0, 0, 0, 0.06);
+    background: #f1f5f9;
+}
+
+.bgt-careers-map__wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+    pointer-events: none;
+}
+
+.bgt-careers-map__wrapper.active iframe {
+    pointer-events: auto;
+}
+
+.bgt-careers-map__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgb(0, 0, 0, 0.02);
+    transition: opacity 0.3s ease;
+}
+
+.bgt-careers-map__wrapper.active .bgt-careers-map__overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bgt-careers-map__hint {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bgt-navy);
+    background: #fff;
+    padding: 10px 22px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgb(0, 0, 0, 0.08);
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bgt-careers-map__hint i {
+    font-size: 16px;
+    color: var(--bgt-orange);
+}
+
+/* --- Scroll Reveal --- */
+.bgt-careers-training.bgt-animate,
+.bgt-careers-benefits.bgt-animate,
+.bgt-careers-map.bgt-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.bgt-careers-training.bgt-animate.bgt-animate--visible,
+.bgt-careers-benefits.bgt-animate.bgt-animate--visible,
+.bgt-careers-map.bgt-animate.bgt-animate--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1023px) {
+    .bgt-careers-hero {
+        padding: 110px 0 80px;
+    }
+    .bgt-careers-hero__title {
+        font-size: 32px;
+    }
+    .bgt-careers-training {
+        padding: 56px 0;
+    }
+    .bgt-careers-training__grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .bgt-careers-training__media {
+        order: -1;
+    }
+    .bgt-careers-benefits {
+        padding: 56px 0;
+    }
+    .bgt-careers-benefits__title {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 767px) {
+    .bgt-careers-hero {
+        padding: 90px 0 60px;
+    }
+    .bgt-careers-hero__title {
+        font-size: 26px;
+    }
+    .bgt-careers-hero__breadcrumbs {
+        font-size: 13px;
+    }
+    .bgt-careers-training {
+        padding: 40px 0;
+    }
+    .bgt-careers-training__heading {
+        font-size: 19px;
+    }
+    .bgt-careers-training__grid {
+        gap: 28px;
+    }
+    .bgt-careers-training__image-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+    .bgt-careers-training__btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .bgt-careers-benefits {
+        padding: 40px 0;
+    }
+    .bgt-careers-benefits__header {
+        margin-bottom: 36px;
+    }
+    .bgt-careers-benefits__title {
+        font-size: 26px;
+    }
+    .bgt-careers-benefits__subtitle {
+        font-size: 14px;
+    }
+    .bgt-careers-benefits__grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .bgt-careers-benefits__card {
+        padding: 24px 22px 22px;
+    }
+    .bgt-careers-benefits__card-title {
+        font-size: 15px;
+    }
+    .bgt-careers-map {
+        padding: 32px 0 24px;
+    }
+    .bgt-careers-map__wrapper iframe {
+        height: 300px;
+    }
+    .bgt-careers-map__hint {
+        font-size: 13px;
+        padding: 8px 16px;
+    }
+}
+
+@media (max-width: 479px) {
+    .bgt-careers-training__image-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+    .bgt-careers-training.bgt-animate,
+    .bgt-careers-benefits.bgt-animate,
+    .bgt-careers-map.bgt-animate {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .bgt-careers-benefits__card:hover {
+        transform: none;
+    }
+    .bgt-careers-training__image-wrap:hover {
+        transform: none;
+    }
+    .bgt-careers-training__image-wrap:hover img {
+        transform: none;
+    }
+    .bgt-careers-training__btn:hover {
+        transform: none;
+    }
+    .bgt-careers-accordion__trigger:hover,
+    .bgt-careers-accordion__trigger:visited {
+        color: var(--bgt-navy);
+    }
+}

@@ -35,7 +35,7 @@
 }
 
 .bgt-services__title--orange {
-    color: var(--bgt-orange);
+    color: var(--bgt-navy);
 }
 
 .bgt-services__intro {
@@ -154,6 +154,10 @@
     transition: all 0.3s ease;
     opacity: 0;
     transform: translateY(8px);
+}
+
+.bgt-services__card-btn:visited {
+    color: var(--bgt-orange);
 }
 
 .bgt-services__card:hover .bgt-services__card-btn {
