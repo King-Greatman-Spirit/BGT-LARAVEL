@@ -227,6 +227,8 @@
 .bgt-careers-training__image-wrap img {
     width: 100%;
     height: auto;
+    object-fit: cover;
+    object-position: center;
     display: block;
     transition: transform 0.6s ease;
 }
