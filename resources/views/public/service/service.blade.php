@@ -2,210 +2,143 @@
 @section('title', $service->name ?? 'Service')
 
 @section('content')
-
 <div class="page">
 
 <section class="breadcrumbs-custom bg-image" style="background-image: url('{{ asset('images/navbar/service.jpg') }}');">
   <div class="container">
-    <h2 class="breadcrumbs-custom__title">{{ $service->name ?? '' }} </h2>
-    <ul class="breadcrumbs-custom__path" style="font-weight: bolder;">
-      <li><a href="{{ route('home') }}" style="color: #f5a63f;">Home</a></li>
-      <li class="active">{{ $service->name ?? '' }} </li>
+    <h2 class="breadcrumbs-custom__title">{{ $service->name ?? '' }}</h2>
+    <ul class="breadcrumbs-custom__path">
+      <li><a href="{{ route('home') }}">Home</a></li>
+      <li class="active">{{ $service->name ?? '' }}</li>
     </ul>
   </div>
 </section>
 
-<section class="section section-lg bg-default">
+<section class="bgt-service-detail bgt-animate">
   <div class="container">
-    <div class="layout-horizontal layout-horizontal_1">
-      <div class="layout-horizontal__aside">
-        <div class="slick-slider-vertical slick-slider-vertical_sm">
-          <div class="slick-slider carousel-parent" id="parent-carousel" data-loop="true" data-dots="false" data-swipe="true" data-items="1" data-child="#child-carousel" data-for="#child-carousel">
-            @if(isset($service_processes))
-              @foreach($service_processes as $process)
-              <div class="item">
-                <div class="slick-image">
-                  <div class="product-preview">
-                    @if(isset($process->image) && $process->image)
-                      <img src="{{ Storage::disk('r2')->url($process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}" width="226" height="284"/>
-                    @else
-                      <img src="{{ asset('images/default.jpg') }}" alt="No Image Available" width="226" height="284"/>
-                    @endif
-                  </div>
-                </div>
-              </div>
-              @endforeach
-            @endif
-          </div>
+    <div class="bgt-service-detail__grid">
 
-          <div class="slick-slider carousel-child" id="child-carousel" data-for="#parent-carousel" data-arrows="true" data-loop="true" data-dots="false" data-swipe="true" data-items="3" data-xs-items="3" data-sm-items="3" data-md-items="3" data-lg-items="3" data-xl-items="3" data-slide-to-scroll="1" data-vertical="false" data-xs-vertical="false" data-sm-vertical="true" data-md-vertical="true" data-lg-vertical="true" data-center-mode="true">
-            @if(isset($service_processes))
-              @foreach($service_processes as $process)
-              <div class="item">
-                <div class="slick-image">
-                  <div class="product-preview">
-                    @if(isset($process->image) && $process->image)
-                      <img src="{{ Storage::disk('r2')->url($process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}" width="226" height="284"/>
-                    @else
-                      <img src="{{ asset('images/default.jpg') }}" alt="No Image Available" width="226" height="284"/>
-                    @endif
-                  </div>
-                </div>
-              </div>
-              @endforeach
-            @endif
+      {{-- Left: Images --}}
+      <div class="bgt-service-detail__media">
+        <div class="bgt-service-detail__main-image">
+          <img src="{{ Storage::disk('r2')->url($service->image) }}" loading="lazy" alt="{{ $service->name ?? '' }}"/>
+        </div>
+        @if(isset($service_processes) && count($service_processes))
+        <div class="bgt-service-detail__thumbs">
+          @foreach($service_processes as $process)
+          @if(isset($process->image) && $process->image)
+          <div class="bgt-service-detail__thumb">
+            <img src="{{ Storage::disk('r2')->url($process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}"/>
           </div>
+          @endif
+          @endforeach
+        </div>
+        @endif
+      </div>
+
+      {{-- Right: Info --}}
+      <div class="bgt-service-detail__info">
+        <span class="bgt-service-detail__label">What We Offer</span>
+        <h1 class="bgt-service-detail__title">{{ $service->name ?? '' }}</h1>
+
+        <div class="bgt-service-detail__tabs">
+          <button class="bgt-service-detail__tab active" data-tab="description" id="tab-description">Description</button>
+          <button class="bgt-service-detail__tab" data-tab="details" id="tab-details">Process Details</button>
         </div>
 
-        <div class="slick-slider-vertical slick-slider-vertical_sm" style="margin-top: 40px;">
-          <div class="slick-slider carousel-parent" id="parent-carousel" data-loop="true" data-dots="false" data-swipe="true" data-items="1" data-child="#child-carousel" data-for="#child-carousel">
-            <div class="item">
-              <div class="slick-image">
-                <div class="product-preview"><img src="{{ Storage::disk('r2')->url($service->image) }}" loading="lazy" alt="{{ $service->name ?? '' }}" width="226" height="284"/>
-                </div>
-              </div>
+        <div class="bgt-service-detail__tab-content active" id="tab-content-description">
+          <p class="bgt-service-detail__text">{{ $service->description ?? '' }}</p>
+        </div>
+
+        <div class="bgt-service-detail__tab-content" id="tab-content-details">
+          @if(isset($service_processes))
+            @foreach($service_processes as $process)
+            <div class="bgt-service-detail__process">
+              <h4 class="bgt-service-detail__process-title">
+                <i class="fa-solid fa-diamond"></i>
+                {{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}
+              </h4>
+              <p class="bgt-service-detail__process-text">{{ $process->description ?? '' }}</p>
             </div>
+            @endforeach
+          @endif
+        </div>
+
+        <div class="bgt-service-detail__actions">
+          <a class="bgt-btn bgt-btn--primary" href="{{ route('contact_us') }}">Let's Talk <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="bgt-btn bgt-btn--outline" href="{{ route('company') }}">Discover Our Story</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+@if(isset($recognitions) && count($recognitions))
+<section class="bgt-service-recognitions bgt-animate">
+  <div class="container">
+    <div class="bgt-service-recognitions__header">
+      <span class="bgt-service-recognitions__label">Our Track Record</span>
+      <h2 class="bgt-service-recognitions__title">
+        <span class="bgt-service-recognitions__title--navy">Industry Awards</span>
+        <span class="bgt-service-recognitions__title--orange"> &amp; Recognitions</span>
+      </h2>
+    </div>
+    <div class="bgt-service-recognitions__grid">
+      @foreach($recognitions as $recognition)
+      <div class="bgt-service-recognitions__card">
+        <div class="bgt-service-recognitions__card-image">
+          <img src="{{ Storage::disk('r2')->url($recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}"/>
+          <div class="bgt-service-recognitions__card-overlay">
+            @if($recognition->name)
+            <span class="bgt-service-recognitions__card-name">{{ $recognition->name }}</span>
+            @endif
           </div>
         </div>
       </div>
-      <div class="layout-horizontal__main">
-        <article class="single-product">
-          <div class="single-product__header">
-            <h3 class="single-product__title" style="color: #f5a63f;">{{ $service->name ?? '' }}</h3>
-          </div>
-          <div class="single-product__main">
-            <div class="tabs-custom tabs-horizontal tabs-line">
-              <ul class="nav nav-tabs">
-                <li class="active"><a href="#tabs-product-1" data-bs-toggle="tab">Description</a></li>
-                <li><a href="#tabs-product-2" data-bs-toggle="tab">Details</a></li>
-              </ul>
-              <div class="tab-content">
-                <div class="tab-pane fade show active" id="tabs-product-1">
-                  <p style="color: black;">{{ $service->description ?? '' }}.</p>
-                </div>
-                <div class="tab-pane fade" id="tabs-product-2">
-                  @if(isset($service_processes))
-                    @foreach($service_processes as $process)
-                    <h5 style="color: #f5a63f;">◆ {{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}</h5>
-                    <p style="color: black; margin-bottom: 20px;">{{ $process->description ?? '' }}</p>
-                    @endforeach
-                  @endif
-                </div>
-              </div>
-            </div>
-            <div class="group group-buttons group-middle">
-              <a class="button button-darker" href="{{ route('contact_us') }}">Let's Talk</a>
-              <p style="color: black;">or</p>
-              <a class="button button-primary" href="{{ route('company') }}">Discover Our Story</a>
-            </div>
-          </div>
-        </article>
+      @endforeach
+    </div>
+  </div>
+</section>
+@endif
+
+@if(isset($sites_visits) && count($sites_visits))
+<section class="bgt-service-sites bgt-animate">
+  <div class="container">
+    <div class="bgt-service-sites__header">
+      <span class="bgt-service-sites__label">In The Field</span>
+      <h2 class="bgt-service-sites__title">
+        <span class="bgt-service-sites__title--navy">Site Visits</span>
+        <span class="bgt-service-sites__title--orange"> &amp; Field Operations</span>
+      </h2>
+    </div>
+    <div class="bgt-service-sites__grid">
+      @foreach($sites_visits as $site)
+      <div class="bgt-service-sites__card">
+        <img src="{{ Storage::disk('r2')->url($site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}"/>
       </div>
+      @endforeach
     </div>
   </div>
 </section>
-
-<section class="section section-lg bg-default text-center">
-  <div class="container container-wide wow fadeInUpSmall" data-wow-offset="150">
-    <h2>
-      <span style="color:#00005b;">Industry</span>
-      <span style="color:#f5a63f;">Awards</span>
-      <span style="color:#00005b;">& Recog</span><span style="color:#f5a63f;">nitions</span>
-    </h2>
-
-    <div class="owl-carousel owl-carousel_style-2 wow fadeIn"
-      data-items="1"
-      data-md-items="2"
-      data-lg-items="3"
-      data-xl-items="3"
-      data-loop="true"
-      data-stage-padding="0"
-      data-sm-stage-padding="20"
-      data-md-stage-padding="0"
-      data-sm-margin="15"
-      data-lg-margin="0"
-      data-owl='{
-        "nav": true,
-        "dots": true,
-        "mouseDrag": true,
-        "touchDrag": true,
-        "loop": true,
-        "autoplay": true,
-        "autoplayTimeout": 1000,
-        "autoplayHoverPause": true,
-        "responsiveClass": true,
-        "responsive": {
-          "0": {"items": 1},
-          "576": {"items": 2},
-          "992": {"items": 3},
-          "1200": {"items": 3}
-        }
-      }'
-    >
-      @if(isset($recognitions))
-        @foreach($recognitions as $recognition)
-        <div class="item">
-          <div class="thumb-corporate__inner">
-            <img src="{{ Storage::disk('r2')->url($recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
-          </div>
-        </div>
-        @endforeach
-      @endif
-    </div>
-  </div>
-</section>
-
-<section class="section section-lg bg-default text-center">
-  <div class="container container-wide wow fadeInUpSmall" data-wow-offset="150">
-    <h2>
-      <span style="color:#00005b;">Site</span>
-      <span style="color:#f5a63f;">Visits</span>
-      <span style="color:#00005b;">& Field Op</span><span style="color:#f5a63f;">erations</span>
-    </h2>
-
-    <div class="owl-carousel owl-carousel_style-2 wow fadeIn"
-      data-items="1"
-      data-md-items="2"
-      data-lg-items="3"
-      data-xl-items="3"
-      data-loop="true"
-      data-stage-padding="0"
-      data-sm-stage-padding="20"
-      data-md-stage-padding="0"
-      data-sm-margin="15"
-      data-lg-margin="0"
-      data-owl='{
-        "nav": true,
-        "dots": true,
-        "mouseDrag": true,
-        "touchDrag": true,
-        "loop": true,
-        "autoplay": true,
-        "autoplayTimeout": 1000,
-        "autoplayHoverPause": true,
-        "rtl": true,
-        "responsiveClass": true,
-        "responsive": {
-          "0": {"items": 1},
-          "576": {"items": 2},
-          "992": {"items": 3},
-          "1200": {"items": 3}
-        }
-      }'
-    >
-      @if(isset($sites_visits))
-        @foreach($sites_visits as $site)
-        <div class="item">
-          <div class="thumb-corporate__inner">
-            <img src="{{ Storage::disk('r2')->url($site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}" width="600" style="object-fit: cover; height: 400px;"/>
-          </div>
-        </div>
-        @endforeach
-      @endif
-    </div>
-  </div>
-</section>
+@endif
 
 </div>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.bgt-service-detail__tab');
+  var contents = document.querySelectorAll('.bgt-service-detail__tab-content');
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      contents.forEach(function(c){ c.classList.remove('active'); });
+      tab.classList.add('active');
+      var target = document.getElementById('tab-content-' + tab.getAttribute('data-tab'));
+      if(target) target.classList.add('active');
+    });
+  });
+})();
+</script>
 
 @endsection

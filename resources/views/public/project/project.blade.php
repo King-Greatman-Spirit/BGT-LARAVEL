@@ -2,87 +2,75 @@
 @section('title', $project->title ?? 'Project')
 
 @section('content')
-
 <div class="page">
 
 <section class="breadcrumbs-custom bg-image" style="background-image: url('{{ asset('images/bg-image-1.jpg') }}');">
   <div class="container">
     <h2 class="breadcrumbs-custom__title">{{ $project->title ?? '' }}</h2>
-    <ul class="breadcrumbs-custom__path" style="font-weight: bolder;">
-      <li><a href="{{ route('home') }}" style="color: #f5a63f;">Home</a></li>
+    <ul class="breadcrumbs-custom__path">
+      <li><a href="{{ route('home') }}">Home</a></li>
       <li class="active">{{ $project->title ?? '' }}</li>
     </ul>
   </div>
 </section>
 
-<section class="section section-lg bg-default">
+<section class="bgt-project-detail bgt-animate">
   <div class="container">
-    <div class="tabs-custom tabs-custom-init tabs-inline" id="tabs-production">
-      <div class="section__header">
-        <h4>{{ $project->title ?? '' }} Project</h4>
-      </div>
-      <div class="tab-content">
-        <div class="tab-pane fade show active" id="tabs-production-1">
-          <div class="layout-horizontal layout-horizontal_md-reverse">
-            <div class="layout-horizontal__aside">
-              <div class="slick-slider carousel-parent" id="parent-carousel-1" data-loop="true" data-dots="false" data-swipe="true" data-items="1" data-child="#child-carousel-1" data-for="#child-carousel-1">
-                <div class="item">
-                  <div class="slick-image"><img src="{{ $project->images->first() ? Storage::disk('r2')->url($project->images->first()->image ?? '') : '' }}" loading="lazy" alt="{{ $project->title ?? '' }}" width="565" height="401"/>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <div class="bgt-project-detail__grid">
 
-            <div class="layout-horizontal__main">
-              <h4>{{ $project->title ?? '' }}</h4>
-              <p>{{ $project->description ?? '' }}</p>
-            </div>
-          </div>
+      <div class="bgt-project-detail__media">
+        <div class="bgt-project-detail__image-wrap">
+          <img src="{{ $project->images->first() ? Storage::disk('r2')->url($project->images->first()->image ?? '') : '' }}" loading="lazy" alt="{{ $project->title ?? '' }}" />
         </div>
       </div>
+
+      <div class="bgt-project-detail__content">
+        <span class="bgt-project-detail__label">Our Work</span>
+        <h1 class="bgt-project-detail__title">{{ $project->title ?? '' }}</h1>
+        <div class="bgt-project-detail__divider"></div>
+        <p class="bgt-project-detail__desc">{{ $project->description ?? '' }}</p>
+        <a class="bgt-btn bgt-btn--primary" href="{{ route('contact_us') }}">Discuss Your Project <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
     </div>
   </div>
 </section>
 
-<section class="section section-lg bg-gray-dark" style="background-color: #3c3c3c;">
+<section class="bgt-project-stats bgt-animate">
   <div class="container">
-    <div class="row row-50">
-      <div class="col-sm-6 col-lg-3">
-        <article class="box-counter-modern box-counter-bordered">
-          <div class="box-counter-modern__wrap">
-            <div class="counter">50</div>
-          </div>
-          <p class="box-counter-modern__title">Partners worldwide</p>
-        </article>
+    <div class="bgt-project-stats__grid">
+      <div class="bgt-project-stats__card">
+        <div class="bgt-project-stats__icon"><i class="fa-solid fa-handshake"></i></div>
+        <div class="bgt-project-stats__number">
+          <span class="counter" data-count="50">50</span><span>+</span>
+        </div>
+        <p class="bgt-project-stats__label">Partners Worldwide</p>
       </div>
-      <div class="col-sm-6 col-lg-3">
-        <article class="box-counter-modern box-counter-bordered">
-          <div class="box-counter-modern__wrap"><span class="small">#</span>
-            <div class="big">01</div>
-          </div>
-          <p class="box-counter-modern__title">Leading in Oil & Gas</p>
-        </article>
+      <div class="bgt-project-stats__card bgt-project-stats__card--highlight">
+        <div class="bgt-project-stats__icon"><i class="fa-solid fa-star"></i></div>
+        <div class="bgt-project-stats__number">
+          <span class="bgt-project-stats__prefix">#</span>
+          <span class="bgt-project-stats__big">01</span>
+        </div>
+        <p class="bgt-project-stats__label">Leading in Oil &amp; Gas</p>
       </div>
-      <div class="col-sm-6 col-lg-3">
-        <article class="box-counter-modern box-counter-bordered">
-          <div class="box-counter-modern__wrap">
-            <div class="counter">500</div>
-          </div>
-          <p class="box-counter-modern__title">Successful projects</p>
-        </article>
+      <div class="bgt-project-stats__card">
+        <div class="bgt-project-stats__icon"><i class="fa-solid fa-briefcase"></i></div>
+        <div class="bgt-project-stats__number">
+          <span class="counter" data-count="500">500</span>
+        </div>
+        <p class="bgt-project-stats__label">Successful Projects</p>
       </div>
-      <div class="col-sm-6 col-lg-3">
-        <article class="box-counter-modern box-counter-bordered">
-          <div class="box-counter-modern__wrap">
-            <div class="counter">25</div>
-          </div>
-          <p class="box-counter-modern__title">Years in the industry</p>
-        </article>
+      <div class="bgt-project-stats__card">
+        <div class="bgt-project-stats__icon"><i class="fa-solid fa-trophy"></i></div>
+        <div class="bgt-project-stats__number">
+          <span class="counter" data-count="25">25</span><span>+</span>
+        </div>
+        <p class="bgt-project-stats__label">Years in the Industry</p>
       </div>
     </div>
   </div>
 </section>
 
 </div>
-
 @endsection

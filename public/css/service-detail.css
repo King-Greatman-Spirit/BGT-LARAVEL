@@ -1,0 +1,314 @@
+/* ===== Service Detail Page ===== */
+.bgt-service-detail {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.bgt-service-detail__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.bgt-service-detail__main-image {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0, 0, 91, 0.1);
+    aspect-ratio: 4/3;
+}
+.bgt-service-detail__main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.bgt-service-detail__main-image:hover img {
+    transform: scale(1.04);
+}
+
+.bgt-service-detail__thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+.bgt-service-detail__thumb {
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.bgt-service-detail__thumb:hover { transform: scale(1.05); }
+.bgt-service-detail__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bgt-service-detail__label {
+    display: inline-block;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bgt-orange);
+    margin-bottom: 12px;
+}
+
+.bgt-service-detail__title {
+    font-family: Inter, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--bgt-navy);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 28px;
+}
+
+.bgt-service-detail__tabs {
+    display: flex;
+    border-bottom: 2px solid #e8e8f0;
+    margin-bottom: 28px;
+}
+
+.bgt-service-detail__tab {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    padding: 10px 24px;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.bgt-service-detail__tab.active,
+.bgt-service-detail__tab:hover {
+    color: var(--bgt-navy);
+    border-bottom-color: var(--bgt-orange);
+}
+
+.bgt-service-detail__tab-content { display: none; }
+.bgt-service-detail__tab-content.active {
+    display: block;
+    animation: tabFadeIn 0.3s ease;
+}
+@keyframes tabFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.bgt-service-detail__text {
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: #444;
+    margin: 0 0 24px;
+}
+
+.bgt-service-detail__process {
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f8;
+}
+.bgt-service-detail__process:last-child { border-bottom: none; }
+
+.bgt-service-detail__process-title {
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--bgt-navy);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.bgt-service-detail__process-title i {
+    color: var(--bgt-orange);
+    font-size: 12px;
+}
+
+.bgt-service-detail__process-text {
+    font-family: Inter, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #666;
+    margin: 0;
+}
+
+.bgt-service-detail__actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 36px;
+}
+
+/* --- Recognitions grid --- */
+.bgt-service-recognitions {
+    padding: 80px 0;
+    background: #f7f8fc;
+}
+.bgt-service-recognitions__header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+.bgt-service-recognitions__label {
+    display: inline-block;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bgt-orange);
+    margin-bottom: 12px;
+}
+.bgt-service-recognitions__title {
+    font-family: Inter, sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0;
+    line-height: 1.2;
+}
+.bgt-service-recognitions__title--navy  { color: var(--bgt-navy); }
+.bgt-service-recognitions__title--orange { color: var(--bgt-orange); }
+
+.bgt-service-recognitions__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.bgt-service-recognitions__card {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.bgt-service-recognitions__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0, 0, 91, 0.12);
+}
+.bgt-service-recognitions__card-image {
+    position: relative;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+}
+.bgt-service-recognitions__card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.bgt-service-recognitions__card:hover .bgt-service-recognitions__card-image img {
+    transform: scale(1.06);
+}
+.bgt-service-recognitions__card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 91, 0.85) 0%, transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.bgt-service-recognitions__card:hover .bgt-service-recognitions__card-overlay { opacity: 1; }
+.bgt-service-recognitions__card-name {
+    font-family: Inter, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* --- Site Visits grid --- */
+.bgt-service-sites {
+    padding: 80px 0;
+    background: var(--bgt-navy);
+}
+.bgt-service-sites__header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+.bgt-service-sites__label {
+    display: inline-block;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bgt-orange);
+    margin-bottom: 12px;
+}
+.bgt-service-sites__title {
+    font-family: Inter, sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0;
+    line-height: 1.2;
+}
+.bgt-service-sites__title--navy  { color: #fff; }
+.bgt-service-sites__title--orange { color: var(--bgt-orange); }
+
+.bgt-service-sites__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.bgt-service-sites__card {
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.bgt-service-sites__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+}
+.bgt-service-sites__card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.bgt-service-sites__card:hover img { transform: scale(1.06); }
+
+/* Scroll reveal */
+.bgt-service-detail.bgt-animate,
+.bgt-service-recognitions.bgt-animate,
+.bgt-service-sites.bgt-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.bgt-service-detail.bgt-animate.bgt-animate--visible,
+.bgt-service-recognitions.bgt-animate.bgt-animate--visible,
+.bgt-service-sites.bgt-animate.bgt-animate--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .bgt-service-detail__grid { grid-template-columns: 1fr; gap: 40px; }
+    .bgt-service-detail__title { font-size: 28px; }
+    .bgt-service-recognitions__grid,
+    .bgt-service-sites__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+    .bgt-service-detail { padding: 48px 0; }
+    .bgt-service-detail__title { font-size: 24px; }
+    .bgt-service-detail__tab { padding: 8px 16px; font-size: 13px; }
+    .bgt-service-recognitions__grid,
+    .bgt-service-sites__grid { grid-template-columns: 1fr; }
+}

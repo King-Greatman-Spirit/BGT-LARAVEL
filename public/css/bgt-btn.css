@@ -1,0 +1,65 @@
+/* ===== BGT Shared Button Styles ===== */
+.bgt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.bgt-btn--primary {
+    background: var(--bgt-navy);
+    color: #fff;
+    border-color: var(--bgt-navy);
+    box-shadow: 0 4px 12px rgba(0, 0, 91, 0.2);
+}
+.bgt-btn--primary:hover {
+    background: var(--bgt-orange);
+    border-color: var(--bgt-orange);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(245, 166, 63, 0.35);
+}
+
+.bgt-btn--secondary {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+.bgt-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+    color: #fff;
+}
+
+.bgt-btn--outline {
+    background: transparent;
+    color: var(--bgt-navy);
+    border-color: var(--bgt-navy);
+}
+.bgt-btn--outline:hover {
+    background: var(--bgt-navy);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.bgt-btn--sm {
+    padding: 10px 20px;
+    font-size: 13px;
+}
+
+.bgt-btn i {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+.bgt-btn:hover i {
+    transform: translateX(3px);
+}

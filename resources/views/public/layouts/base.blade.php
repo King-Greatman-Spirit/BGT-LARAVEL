@@ -37,6 +37,13 @@
 <link rel="stylesheet" href="{{ asset('css/transition.css') }}">
 <link rel="stylesheet" href="{{ asset('css/clients.css') }}">
 <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+<link rel="stylesheet" href="{{ asset('css/bgt-btn.css') }}">
+<link rel="stylesheet" href="{{ asset('css/service-detail.css') }}">
+<link rel="stylesheet" href="{{ asset('css/products.css') }}">
+<link rel="stylesheet" href="{{ asset('css/award-show.css') }}">
+<link rel="stylesheet" href="{{ asset('css/testimonials-page.css') }}">
+<link rel="stylesheet" href="{{ asset('css/project-detail.css') }}">
+<link rel="stylesheet" href="{{ asset('css/privacy.css') }}">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">

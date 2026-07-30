@@ -14,13 +14,13 @@ class ServicesTableSeeder extends Seeder
      */
     public function run()
     {
-        
+
 
         \DB::table('services')->delete();
-        
-        \DB::table('services')->insert(array (
-            0 => 
-            array (
+
+        \DB::table('services')->insert(array(
+            0 =>
+            array(
                 'id' => 1,
                 'name' => 'Pipeline and Process Services',
                 'slug' => 'pipeline-process-services',
@@ -30,8 +30,8 @@ class ServicesTableSeeder extends Seeder
                 'created_at' => '2026-07-13 20:26:25',
                 'updated_at' => '2026-07-13 20:26:25',
             ),
-            1 => 
-            array (
+            1 =>
+            array(
                 'id' => 2,
                 'name' => 'Pipeline Construction',
                 'slug' => 'pipeline-construction',
@@ -41,8 +41,8 @@ class ServicesTableSeeder extends Seeder
                 'created_at' => '2026-07-13 20:26:25',
                 'updated_at' => '2026-07-13 20:26:25',
             ),
-            2 => 
-            array (
+            2 =>
+            array(
                 'id' => 3,
                 'name' => 'Inline Inspection',
                 'slug' => 'inline-inspection',
@@ -52,8 +52,8 @@ class ServicesTableSeeder extends Seeder
                 'created_at' => '2026-07-13 20:26:25',
                 'updated_at' => '2026-07-13 20:26:25',
             ),
-            3 => 
-            array (
+            3 =>
+            array(
                 'id' => 4,
                 'name' => 'Upstream Chemical & Facility Cleaning',
                 'slug' => 'upstream-chemical-facility-cleaning',
@@ -63,8 +63,8 @@ class ServicesTableSeeder extends Seeder
                 'created_at' => '2026-07-13 20:26:25',
                 'updated_at' => '2026-07-13 20:26:25',
             ),
-            4 => 
-            array (
+            4 =>
+            array(
                 'id' => 5,
                 'name' => 'Pigs Manufacture',
                 'slug' => 'pigs-manufacture',
@@ -74,8 +74,8 @@ class ServicesTableSeeder extends Seeder
                 'created_at' => '2026-07-13 20:26:25',
                 'updated_at' => '2026-07-13 20:26:25',
             ),
-            5 => 
-            array (
+            5 =>
+            array(
                 'id' => 6,
                 'name' => 'Production Enhancement',
                 'slug' => 'production-enhancement',
@@ -85,8 +85,8 @@ class ServicesTableSeeder extends Seeder
                 'created_at' => '2026-07-13 20:26:25',
                 'updated_at' => '2026-07-13 20:26:25',
             ),
-            6 => 
-            array (
+            6 =>
+            array(
                 'id' => 7,
                 'name' => 'Wireline Services',
                 'slug' => 'wireline-services',
@@ -96,8 +96,8 @@ class ServicesTableSeeder extends Seeder
                 'created_at' => '2026-07-13 20:26:25',
                 'updated_at' => '2026-07-13 20:26:25',
             ),
-            7 => 
-            array (
+            7 =>
+            array(
                 'id' => 8,
                 'name' => 'Wellhead & Facility Protection',
                 'slug' => 'wellhead-facility-protection',
@@ -108,7 +108,5 @@ class ServicesTableSeeder extends Seeder
                 'updated_at' => '2026-07-13 20:26:25',
             ),
         ));
-        
-        
     }
 }

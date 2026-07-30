@@ -1,0 +1,124 @@
+/* ===== Award Show Page ===== */
+.bgt-award-show {
+    padding: 100px 0;
+    background: #fff;
+}
+
+.bgt-award-show__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 72px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.bgt-award-show__image-wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 60px rgba(0, 0, 91, 0.12);
+    position: relative;
+}
+.bgt-award-show__image-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 24px;
+    border: 2px solid rgba(245, 166, 63, 0.25);
+    z-index: -1;
+}
+.bgt-award-show__image-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.bgt-award-show__label {
+    display: inline-block;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bgt-orange);
+    margin-bottom: 16px;
+}
+
+.bgt-award-show__title {
+    font-family: Inter, sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--bgt-navy);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 0 0 24px;
+}
+
+.bgt-award-show__desc {
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #555;
+    margin: 0 0 36px;
+}
+
+/* Related awards */
+.bgt-award-more {
+    padding: 80px 0;
+    background: #f7f8fc;
+}
+.bgt-award-more__header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+.bgt-award-more__label {
+    display: inline-block;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bgt-orange);
+    margin-bottom: 12px;
+}
+.bgt-award-more__title {
+    font-family: Inter, sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0;
+    line-height: 1.2;
+}
+.bgt-award-more__title--navy  { color: var(--bgt-navy); }
+.bgt-award-more__title--orange { color: var(--bgt-orange); }
+
+.bgt-award-more__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* Scroll reveal */
+.bgt-award-show.bgt-animate,
+.bgt-award-more.bgt-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.bgt-award-show.bgt-animate.bgt-animate--visible,
+.bgt-award-more.bgt-animate.bgt-animate--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+    .bgt-award-show__inner { grid-template-columns: 1fr; gap: 40px; }
+    .bgt-award-show__title { font-size: 30px; }
+    .bgt-award-more__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+    .bgt-award-show { padding: 60px 0; }
+    .bgt-award-show__title { font-size: 24px; }
+    .bgt-award-more__grid { grid-template-columns: 1fr; }
+}

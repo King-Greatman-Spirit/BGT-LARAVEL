@@ -7,43 +7,45 @@
 <section class="breadcrumbs-custom bg-image" style="background-image: url('{{ asset('images/bg-image-1.jpg') }}');">
   <div class="container">
     <h2 class="breadcrumbs-custom__title">{{ $award->name ?? '' }}</h2>
-    <ul class="breadcrumbs-custom__path" style="font-weight: bolder;">
-      <li><a href="{{ route('home') }}" style="color: #f5a63f;">Home</a></li>
+    <ul class="breadcrumbs-custom__path">
+      <li><a href="{{ route('home') }}">Home</a></li>
       <li><a href="{{ route('home') }}#awards">Celebrating Our Excellence</a></li>
       <li class="active">{{ $award->name ?? '' }}</li>
     </ul>
   </div>
 </section>
 
-<section class="section section-lg bg-default">
+<section class="bgt-award-show bgt-animate">
   <div class="container">
-    <div class="row row-50 justify-content-center">
-      <div class="col-lg-8">
-        <div class="bgt-award-detail">
-          <div class="bgt-award-detail__image">
-            <img src="{{ Storage::disk('r2')->url($award->image) }}" loading="lazy" alt="{{ $award->name ?? '' }}" />
-          </div>
-          <div class="bgt-award-detail__body">
-            <h3 class="bgt-award-detail__title">{{ $award->name ?? '' }}</h3>
-            @if($award->description)
-              <div class="bgt-award-detail__desc">
-                {{ $award->description }}
-              </div>
-            @else
-              <p class="bgt-award-detail__desc">Details about this award will be updated soon.</p>
-            @endif
-          </div>
-        </div>
+    <div class="bgt-award-show__inner">
+      <div class="bgt-award-show__image-wrap">
+        <img src="{{ Storage::disk('r2')->url($award->image) }}" loading="lazy" alt="{{ $award->name ?? '' }}" />
+      </div>
+      <div class="bgt-award-show__body">
+        <span class="bgt-award-show__label">Recognition of Excellence</span>
+        <h1 class="bgt-award-show__title">{{ $award->name ?? '' }}</h1>
+        @if($award->description)
+          <p class="bgt-award-show__desc">{{ $award->description }}</p>
+        @else
+          <p class="bgt-award-show__desc">Details about this award will be updated soon.</p>
+        @endif
+        <a class="bgt-btn bgt-btn--primary" href="{{ route('gallery') }}">View All Awards <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div>
   </div>
 </section>
 
 @if(isset($awards) && $awards->count() > 1)
-<section class="section section-lg bg-gray-4">
+<section class="bgt-award-more bgt-animate">
   <div class="container">
-    <h3 class="text-center" style="color: var(--bgt-navy); font-family: 'Inter', sans-serif; font-weight: 700; margin-bottom: 40px;">More Awards</h3>
-    <div class="bgt-awards__grid">
+    <div class="bgt-award-more__header">
+      <span class="bgt-award-more__label">More Awards</span>
+      <h2 class="bgt-award-more__title">
+        <span class="bgt-award-more__title--navy">Celebrating</span>
+        <span class="bgt-award-more__title--orange"> Our Excellence</span>
+      </h2>
+    </div>
+    <div class="bgt-award-more__grid">
       @foreach($awards as $related)
         @if($related->id !== $award->id)
         <a class="bgt-awards__card" href="{{ route('award.show', $related->id) }}">

@@ -49,7 +49,7 @@ class PageController extends Controller
         $testimonials = Testimonial::latest()->paginate(9);
         $awards = Award::latest()->get();
         $partners = Partner::latest()->get();
-        $recognitions = Recognition::latest()->get();
+        $recognitions = Recognition::limit(6)->get();
         $clients = Client::latest()->get();
 
         return view('public.testimonial.testimonials', compact('testimonials', 'awards', 'partners', 'recognitions', 'clients'));
