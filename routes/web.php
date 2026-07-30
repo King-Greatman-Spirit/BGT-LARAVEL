@@ -19,6 +19,7 @@ Route::get('/contact-us', [PageController::class, 'contactUs'])->name('contact_u
 Route::post('/contact-us', [PageController::class, 'storeLead'])->middleware('throttle:contact-us')->name('contact-us.store');
 Route::get('/careers', [PageController::class, 'careers'])->name('career');
 Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
+Route::get('/award/{award}', [PageController::class, 'awardShow'])->name('award.show');
 Route::get('/project/{slug}', [PageController::class, 'project'])->name('project');
 Route::get('/service/{slug}', [PageController::class, 'service'])->name('service');
 Route::get('/products', [PageController::class, 'products'])->name('products');

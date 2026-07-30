@@ -1,0 +1,292 @@
+/* ===========================================================
+   BGT About Section - Who We Are
+   =========================================================== */
+
+.bgt-about {
+    position: relative;
+    padding: 64px 0;
+    background: var(--bgt-white);
+    overflow: hidden;
+}
+
+.bgt-about__header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.bgt-about__title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--bgt-navy);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.bgt-about__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.bgt-about__content {
+    max-width: 540px;
+    justify-self: end;
+}
+
+.bgt-about__subtitle {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--bgt-orange);
+    margin: 0 0 12px;
+}
+
+.bgt-about__subtitle:nth-of-type(2) {
+    margin-top: 24px;
+}
+
+.bgt-about__text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--bgt-gray-600);
+    margin: 0;
+}
+
+.bgt-about__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 14px 32px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: var(--bgt-navy);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgb(0, 0, 91, 0.2);
+}
+
+.bgt-about__btn:hover {
+    background: var(--bgt-orange);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(245, 166, 63, 0.35);
+}
+
+.bgt-about__media {
+    position: relative;
+}
+
+/* --- Carousel Overrides --- */
+.bgt-about .carousel-container {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgb(0, 0, 0, 0.1);
+    background: var(--bgt-gray-100);
+}
+
+.bgt-about .carousel-container .carousel-wrapper {
+    display: flex;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.bgt-about .carousel-container .carousel-slide {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.bgt-about .carousel-container .carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bgt-about .carousel-container .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgb(255, 255, 255, 0.9);
+    border: none;
+    color: var(--bgt-navy);
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgb(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bgt-about .carousel-container:hover .nav-arrow {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.bgt-about .carousel-container .nav-arrow:hover {
+    background: var(--bgt-orange);
+    color: #fff;
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 6px 20px rgb(245, 166, 63, 0.4);
+}
+
+.bgt-about .carousel-container .nav-arrow.prev {
+    left: 16px;
+}
+
+.bgt-about .carousel-container .nav-arrow.next {
+    right: 16px;
+}
+
+.bgt-about .carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.bgt-about .carousel-indicators .indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgb(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    padding: 0;
+}
+
+.bgt-about .carousel-indicators .indicator.active {
+    background: var(--bgt-orange);
+    transform: scale(1.25);
+    box-shadow: 0 0 8px rgb(245, 166, 63, 0.5);
+}
+
+.bgt-about .carousel-indicators .indicator:hover {
+    background: rgb(255, 255, 255, 0.8);
+}
+
+/* --- Scroll Animation --- */
+.bgt-about .bgt-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.bgt-about .bgt-animate.bgt-animate--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.bgt-about__media .bgt-animate {
+    transition-delay: 0.15s;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1023px) {
+    .bgt-about {
+        padding: 52px 0;
+    }
+    .bgt-about__body {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .bgt-about__content {
+        max-width: 100%;
+        justify-self: center;
+        text-align: center;
+    }
+    .bgt-about__title {
+        font-size: 30px;
+    }
+    .bgt-about__subtitle {
+        font-size: 18px;
+    }
+    .bgt-about .carousel-container {
+        height: 440px;
+    }
+}
+
+@media (max-width: 767px) {
+    .bgt-about {
+        padding: 40px 0;
+    }
+    .bgt-about__header {
+        margin-bottom: 32px;
+    }
+    .bgt-about__title {
+        font-size: 26px;
+    }
+    .bgt-about__body {
+        gap: 28px;
+    }
+    .bgt-about__subtitle {
+        font-size: 17px;
+        margin-bottom: 10px;
+    }
+    .bgt-about__subtitle:nth-of-type(2) {
+        margin-top: 20px;
+    }
+    .bgt-about__text {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+    .bgt-about .carousel-container {
+        height: 320px;
+        border-radius: 12px;
+    }
+    .bgt-about .carousel-container .nav-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .bgt-about__btn {
+        width: 100%;
+        justify-content: center;
+        padding: 13px 28px;
+        font-size: 14px;
+    }
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+    .bgt-about .bgt-animate {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .bgt-about__btn:hover {
+        transform: none;
+    }
+    .bgt-about .carousel-container .nav-arrow:hover {
+        transform: translateY(-50%);
+    }
+}

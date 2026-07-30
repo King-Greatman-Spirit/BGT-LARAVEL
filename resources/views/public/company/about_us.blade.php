@@ -57,56 +57,28 @@
   </div>
 </section>
 
-<section class="section section-lg bg-default text-center">
-  <div class="container-fullwidth">
-		<h2> 
-      <span style="color: #00005b;">Celebrating O</span><span style="color: #f5a63f;">ur Excellence </span> 
-    </h2>
-		<div class="owl-carousel owl-carousel_style-2 wow fadeIn"
-			data-items="1" 
-      data-md-items="2" 
-      data-lg-items="3"
-			data-xl-items="4" 
-      data-loop="true" 
-      data-stage-padding="0"
-			data-sm-stage-padding="20" 
-      data-md-stage-padding="0"
-			data-sm-margin="15" 
-      data-lg-margin="0"
-      data-owl='{
-        "nav": true,
-        "dots": true,
-        "mouseDrag": true,
-        "touchDrag": true,
-        "loop": true,
-        "autoplay": true,
-        "autoplayTimeout": 2000,
-        "autoplayHoverPause": true,
-        "responsiveClass": true,
-        "responsive": {
-          "0": {"items": 1},
-          "576": {"items": 2},
-          "992": {"items": 3},
-          "1200": {"items": 3}
-        }
-      }'
-    >
-			@if(isset($awards))
-			  @foreach($awards as $award)
-				<div class="thumb-janez">
-					<figure class="thumb-janez__image-wrap">
+<section class="bgt-awards">
+  <div class="container">
+    <div class="bgt-awards__header">
+      <h2 class="bgt-awards__title">
+        <span class="bgt-awards__title--navy">Celebrating O</span><span class="bgt-awards__title--orange">ur Excellence</span>
+      </h2>
+    </div>
+    @if(isset($awards))
+      <div class="bgt-awards__grid">
+        @foreach($awards as $award)
+        <a class="bgt-awards__card" href="{{ route('award.show', $award->id) }}">
+          <div class="bgt-awards__card-image">
             <img src="{{ Storage::disk('r2')->url($award->image) }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
-          </figure>
-					<div class="thumb-janez__content bg-gray-dark">
-						<div class="thumb-janez__content-inner">
-							<h3>{{ $award->name ?? '' }}</h3>
-							<a class="button button-xs button-darker" href="{{ route('gallery') }}">View More</a>
-						</div>
-					</div>
-				</div>
-			  @endforeach
-			@endif
-	  </div>
+            <div class="bgt-awards__card-overlay">
+              <h3 class="bgt-awards__card-title">{{ $award->name ?? '' }}</h3>
+              <span class="bgt-awards__card-btn">View More <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </a>
+        @endforeach
+      </div>
+    @endif
   </div>
 </section>
 

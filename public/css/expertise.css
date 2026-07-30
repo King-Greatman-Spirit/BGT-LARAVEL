@@ -1,0 +1,361 @@
+.bgt-expertise {
+    position: relative;
+    padding: 64px 0;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    overflow: hidden;
+}
+
+.bgt-expertise__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+}
+
+.bgt-expertise__content {
+    max-width: 540px;
+}
+
+.bgt-expertise__header {
+    margin-bottom: 28px;
+}
+
+.bgt-expertise__title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0 0 14px;
+    line-height: 1.2;
+}
+
+.bgt-expertise__title--orange {
+    color: var(--bgt-orange);
+}
+
+.bgt-expertise__title--navy {
+    color: var(--bgt-navy);
+}
+
+.bgt-expertise__since {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bgt-navy);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.bgt-expertise__since::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--bgt-orange);
+    border-radius: 1px;
+}
+
+.bgt-expertise__since span {
+    color: var(--bgt-orange);
+    font-weight: 700;
+}
+
+.bgt-expertise__text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--bgt-gray-600);
+    margin: 0 0 36px;
+}
+
+.bgt-expertise__text strong {
+    color: var(--bgt-navy);
+    font-weight: 600;
+}
+
+.bgt-expertise__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.bgt-expertise__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: var(--bgt-navy);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgb(0, 0, 91, 0.2);
+}
+
+.bgt-expertise__btn:hover {
+    background: var(--bgt-orange);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(245, 166, 63, 0.35);
+}
+
+.bgt-expertise__video {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    padding: 8px 20px 8px 8px;
+    border-radius: 50px;
+    background: rgb(245, 166, 63, 0.08);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bgt-expertise__video:hover {
+    background: rgb(245, 166, 63, 0.16);
+    transform: translateY(-2px);
+}
+
+.bgt-expertise__video .link-video {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.bgt-expertise__video-label {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--bgt-navy);
+}
+
+.bgt-expertise__video-label span {
+    color: var(--bgt-orange);
+}
+
+.bgt-expertise__stats {
+    position: relative;
+}
+
+.bgt-expertise__stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.bgt-expertise .bgt-animate .bgt-expertise__stat-card {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.bgt-expertise .bgt-animate.bgt-animate--visible .bgt-expertise__stat-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.bgt-expertise .bgt-animate.bgt-animate--visible .bgt-expertise__stat-card:nth-child(1) { transition-delay: 0.05s; }
+.bgt-expertise .bgt-animate.bgt-animate--visible .bgt-expertise__stat-card:nth-child(2) { transition-delay: 0.12s; }
+.bgt-expertise .bgt-animate.bgt-animate--visible .bgt-expertise__stat-card:nth-child(3) { transition-delay: 0.19s; }
+.bgt-expertise .bgt-animate.bgt-animate--visible .bgt-expertise__stat-card:nth-child(4) { transition-delay: 0.26s; }
+
+.bgt-expertise__stat-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 24px 26px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgb(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgb(0, 0, 91, 0.04);
+}
+
+.bgt-expertise__stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgb(0, 0, 91, 0.08);
+    border-color: rgb(245, 166, 63, 0.15);
+}
+
+.bgt-expertise__stat-card--highlight {
+    background: var(--bgt-navy);
+    border-color: transparent;
+}
+
+.bgt-expertise__stat-card--highlight:hover {
+    border-color: transparent;
+    box-shadow: 0 8px 32px rgb(0, 0, 91, 0.25);
+}
+
+.bgt-expertise__stat-icon {
+    font-size: 20px;
+    color: var(--bgt-orange);
+    margin-bottom: 12px;
+    line-height: 1;
+}
+
+.bgt-expertise__stat-card--highlight .bgt-expertise__stat-icon {
+    color: var(--bgt-orange);
+}
+
+.bgt-expertise__stat-number {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--bgt-orange);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+}
+
+.bgt-expertise__stat-card--highlight .bgt-expertise__stat-number {
+    color: var(--bgt-orange);
+}
+
+.bgt-expertise__stat-prefix {
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--bgt-orange);
+}
+
+.bgt-expertise__stat-value {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--bgt-orange);
+}
+
+.bgt-expertise__stat-suffix {
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--bgt-orange);
+    vertical-align: super;
+}
+
+.bgt-expertise__stat-label {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--bgt-gray-500);
+    margin: 0;
+}
+
+.bgt-expertise__stat-card--highlight .bgt-expertise__stat-label {
+    color: rgb(255, 255, 255, 0.8);
+}
+
+@media (max-width: 1023px) {
+    .bgt-expertise {
+        padding: 52px 0;
+    }
+    .bgt-expertise__body {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+    .bgt-expertise__content {
+        max-width: 100%;
+        text-align: center;
+    }
+    .bgt-expertise__header {
+        text-align: center;
+    }
+    .bgt-expertise__since {
+        justify-content: center;
+    }
+    .bgt-expertise__actions {
+        display: flex;
+        justify-content: center;
+    }
+    .bgt-expertise__video {
+        justify-content: center;
+    }
+    .bgt-expertise__stats-grid {
+        gap: 16px;
+    }
+    .bgt-expertise__stat-card {
+        padding: 24px 20px 22px;
+    }
+    .bgt-expertise__stat-number {
+        font-size: 36px;
+    }
+    .bgt-expertise__stat-value {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 767px) {
+    .bgt-expertise {
+        padding: 40px 0;
+    }
+    .bgt-expertise__body {
+        gap: 36px;
+    }
+    .bgt-expertise__title {
+        font-size: 28px;
+    }
+    .bgt-expertise__text {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 28px;
+    }
+    .bgt-expertise__actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    .bgt-expertise__btn {
+        width: 100%;
+        justify-content: center;
+        max-width: 380px;
+    }
+    .bgt-expertise__video {
+        width: 100%;
+        justify-content: center;
+    }
+    .bgt-expertise__stats-grid {
+        gap: 14px;
+    }
+    .bgt-expertise__stat-card {
+        padding: 20px 16px 18px;
+    }
+    .bgt-expertise__stat-number {
+        font-size: 32px;
+    }
+    .bgt-expertise__stat-value {
+        font-size: 32px;
+    }
+    .bgt-expertise__stat-label {
+        font-size: 13px;
+    }
+    .bgt-expertise__since {
+        font-size: 13px;
+    }
+    .bgt-expertise__stat-icon {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bgt-expertise .bgt-animate .bgt-expertise__stat-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .bgt-expertise__btn:hover {
+        transform: none;
+    }
+    .bgt-expertise__stat-card:hover {
+        transform: none;
+    }
+    .bgt-expertise__video:hover {
+        transform: none;
+    }
+}

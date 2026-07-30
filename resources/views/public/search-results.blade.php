@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
   </head>
   <body>
-    <div class="preloader" id="page-loader">
+    <div class="preloader loaded" id="page-loader">
       <div class="page-loader-logo">
         <div class="brand">
           <div class="brand__name"><img src="{{ asset('images/logo-123x47.png') }}" alt="" width="123" height="47"/>

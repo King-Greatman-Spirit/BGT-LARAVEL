@@ -24,9 +24,9 @@ class PageController extends Controller
         $projects = Project::latest()->take(6)->get();
         $clients = Client::latest()->get();
         $partners = Partner::latest()->get();
-        $testimonials = Testimonial::latest()->get();
-        $awards = Award::latest()->get();
-        $recognitions = Recognition::latest()->get();
+        $testimonials = Testimonial::latest()->take(3)->get();
+        $awards = Award::latest()->take(8)->get();
+        $recognitions = Recognition::latest()->take(6)->get();
         $articles = Article::latest()->take(3)->get();
         
         return view('public.home', compact(
@@ -168,5 +168,11 @@ class PageController extends Controller
     {
         $services = Service::latest()->get();
         return view('public.service.products', compact('services'));
+    }
+
+    public function awardShow(Award $award)
+    {
+        $awards = Award::latest()->take(4)->get();
+        return view('public.award.show', compact('award', 'awards'));
     }
 }

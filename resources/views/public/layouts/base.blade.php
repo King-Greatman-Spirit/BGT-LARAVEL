@@ -25,7 +25,18 @@
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 <link rel="stylesheet" href="{{ asset('css/gmap.css') }}">
 <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
-
+<link rel="stylesheet" href="{{ asset('css/hero.css') }}">
+<link rel="stylesheet" href="{{ asset('css/about.css') }}">
+<link rel="stylesheet" href="{{ asset('css/services.css') }}">
+<link rel="stylesheet" href="{{ asset('css/expertise.css') }}">
+<link rel="stylesheet" href="{{ asset('css/awards.css') }}">
+<link rel="stylesheet" href="{{ asset('css/testimonials.css') }}">
+<link rel="stylesheet" href="{{ asset('css/recognitions.css') }}">
+<link rel="stylesheet" href="{{ asset('css/partners.css') }}">
+<link rel="stylesheet" href="{{ asset('css/news.css') }}">
+<link rel="stylesheet" href="{{ asset('css/transition.css') }}">
+<link rel="stylesheet" href="{{ asset('css/clients.css') }}">
+<link rel="stylesheet" href="{{ asset('css/footer.css') }}">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
@@ -130,7 +141,7 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: #00005b;
+    background: var(--bgt-navy);
     color: white;
     border: none;
     width: 50px;
@@ -485,6 +496,30 @@
     } else {
         init();
     }
+})();
+</script>
+
+<script>
+(function() {
+    'use strict';
+
+    var animateElements = document.querySelectorAll('.bgt-animate');
+
+    if (!animateElements.length || !('IntersectionObserver' in window)) {
+        animateElements.forEach(function(el) { el.classList.add('bgt-animate--visible'); });
+        return;
+    }
+
+    var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('bgt-animate--visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    animateElements.forEach(function(el) { observer.observe(el); });
 })();
 </script>
 </body>

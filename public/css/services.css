@@ -1,0 +1,263 @@
+.bgt-services {
+    position: relative;
+    padding: 64px 0;
+    background: var(--bgt-white);
+    overflow: hidden;
+}
+
+.bgt-services__header {
+    text-align: center;
+    margin-bottom: 52px;
+}
+
+.bgt-services__label {
+    display: inline-block;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bgt-orange);
+    margin-bottom: 12px;
+}
+
+.bgt-services__title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin: 0 0 14px;
+    line-height: 1.2;
+}
+
+.bgt-services__title--navy {
+    color: var(--bgt-navy);
+}
+
+.bgt-services__title--orange {
+    color: var(--bgt-orange);
+}
+
+.bgt-services__intro {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--bgt-gray-500);
+    margin: 0 auto;
+    max-width: 620px;
+}
+
+.bgt-services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.bgt-services__card {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+    aspect-ratio: 4 / 3;
+    box-shadow: 0 4px 16px rgb(0, 0, 0, 0.06);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.bgt-services__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 48px rgb(0, 0, 91, 0.14);
+}
+
+.bgt-services__card-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.bgt-services__card:hover .bgt-services__card-image {
+    transform: scale(1.06);
+}
+
+.bgt-services__card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgb(0, 0, 91, 0.94) 0%, rgb(0, 0, 91, 0.5) 50%, transparent 100%);
+    padding: 28px 26px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: height 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.bgt-services__card:hover .bgt-services__card-overlay {
+    height: 72%;
+}
+
+.bgt-services__card-number {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: rgb(255, 255, 255, 0.5);
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+    line-height: 1;
+}
+
+.bgt-services__card-title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 8px;
+    line-height: 1.3;
+}
+
+.bgt-services__card-desc {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: rgb(255, 255, 255, 0.8);
+    margin: 0 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.bgt-services__card:hover .bgt-services__card-desc {
+    opacity: 1;
+    transform: translateY(0);
+    margin-bottom: 12px;
+}
+
+.bgt-services__card-btn {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bgt-orange);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 0;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.bgt-services__card:hover .bgt-services__card-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.bgt-services__card-btn i {
+    font-size: 11px;
+    transition: transform 0.3s ease;
+}
+
+.bgt-services__card:hover .bgt-services__card-btn i {
+    transform: translateX(4px);
+}
+
+@media (max-width: 1023px) {
+    .bgt-services {
+        padding: 52px 0;
+    }
+    .bgt-services__header {
+        margin-bottom: 40px;
+    }
+    .bgt-services__title {
+        font-size: 30px;
+    }
+    .bgt-services__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+    .bgt-services__card-overlay {
+        height: 55%;
+        padding: 22px 22px 20px;
+    }
+    .bgt-services__card:hover .bgt-services__card-overlay {
+        height: 75%;
+    }
+    .bgt-services__card-title {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 767px) {
+    .bgt-services {
+        padding: 40px 0;
+    }
+    .bgt-services__header {
+        margin-bottom: 32px;
+    }
+    .bgt-services__title {
+        font-size: 26px;
+    }
+    .bgt-services__intro {
+        font-size: 14px;
+    }
+    .bgt-services__grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .bgt-services__card {
+        aspect-ratio: 16 / 10;
+    }
+    .bgt-services__card-overlay {
+        height: 55%;
+        padding: 18px 18px 16px;
+    }
+    .bgt-services__card:hover .bgt-services__card-overlay {
+        height: 78%;
+    }
+    .bgt-services__card-title {
+        font-size: 16px;
+    }
+    .bgt-services__card-desc {
+        font-size: 13px;
+    }
+}
+
+/* --- Scroll Reveal --- */
+.bgt-services.bgt-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.bgt-services.bgt-animate.bgt-animate--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bgt-services.bgt-animate {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .bgt-services__card:hover {
+        transform: none;
+    }
+    .bgt-services__card:hover .bgt-services__card-image {
+        transform: none;
+    }
+    .bgt-services__card-desc,
+    .bgt-services__card-btn {
+        opacity: 1;
+        transform: none;
+    }
+}
