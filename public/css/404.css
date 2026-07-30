@@ -1,0 +1,252 @@
+/* ============================================================
+   BGT 404 Page - Premium Error Page
+   ============================================================ */
+
+.bgt-error {
+    position: relative;
+    padding: 100px 0;
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    background: #f5f7fb;
+    overflow: hidden;
+}
+
+/* --- Industrial Background Pattern --- */
+.bgt-error::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgb(0, 0, 91, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(0, 0, 91, 0.035) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+}
+
+.bgt-error::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgb(0, 0, 91, 0.04);
+    border-radius: 50%;
+    top: -180px;
+    right: -180px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bgt-error__accent {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgb(245, 166, 63, 0.06);
+    border-radius: 50%;
+    bottom: -120px;
+    left: -120px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bgt-error__accent + .bgt-error__accent {
+    width: 180px;
+    height: 180px;
+    top: 10%;
+    left: auto;
+    right: 4%;
+    bottom: auto;
+    border-color: rgb(0, 0, 91, 0.03);
+}
+
+/* --- Content Panel --- */
+.bgt-error__panel {
+    position: relative;
+    z-index: 1;
+    background: #fff;
+    border-radius: 20px;
+    padding: 64px 56px;
+    box-shadow:
+        0 20px 60px rgb(0, 0, 0, 0.05),
+        0 4px 20px rgb(0, 0, 0, 0.03);
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* --- Error Code --- */
+.bgt-error__code {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 100px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--bgt-navy);
+    margin: 0 0 4px;
+}
+
+.bgt-error__code span {
+    color: var(--bgt-orange);
+}
+
+/* --- Divider --- */
+.bgt-error__divider {
+    width: 50px;
+    height: 3px;
+    background: var(--bgt-orange);
+    border-radius: 2px;
+    margin: 0 auto 24px;
+}
+
+/* --- Title & Text --- */
+.bgt-error__title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--bgt-navy);
+    margin: 0 0 12px;
+    line-height: 1.25;
+}
+
+.bgt-error__text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #666;
+    margin: 0 auto 36px;
+    max-width: 440px;
+}
+
+/* --- Actions --- */
+.bgt-error__actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.bgt-error__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: var(--bgt-navy);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgb(0, 0, 91, 0.2);
+    white-space: nowrap;
+}
+
+.bgt-error__btn:visited {
+    color: #fff;
+}
+
+.bgt-error__btn:hover {
+    background: var(--bgt-orange);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(245, 166, 63, 0.35);
+}
+
+.bgt-error__btn--outline {
+    color: var(--bgt-navy);
+    background: transparent;
+    border: 2px solid var(--bgt-navy);
+    box-shadow: none;
+}
+
+.bgt-error__btn--outline:visited {
+    color: var(--bgt-navy);
+}
+
+.bgt-error__btn--outline:hover {
+    color: #fff;
+    background: var(--bgt-navy);
+    border-color: var(--bgt-navy);
+    box-shadow: 0 8px 24px rgb(0, 0, 91, 0.15);
+}
+
+/* --- Scroll Reveal --- */
+.bgt-error.bgt-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.bgt-error.bgt-animate.bgt-animate--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1023px) {
+    .bgt-error {
+        padding: 80px 0;
+        min-height: 55vh;
+    }
+    .bgt-error__panel {
+        padding: 48px 40px;
+    }
+    .bgt-error__code {
+        font-size: 80px;
+    }
+    .bgt-error__title {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 767px) {
+    .bgt-error {
+        padding: 60px 0;
+        min-height: auto;
+    }
+    .bgt-error__panel {
+        padding: 36px 24px;
+        border-radius: 16px;
+    }
+    .bgt-error__code {
+        font-size: 64px;
+    }
+    .bgt-error__title {
+        font-size: 20px;
+    }
+    .bgt-error__text {
+        font-size: 14px;
+    }
+    .bgt-error__actions {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .bgt-error__btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 479px) {
+    .bgt-error__panel {
+        padding: 28px 16px;
+        border-radius: 14px;
+    }
+    .bgt-error__code {
+        font-size: 52px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bgt-error.bgt-animate {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .bgt-error__btn:hover {
+        transform: none;
+    }
+}

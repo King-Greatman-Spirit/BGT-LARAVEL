@@ -36,6 +36,10 @@
 <link rel="stylesheet" href="{{ asset('css/news.css') }}">
 <link rel="stylesheet" href="{{ asset('css/transition.css') }}">
 <link rel="stylesheet" href="{{ asset('css/clients.css') }}">
+<link rel="stylesheet" href="{{ asset('css/gallery.css') }}">
+<link rel="stylesheet" href="{{ asset('css/careers.css') }}">
+<link rel="stylesheet" href="{{ asset('css/coming-soon.css') }}">
+<link rel="stylesheet" href="{{ asset('css/404.css') }}">
 <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
@@ -213,11 +217,15 @@
 <body>
 <div class="site_wrapper">
 
-  @include('public.includes.navbar')
+  @section('navbar')
+    @include('public.includes.navbar')
+  @show
 
   @yield('content')
 
-  @include('public.includes.footer')
+  @section('footer')
+    @include('public.includes.footer')
+  @show
 
 </div>
 

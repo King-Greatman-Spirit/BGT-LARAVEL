@@ -365,7 +365,7 @@
 @if(isset($projects) && count($projects) > 0)
 <section class="section section-lg bg-default text-center">
   <div class="container-fullwidth">
-		<h2> <span style="color: #00005b;">Latest </span> <span style="color: #f5a63f;">Projects </span> </h2>
+		<h2> <span style="color: #00005b;">Latest </span> <span style="color: #00005b;">Projects </span> </h2>
 		<div class="owl-carousel owl-carousel_style-2 wow fadeIn"
 			data-items="1" data-md-items="2" data-lg-items="3"
 			data-xl-items="4" data-loop="true" data-stage-padding="0"

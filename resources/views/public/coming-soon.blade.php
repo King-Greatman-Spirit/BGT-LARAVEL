@@ -1,121 +1,94 @@
-<!DOCTYPE html>
-<html class="wide wow-animation" lang="en">
-  <head>
-    <title>Coming soon</title>
-    <meta name="format-detection" content="telephone=no">
-    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta charset="utf-8">
-    <link rel="icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Roboto+Mono:300,400,500,700">
-    <link rel="stylesheet" href="{{ asset('css/bootstrap.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-  </head>
-  <body>
-    <div class="preloader loaded" id="page-loader">
-      <div class="page-loader-logo">
-        <div class="brand">
-          <div class="brand__name"><img src="{{ asset('images/logo-123x47.png') }}" alt="" width="123" height="47"/>
+@extends('public.layouts.base')
+@section('title', 'Coming Soon')
+
+@section('navbar')
+@endsection
+
+@section('footer')
+@endsection
+
+@section('content')
+
+<section class="bgt-coming-soon bgt-animate" data-bgt-animate>
+  <div class="bgt-coming-soon__accent"></div>
+  <div class="bgt-coming-soon__accent"></div>
+
+  <div class="container">
+    <div class="bgt-coming-soon__panel">
+
+      <div class="countdown" data-countdown="data-countdown" id="bgt-countdown">
+        <div class="bgt-coming-soon__countdown" id="bgt-countdown-cards">
+          <div class="bgt-coming-soon__countdown-card">
+            <div class="bgt-coming-soon__countdown-number" data-counter-days="">00</div>
+            <div class="bgt-coming-soon__countdown-label">Days</div>
+          </div>
+          <div class="bgt-coming-soon__countdown-card">
+            <div class="bgt-coming-soon__countdown-number" data-counter-hours="">00</div>
+            <div class="bgt-coming-soon__countdown-label">Hours</div>
+          </div>
+          <div class="bgt-coming-soon__countdown-card">
+            <div class="bgt-coming-soon__countdown-number" data-counter-minutes="">00</div>
+            <div class="bgt-coming-soon__countdown-label">Minutes</div>
+          </div>
+          <div class="bgt-coming-soon__countdown-card">
+            <div class="bgt-coming-soon__countdown-number" data-counter-seconds="">00</div>
+            <div class="bgt-coming-soon__countdown-label">Seconds</div>
           </div>
         </div>
-      </div>
-      <div class="page-loader-body">
-        <div id="loadingProgressG">
-          <div class="loadingProgressG" id="loadingProgressG_1"></div>
-        </div>
-      </div>
-    </div>
-    <div class="page">
-      <div class="section section-single bg-gray-dark bg-image" style="background-image: url({{ asset('images/bg-image-11.jpg') }});">
-        <div class="section-single__inner">
-          <div class="section-single__header">
-            <div class="container">
-              <a class="brand" href="{{ route('home') }}">
-                <div class="brand__name"> <img src="{{ asset('images/logo-inverse-123x47.png') }}" alt="" width="123" height="47"/>
-                </div></a>
-            </div>
+        <div class="bgt-coming-soon__expired" id="bgt-countdown-expired" style="display: none;">
+          <div class="bgt-coming-soon__expired-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
           </div>
-          <div class="section-single__main">
-            <div class="container">
-              <h3>We're getting ready to launch in</h3>
-              <div class="divider-small"></div>
-              <div class="countdown-container">
-                <div class="countdown" data-countdown="data-countdown" data-to="2022-12-31">
-                  <div class="countdown-block countdown-block-days">
-                    <div class="countdown-block-inner">
-                      <svg class="countdown-circle" x="0" y="0" width="170" height="170" viewbox="0 0 170 170" data-progress-days="">
-                        <circle class="countdown-circle-bg" cx="85" cy="85" r="82"></circle>
-                        <circle class="countdown-circle-fg clipped" cx="85" cy="85" r="82"></circle>
-                      </svg>
-                      <div class="countdown-wrap">
-                        <div class="countdown-counter h2" data-counter-days="">00</div>
-                      </div>
-                    </div>
-                    <div class="countdown-title">days</div>
-                  </div>
-                  <div class="countdown-block countdown-block-hours">
-                    <div class="countdown-block-inner">
-                      <svg class="countdown-circle" x="0" y="0" width="170" height="170" viewbox="0 0 170 170" data-progress-hours="">
-                        <circle class="countdown-circle-bg" cx="85" cy="85" r="82"></circle>
-                        <circle class="countdown-circle-fg clipped" cx="85" cy="85" r="82"></circle>
-                      </svg>
-                      <div class="countdown-wrap">
-                        <div class="countdown-counter h2" data-counter-hours="">00</div>
-                      </div>
-                    </div>
-                    <div class="countdown-title">hours</div>
-                  </div>
-                  <div class="countdown-block countdown-block-minutes">
-                    <div class="countdown-block-inner">
-                      <svg class="countdown-circle" x="0" y="0" width="170" height="170" viewbox="0 0 170 170" data-progress-minutes="">
-                        <circle class="countdown-circle-bg" cx="85" cy="85" r="82"></circle>
-                        <circle class="countdown-circle-fg clipped" cx="85" cy="85" r="82"></circle>
-                      </svg>
-                      <div class="countdown-wrap">
-                        <div class="countdown-counter h2" data-counter-minutes="">00</div>
-                      </div>
-                    </div>
-                    <div class="countdown-title">minutes</div>
-                  </div>
-                  <div class="countdown-block countdown-block-seconds">
-                    <div class="countdown-block-inner">
-                      <svg class="countdown-circle" x="0" y="0" width="170" height="170" viewbox="0 0 170 170" data-progress-seconds="">
-                        <circle class="countdown-circle-bg" cx="85" cy="85" r="82"></circle>
-                        <circle class="countdown-circle-fg clipped" cx="85" cy="85" r="82"></circle>
-                      </svg>
-                      <div class="countdown-wrap">
-                        <div class="countdown-counter h2" data-counter-seconds="">00</div>
-                      </div>
-                    </div>
-                    <div class="countdown-title">seconds</div>
-                  </div>
-                </div>
-              </div>
-              <p style="max-width: 450px;">Our website is under construction, we are working very hard to give you the best experience on our new web site.</p>
-              <div class="rd-mailform-wrap">
-                <form class="rd-mailform rd-mailform_inline rd-mailform_inline-centered" data-form-output="form-output-global" data-form-type="subscribe" method="post" action="#">
-                  <div class="form-wrap">
-                    <input class="form-input" id="subscribe-form-email" type="email" name="email" data-constraints="@@Email @@Required">
-                    <label class="form-label" for="subscribe-form-email">E-mail</label>
-                  </div>
-                  <button class="button button-primary" type="submit">subscribe</button>
-                </form>
-              </div>
-            </div>
-          </div>
-          <div class="section-single__footer">
-            <div class="container">
-              <p class="rights"><span>Alfa Industries</span> <span>&copy;</span> <span class="copyright-year"></span>.&nbsp;<br class="d-sm-none"><a class="link-underline" href="{{ route('privacy_policy') }}">Privacy Policy</a>
-              </p>
-            </div>
-          </div>
+          <h4 class="bgt-coming-soon__expired-title">We're now live!</h4>
+          <p class="bgt-coming-soon__expired-text">Visit our website to explore our services.</p>
         </div>
       </div>
 
+      <div class="bgt-coming-soon__divider"></div>
+
+      <h3 class="bgt-coming-soon__title">We're getting ready to <span>launch in</span></h3>
+
+      <p class="bgt-coming-soon__text">Our website is under construction, we are working very hard to give you the best experience on our new web site.</p>
+
+      <form class="bgt-coming-soon__form rd-mailform" data-form-output="form-output-global" data-form-type="subscribe" method="post" action="#">
+        <div class="form-wrap">
+          <input class="form-input" id="subscribe-form-email" type="email" name="email" data-constraints="@@Email @@Required" placeholder="E-mail">
+          <label class="form-label" for="subscribe-form-email">E-mail</label>
+        </div>
+        <button class="button-primary" type="submit">Subscribe</button>
+      </form>
+
     </div>
-    <div class="snackbars" id="form-output-global"></div>
-    <script src="{{ asset('js/core.min.js') }}"></script>
-    <script src="{{ asset('js/script.js') }}"></script>
-  </body>
-</html>
+  </div>
+</section>
+
+<script>
+(function() {
+  var LAUNCH_DATE = '2026-09-30';
+  var countdownEl = document.getElementById('bgt-countdown');
+  var cardsEl = document.getElementById('bgt-countdown-cards');
+  var expiredEl = document.getElementById('bgt-countdown-expired');
+  if (!countdownEl || !cardsEl || !expiredEl) return;
+
+  countdownEl.setAttribute('data-to', LAUNCH_DATE);
+  var target = new Date(LAUNCH_DATE);
+
+  function checkExpiry() {
+    if (Date.now() >= target.getTime()) {
+      cardsEl.style.display = 'none';
+      expiredEl.style.display = 'block';
+      return true;
+    }
+    return false;
+  }
+
+  if (checkExpiry()) return;
+
+  setInterval(checkExpiry, 1000);
+})();
+</script>
+
+@endsection

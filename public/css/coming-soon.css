@@ -1,0 +1,364 @@
+/* ============================================================
+   BGT Coming Soon Page - Premium Corporate Design
+   ============================================================ */
+
+.bgt-coming-soon {
+    position: relative;
+    padding: 100px 0;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    background: #f5f7fb;
+    overflow: hidden;
+}
+
+/* --- Industrial Background Pattern --- */
+.bgt-coming-soon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgb(0, 0, 91, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(0, 0, 91, 0.035) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+}
+
+.bgt-coming-soon::after {
+    content: '';
+    position: absolute;
+    width: 540px;
+    height: 540px;
+    border: 1px solid rgb(0, 0, 91, 0.04);
+    border-radius: 50%;
+    top: -180px;
+    right: -180px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bgt-coming-soon__accent {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgb(245, 166, 63, 0.06);
+    border-radius: 50%;
+    bottom: -120px;
+    left: -120px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bgt-coming-soon__accent + .bgt-coming-soon__accent {
+    width: 200px;
+    height: 200px;
+    top: 15%;
+    left: auto;
+    right: 5%;
+    bottom: auto;
+    border-color: rgb(0, 0, 91, 0.03);
+}
+
+/* --- Content Panel --- */
+.bgt-coming-soon__panel {
+    position: relative;
+    z-index: 1;
+    background: #fff;
+    border-radius: 20px;
+    padding: 60px 52px;
+    box-shadow:
+        0 20px 60px rgb(0, 0, 0, 0.05),
+        0 4px 20px rgb(0, 0, 0, 0.03);
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* --- Countdown Cards --- */
+.bgt-coming-soon__countdown {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 44px;
+}
+
+.bgt-coming-soon__countdown-card {
+    background: var(--bgt-navy);
+    border-radius: 14px;
+    padding: 22px 18px;
+    min-width: 108px;
+    flex: 1;
+    max-width: 138px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bgt-coming-soon__countdown-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgb(0, 0, 91, 0.15);
+}
+
+.bgt-coming-soon__countdown-number {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.bgt-coming-soon__countdown-label {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgb(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 8px;
+}
+
+/* Staggered animation delays */
+.bgt-coming-soon__countdown-card:nth-child(1) { transition-delay: 0.05s, 0s; }
+.bgt-coming-soon__countdown-card:nth-child(2) { transition-delay: 0.15s, 0s; }
+.bgt-coming-soon__countdown-card:nth-child(3) { transition-delay: 0.25s, 0s; }
+.bgt-coming-soon__countdown-card:nth-child(4) { transition-delay: 0.35s, 0s; }
+
+/* --- Divider --- */
+.bgt-coming-soon__divider {
+    width: 50px;
+    height: 3px;
+    background: var(--bgt-orange);
+    border-radius: 2px;
+    margin: 0 auto 24px;
+}
+
+/* --- Title & Text --- */
+.bgt-coming-soon__title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--bgt-navy);
+    margin: 0 0 8px;
+    line-height: 1.2;
+}
+
+.bgt-coming-soon__title span {
+    color: var(--bgt-orange);
+}
+
+.bgt-coming-soon__text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #666;
+    margin: 0 auto 36px;
+    max-width: 480px;
+}
+
+/* --- Subscribe Form --- */
+.bgt-coming-soon__form {
+    display: flex;
+    gap: 12px;
+    max-width: 440px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.bgt-coming-soon__form .form-wrap {
+    flex: 1;
+}
+
+.bgt-coming-soon__form .form-input {
+    width: 100%;
+    padding: 14px 20px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+    background: #f7f8fc;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.bgt-coming-soon__form .form-input::placeholder {
+    color: #999;
+}
+
+.bgt-coming-soon__form .form-input:focus {
+    border-color: var(--bgt-orange);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgb(245, 166, 63, 0.12);
+}
+
+.bgt-coming-soon__form .form-label {
+    display: none;
+}
+
+.bgt-coming-soon__form .button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--bgt-orange);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.bgt-coming-soon__form .button-primary:hover {
+    background: #e08d2b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgb(245, 166, 63, 0.3);
+}
+
+.bgt-coming-soon__form .button-primary:focus-visible {
+    outline: 2px solid var(--bgt-orange);
+    outline-offset: 3px;
+}
+
+/* --- Expired State --- */
+.bgt-coming-soon__expired {
+    display: none;
+    margin-bottom: 44px;
+    padding: 16px 0;
+}
+
+.bgt-coming-soon__expired-icon {
+    color: var(--bgt-orange);
+    margin-bottom: 16px;
+}
+
+.bgt-coming-soon__expired-title {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--bgt-navy);
+    margin: 0 0 8px;
+    line-height: 1.2;
+}
+
+.bgt-coming-soon__expired-text {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #666;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- Scroll Reveal --- */
+.bgt-coming-soon.bgt-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.bgt-coming-soon.bgt-animate.bgt-animate--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1023px) {
+    .bgt-coming-soon {
+        padding: 80px 0;
+        min-height: 60vh;
+    }
+    .bgt-coming-soon__panel {
+        padding: 48px 36px;
+    }
+    .bgt-coming-soon__title {
+        font-size: 30px;
+    }
+    .bgt-coming-soon__countdown-number {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 767px) {
+    .bgt-coming-soon {
+        padding: 60px 0;
+        min-height: auto;
+    }
+    .bgt-coming-soon__panel {
+        padding: 36px 24px;
+        border-radius: 16px;
+    }
+    .bgt-coming-soon__title {
+        font-size: 26px;
+    }
+    .bgt-coming-soon__text {
+        font-size: 14px;
+    }
+    .bgt-coming-soon__countdown {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .bgt-coming-soon__countdown-card {
+        min-width: calc(50% - 12px);
+        max-width: none;
+        padding: 18px 14px;
+    }
+    .bgt-coming-soon__countdown-number {
+        font-size: 30px;
+    }
+    .bgt-coming-soon__form {
+        flex-direction: column;
+        gap: 12px;
+        max-width: 100%;
+    }
+    .bgt-coming-soon__form .button-primary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 479px) {
+    .bgt-coming-soon__panel {
+        padding: 28px 16px;
+        border-radius: 14px;
+    }
+    .bgt-coming-soon__title {
+        font-size: 22px;
+    }
+    .bgt-coming-soon__countdown-card {
+        min-width: calc(50% - 6px);
+        padding: 14px 10px;
+    }
+    .bgt-coming-soon__countdown-number {
+        font-size: 26px;
+    }
+    .bgt-coming-soon__countdown-label {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bgt-coming-soon.bgt-animate {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .bgt-coming-soon__countdown-card:hover {
+        transform: none;
+    }
+    .bgt-coming-soon__form .button-primary:hover {
+        transform: none;
+    }
+}
