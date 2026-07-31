@@ -8,11 +8,15 @@
 <section class="bgt-careers-hero" style="background-image: url('{{ asset('images/navbar/itcareer.jpg') }}');">
   <div class="container">
     <div class="bgt-careers-hero__content">
+      <div class="breadcrumbs-custom__accent">
+        <span class="breadcrumbs-custom__accent-line"></span>
+        <span class="breadcrumbs-custom__accent-label">Join Our Team</span>
+      </div>
+      <h2 class="bgt-careers-hero__title">Careers</h2>
       <ul class="bgt-careers-hero__breadcrumbs">
         <li><a href="{{ route('home') }}">Home</a></li>
         <li class="active">Careers</li>
       </ul>
-      <h2 class="bgt-careers-hero__title">Careers</h2>
     </div>
   </div>
 </section>
