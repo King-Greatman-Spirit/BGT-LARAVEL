@@ -237,15 +237,53 @@
                   </a>
               </div>
             @endforeach
-        </div>
+</div>
         @endif
     </div>
 </section>
 
-<section id="bgt-map" class="bgt-map bgt-animate" data-bgt-animate style="padding: 40px 0;">
+<section id="bgt-map" class="bgt-map bgt-animate" data-bgt-animate>
+  <div class="bgt-map__accent"></div>
+  <div class="bgt-map__accent"></div>
+
   <div class="container">
-    <div class="bgt-contact__map">
-      <iframe src="https://www.google.com/maps/d/embed?mid=1znqvsi0MhWps_RUxKGEpkTI3kv9l0ds&ehbc=2E312F" height="420" allowfullscreen loading="lazy"></iframe>
+    <div class="bgt-map__container">
+
+      <div class="bgt-map__layout">
+        <aside class="bgt-office-selector" role="tablist" aria-label="Select an office">
+          <div class="bgt-office-selector__group">
+            <span class="bgt-office-selector__label">Head Office</span>
+            <button class="bgt-office-selector__item" data-office-id="port-harcourt-head-office" role="tab" aria-selected="true" type="button">
+              <span class="bgt-office-selector__item-icon"><i class="fa-solid fa-building"></i></span>
+              <span class="bgt-office-selector__item-meta">
+                <span class="bgt-office-selector__item-name">Head Office</span>
+                <span class="bgt-office-selector__item-addr">149 Trans Amadi Industrial Layout, Port Harcourt, Rivers State, Nigeria</span>
+              </span>
+            </button>
+          </div>
+          <div class="bgt-office-selector__group">
+            <span class="bgt-office-selector__label">International Offices</span>
+            <button class="bgt-office-selector__item" data-office-id="lagos-office" role="tab" aria-selected="false" type="button">
+              <span class="bgt-office-selector__item-icon"><i class="fa-solid fa-globe"></i></span>
+              <span class="bgt-office-selector__item-meta">
+                <span class="bgt-office-selector__item-name">Lagos, Nigeria</span>
+                <span class="bgt-office-selector__item-addr">1 Femi Sule Street, Victoria Island, Lagos</span>
+              </span>
+            </button>
+            <button class="bgt-office-selector__item" data-office-id="usa-office" role="tab" aria-selected="false" type="button">
+              <span class="bgt-office-selector__item-icon"><i class="fa-solid fa-globe"></i></span>
+              <span class="bgt-office-selector__item-meta">
+                <span class="bgt-office-selector__item-name">United States</span>
+                <span class="bgt-office-selector__item-addr">12808 West Airport Blvd, Sugar Land, TX</span>
+              </span>
+            </button>
+          </div>
+        </aside>
+        <div class="bgt-map__interactive bgt-map__interactive--passive" id="bgtAboutMapInteractive">
+          <div class="bgt-map__activate-hint"><i class="fa-solid fa-mouse-pointer"></i> Click to interact with map</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>

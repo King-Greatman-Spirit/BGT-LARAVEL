@@ -23,7 +23,6 @@
 <link rel="stylesheet" href="{{ asset('css/bootstrap.css') }}">
 <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-<link rel="stylesheet" href="{{ asset('css/gmap.css') }}">
 <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
 <link rel="stylesheet" href="{{ asset('css/hero.css') }}">
 <link rel="stylesheet" href="{{ asset('css/about.css') }}">
@@ -40,6 +39,7 @@
 <link rel="stylesheet" href="{{ asset('css/careers.css') }}">
 <link rel="stylesheet" href="{{ asset('css/coming-soon.css') }}">
 <link rel="stylesheet" href="{{ asset('css/404.css') }}">
+<link rel="stylesheet" href="{{ asset('css/map.css') }}">
 <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
 <link rel="stylesheet" href="{{ asset('css/bgt-btn.css') }}">
 <link rel="stylesheet" href="{{ asset('css/service-detail.css') }}">
@@ -56,6 +56,9 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 
 <style>
   .owl-carousel {
@@ -403,18 +406,9 @@
   });
 </script>
 
-<script>
-  (function(){
-    const main = document.getElementById('bgt-map-primary');
-    if (!main) return;
-    document.querySelectorAll('.bgt-map-gallery img').forEach(img => {
-      img.addEventListener('click', () => {
-        main.src = img.src;
-      });
-    });
-  })();
-</script>
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="{{ asset('js/map.js') }}"></script>
 <script src="{{ asset('js/core.min.js') }}"></script>
 <script src="{{ asset('js/script.js') }}"></script>
 <script>
@@ -537,7 +531,7 @@
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.15 });
+    }, { threshold: 0 });
 
     animateElements.forEach(function(el) { observer.observe(el); });
 })();

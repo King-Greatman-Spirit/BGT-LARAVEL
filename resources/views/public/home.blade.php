@@ -447,41 +447,49 @@
 </section>
 
 <section id="bgt-map" class="bgt-map bgt-animate" data-bgt-animate>
+  <div class="bgt-map__accent"></div>
+  <div class="bgt-map__accent"></div>
+
   <div class="container">
-    <div class="bgt-map__wrapper" id="bgtMapWrapper">
-      <div class="bgt-map__overlay" id="bgtMapOverlay">
-        <span class="bgt-map__hint"><i class="fa-regular fa-hand-pointer"></i> Click to interact with map</span>
+    <div class="bgt-map__container">
+
+      <div class="bgt-map__layout">
+        <aside class="bgt-office-selector" role="tablist" aria-label="Select an office">
+          <div class="bgt-office-selector__group">
+            <span class="bgt-office-selector__label">Head Office</span>
+            <button class="bgt-office-selector__item" data-office-id="port-harcourt-head-office" role="tab" aria-selected="true" type="button">
+              <span class="bgt-office-selector__item-icon"><i class="fa-solid fa-building"></i></span>
+              <span class="bgt-office-selector__item-meta">
+                <span class="bgt-office-selector__item-name">Head Office</span>
+                <span class="bgt-office-selector__item-addr">149 Trans Amadi Industrial Layout, Port Harcourt, Rivers State, Nigeria</span>
+              </span>
+            </button>
+          </div>
+          <div class="bgt-office-selector__group">
+            <span class="bgt-office-selector__label">International Offices</span>
+            <button class="bgt-office-selector__item" data-office-id="lagos-office" role="tab" aria-selected="false" type="button">
+              <span class="bgt-office-selector__item-icon"><i class="fa-solid fa-globe"></i></span>
+              <span class="bgt-office-selector__item-meta">
+                <span class="bgt-office-selector__item-name">Lagos, Nigeria</span>
+                <span class="bgt-office-selector__item-addr">1 Femi Sule Street, Victoria Island, Lagos</span>
+              </span>
+            </button>
+            <button class="bgt-office-selector__item" data-office-id="usa-office" role="tab" aria-selected="false" type="button">
+              <span class="bgt-office-selector__item-icon"><i class="fa-solid fa-globe"></i></span>
+              <span class="bgt-office-selector__item-meta">
+                <span class="bgt-office-selector__item-name">United States</span>
+                <span class="bgt-office-selector__item-addr">12808 West Airport Blvd, Sugar Land, TX</span>
+              </span>
+            </button>
+          </div>
+        </aside>
+        <div class="bgt-map__interactive bgt-map__interactive--passive" id="bgtMapInteractive">
+          <div class="bgt-map__activate-hint"><i class="fa-solid fa-mouse-pointer"></i> Click to interact with map</div>
+        </div>
       </div>
-      <iframe
-        src="https://www.google.com/maps/d/embed?mid=1znqvsi0MhWps_RUxKGEpkTI3kv9l0ds&ehbc=2E312F"
-        width="100%"
-        height="420"
-        allowfullscreen
-        loading="lazy">
-      </iframe>
+
     </div>
   </div>
-  <script>
-    (function() {
-      var wrapper = document.getElementById('bgtMapWrapper');
-      var overlay = document.getElementById('bgtMapOverlay');
-      if (!wrapper || !overlay) return;
-
-      overlay.addEventListener('click', function() {
-        wrapper.classList.add('active');
-      });
-
-      wrapper.addEventListener('mouseleave', function() {
-        wrapper.classList.remove('active');
-      });
-
-      document.addEventListener('click', function(e) {
-        if (!wrapper.contains(e.target)) {
-          wrapper.classList.remove('active');
-        }
-      });
-    })();
-  </script>
 </section>
 
 </div>

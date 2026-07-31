@@ -35,18 +35,17 @@
   <div class="container">
     <div id="bgtGalleryContainer" data-lightgallery="group">
 
-      {{-- Industry Awards & Recognitions --}}
-      <div class="bgt-gallery-grid__section" data-category="awards">
+
+      {{-- Celebrating Our Excellence --}}
+      <div class="bgt-gallery-grid__section" data-category="excellence">
         <div class="bgt-gallery-grid__header">
           <h2 class="bgt-gallery-grid__title">
-            <span class="bgt-gallery-grid__title--navy">Industry</span>
-            <span class="bgt-gallery-grid__title--orange"> Awards</span>
-            <span class="bgt-gallery-grid__title--navy">& Recog</span><span class="bgt-gallery-grid__title--orange">nitions</span>
+            <span class="bgt-gallery-grid__title--navy">Celebrating O</span><span class="bgt-gallery-grid__title--orange">ur Excellence</span>
           </h2>
         </div>
-        @if(isset($awards))
+        @if(isset($our_excellence))
         <div class="bgt-gallery-grid__items">
-          @foreach($awards as $item)
+          @foreach($our_excellence as $item)
           <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($item->image) }}" data-lightgallery="item" data-sub-html="{{ $item->name ?? '' }}">
             <img src="{{ Storage::disk('r2')->url($item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}"/>
             <div class="bgt-gallery-grid__overlay">
@@ -63,16 +62,18 @@
         @endif
       </div>
 
-      {{-- Celebrating Our Excellence --}}
-      <div class="bgt-gallery-grid__section" data-category="excellence">
+      {{-- Industry Awards & Recognitions --}}
+      <div class="bgt-gallery-grid__section" data-category="awards">
         <div class="bgt-gallery-grid__header">
           <h2 class="bgt-gallery-grid__title">
-            <span class="bgt-gallery-grid__title--navy">Celebrating O</span><span class="bgt-gallery-grid__title--orange">ur Excellence</span>
+            <span class="bgt-gallery-grid__title--navy">Industry</span>
+            <span class="bgt-gallery-grid__title--orange"> Awards</span>
+            <span class="bgt-gallery-grid__title--navy"> & Recog</span><span class="bgt-gallery-grid__title--orange">nitions</span>
           </h2>
         </div>
-        @if(isset($our_excellence))
+        @if(isset($awards))
         <div class="bgt-gallery-grid__items">
-          @foreach($our_excellence as $item)
+          @foreach($awards as $item)
           <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($item->image) }}" data-lightgallery="item" data-sub-html="{{ $item->name ?? '' }}">
             <img src="{{ Storage::disk('r2')->url($item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}"/>
             <div class="bgt-gallery-grid__overlay">
@@ -209,20 +210,27 @@
     var pills = document.querySelectorAll('.bgt-gallery-filters__pill');
     var sections = document.querySelectorAll('.bgt-gallery-grid__section');
 
+    function applyFilter(filter) {
+        sections.forEach(function(section) {
+            if (filter === 'all' || section.getAttribute('data-category') === filter) {
+                section.classList.remove('hidden');
+            } else {
+                section.classList.add('hidden');
+            }
+        });
+    }
+
+    // Initialise: "All" is active by default, showing every category on load
+    var activePill = document.querySelector('.bgt-gallery-filters__pill.active');
+    if (activePill) {
+        applyFilter(activePill.getAttribute('data-filter'));
+    }
+
     pills.forEach(function(pill) {
         pill.addEventListener('click', function() {
-            var filter = this.getAttribute('data-filter');
-
             pills.forEach(function(p) { p.classList.remove('active'); });
             this.classList.add('active');
-
-            sections.forEach(function(section) {
-                if (filter === 'all' || section.getAttribute('data-category') === filter) {
-                    section.classList.remove('hidden');
-                } else {
-                    section.classList.add('hidden');
-                }
-            });
+            applyFilter(this.getAttribute('data-filter'));
         });
     });
 })();
