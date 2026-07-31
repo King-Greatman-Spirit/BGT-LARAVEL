@@ -10,6 +10,16 @@
             <img src="{{ $company_links->logo ?? asset('images/logo/logo.png') }}" alt="B.G. Technical Limited" height="52"/>
           </a>
           <p class="bgt-footer__desc">{{ $company_links->company_name ?? 'B.G. Technical Limited' }} provides industry-leading oil & gas services with a commitment to quality and innovation.</p>
+
+          <div class="bgt-footer__contact-heading">Contact</div>
+          <div class="bgt-footer__detail">
+            <i class="fa-regular fa-envelope"></i>
+            <a href="mailto:{{ $company_links->email ?? '' }}">{{ $company_links->email ?? '' }}</a>
+          </div>
+          <div class="bgt-footer__detail">
+            <i class="fa-solid fa-globe"></i>
+            <a href="{{ $company_links->website_address ?? '#' }}" target="_blank" rel="noopener noreferrer">{{ $company_links->website_address ?? '' }}</a>
+          </div>
         </div>
 
         {{-- Column 2: Head Office --}}
@@ -97,16 +107,6 @@
             <li><a href="{{ route('testimonial') }}">Testimonials</a></li>
             <li><a href="{{ route('contact_us') }}">Contact</a></li>
           </ul>
-
-          <div class="bgt-footer__contact-heading">Contact</div>
-          <div class="bgt-footer__detail">
-            <i class="fa-regular fa-envelope"></i>
-            <a href="mailto:{{ $company_links->email ?? '' }}">{{ $company_links->email ?? '' }}</a>
-          </div>
-          <div class="bgt-footer__detail">
-            <i class="fa-solid fa-globe"></i>
-            <a href="{{ $company_links->website_address ?? '#' }}" target="_blank" rel="noopener noreferrer">{{ $company_links->website_address ?? '' }}</a>
-          </div>
         </div>
 
       </div>
