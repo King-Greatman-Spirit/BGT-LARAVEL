@@ -122,7 +122,8 @@
 }
 
 .bgt-footer__links li {
-    margin-bottom: 10px;
+    /* margin-bottom: 5px; */
+    display: block;
 }
 
 .bgt-footer__links li:last-child {
