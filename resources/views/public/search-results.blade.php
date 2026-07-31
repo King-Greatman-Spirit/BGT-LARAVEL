@@ -6,9 +6,13 @@
 
 <section class="breadcrumbs-custom bg-image" style="background-image: url('{{ asset('images/navbar/contact.jpg') }}');">
   <div class="container">
+    <div class="breadcrumbs-custom__accent">
+      <span class="breadcrumbs-custom__accent-line"></span>
+      <span class="breadcrumbs-custom__accent-label">Search</span>
+    </div>
     <h2 class="breadcrumbs-custom__title">Search Results</h2>
-    <ul class="breadcrumbs-custom__path" style="font-weight: bolder;">
-      <li><a href="{{ route('home') }}" style="color: #f5a63f;">Home</a></li>
+    <ul class="breadcrumbs-custom__path">
+      <li><a href="{{ route('home') }}">Home</a></li>
       <li class="active">Search Results</li>
     </ul>
   </div>

@@ -17,10 +17,11 @@
     position: absolute;
     inset: 0;
     background: linear-gradient(
-        to right,
-        rgb(0, 0, 0, 0.78) 0%,
-        rgb(0, 0, 0, 0.40) 50%,
-        rgb(0, 0, 0, 0.10) 100%
+        90deg,
+        rgba(8, 25, 50, 0.92) 0%,
+        rgba(8, 25, 50, 0.75) 35%,
+        rgba(8, 25, 50, 0.45) 70%,
+        rgba(8, 25, 50, 0.25) 100%
     );
     z-index: 1;
 }
@@ -33,50 +34,70 @@
 .bgt-careers-hero__breadcrumbs {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0;
     list-style: none;
     padding: 0;
-    margin: 0 0 16px;
+    margin: 36px 0 0;
+    flex-wrap: wrap;
 }
 
 .bgt-careers-hero__breadcrumbs li {
     font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    color: rgb(255, 255, 255, 0.7);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0;
 }
 
 .bgt-careers-hero__breadcrumbs li + li::before {
-    content: '/';
-    color: rgb(255, 255, 255, 0.3);
-    font-weight: 300;
+    content: '\f105';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #F59E0B;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 16px;
 }
 
 .bgt-careers-hero__breadcrumbs a {
-    color: var(--bgt-orange);
+    color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
     transition: color 0.25s ease;
 }
 
 .bgt-careers-hero__breadcrumbs a:hover {
-    color: #fff;
+    color: #F59E0B;
 }
 
 .bgt-careers-hero__breadcrumbs .active {
-    color: rgb(255, 255, 255, 0.9);
+    color: #FFFFFF;
 }
 
 .bgt-careers-hero__title {
     font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 42px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #fff;
+    font-size: clamp(38px, 6.5vw, 72px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #FFD166;
     margin: 0;
-    text-shadow: 0 2px 20px rgb(0, 0, 0, 0.15);
+    background: linear-gradient(
+        135deg,
+        #FFD166 0%,
+        #F6B93B 35%,
+        #F59E0B 70%,
+        #C97A00 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
+    text-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.20),
+        0 1px 2px rgba(255, 255, 255, 0.05);
 }
 
 /* --- Training Section --- */
@@ -450,9 +471,6 @@
     .bgt-careers-hero {
         padding: 110px 0 80px;
     }
-    .bgt-careers-hero__title {
-        font-size: 32px;
-    }
     .bgt-careers-training {
         padding: 56px 0;
     }
@@ -474,9 +492,6 @@
 @media (max-width: 767px) {
     .bgt-careers-hero {
         padding: 90px 0 60px;
-    }
-    .bgt-careers-hero__title {
-        font-size: 26px;
     }
     .bgt-careers-hero__breadcrumbs {
         font-size: 13px;

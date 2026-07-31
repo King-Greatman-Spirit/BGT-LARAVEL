@@ -6,6 +6,10 @@
 
 <section class="breadcrumbs-custom bg-image" style="background-image: url({{ asset('images/bg-image-5.jpg') }});">
   <div class="container">
+    <div class="breadcrumbs-custom__accent">
+      <span class="breadcrumbs-custom__accent-line"></span>
+      <span class="breadcrumbs-custom__accent-label">Legal</span>
+    </div>
     <h2 class="breadcrumbs-custom__title">Privacy Policy</h2>
     <ul class="breadcrumbs-custom__path">
       <li><a href="{{ route('home') }}">Home</a></li>

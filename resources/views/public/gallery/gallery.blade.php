@@ -8,11 +8,15 @@
 <section class="bgt-gallery-hero" style="background-image: url('{{ asset('images/navbar/gallery.png') }}');">
   <div class="container">
     <div class="bgt-gallery-hero__content">
+      <div class="breadcrumbs-custom__accent">
+        <span class="breadcrumbs-custom__accent-line"></span>
+        <span class="breadcrumbs-custom__accent-label">Media Gallery</span>
+      </div>
+      <h2 class="bgt-gallery-hero__title">Media (gallery)</h2>
       <ul class="bgt-gallery-hero__breadcrumbs">
         <li><a href="{{ route('home') }}">Home</a></li>
         <li class="active">Media (gallery)</li>
       </ul>
-      <h2 class="bgt-gallery-hero__title">Media (gallery)</h2>
     </div>
   </div>
 </section>

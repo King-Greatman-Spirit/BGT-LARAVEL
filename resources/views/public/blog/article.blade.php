@@ -6,10 +6,14 @@
 
 <section class="breadcrumbs-custom bg-image" style="background-image: url('{{ asset('images/navbar/article.jpg') }}');">
   <div class="container">
+    <div class="breadcrumbs-custom__accent">
+      <span class="breadcrumbs-custom__accent-line"></span>
+      <span class="breadcrumbs-custom__accent-label">News &amp; Media</span>
+    </div>
     <h2 class="breadcrumbs-custom__title">{{ $article->title ?? '' }}</h2>
-    <ul class="breadcrumbs-custom__path" style="font-weight: bolder;">
-      <li><a href="{{ route('home') }}" style="color: #f5a63f;">Home</a></li>
-      <li><a href="{{ route('blog') }}" style="color: #f5a63f;">News & Media</a></li>
+    <ul class="breadcrumbs-custom__path">
+      <li><a href="{{ route('home') }}">Home</a></li>
+      <li><a href="{{ route('blog') }}">News & Media</a></li>
       <li class="active">{{ $article->title ?? '' }}</li>
     </ul>
   </div>
