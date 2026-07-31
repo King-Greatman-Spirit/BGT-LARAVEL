@@ -18,22 +18,94 @@
   <div class="container">
     <div class="bgt-service-detail__grid">
 
-      {{-- Left: Images --}}
+      {{-- Left: Images Carousel --}}
       <div class="bgt-service-detail__media">
-        <div class="bgt-service-detail__main-image">
-          <img src="{{ Storage::disk('r2')->url($service->image) }}" loading="lazy" alt="{{ $service->name ?? '' }}"/>
-        </div>
-        @if(isset($service_processes) && count($service_processes))
-        <div class="bgt-service-detail__thumbs">
-          @foreach($service_processes as $process)
-          @if(isset($process->image) && $process->image)
-          <div class="bgt-service-detail__thumb">
-            <img src="{{ Storage::disk('r2')->url($process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}"/>
+        <style>
+          .bgt-service-detail__media {
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
+          }
+          .bgt-service-detail__main-image-carousel {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0, 0, 91, 0.12);
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            background-color: #f0f2f5;
+          }
+          .bgt-service-detail__main-image-carousel .owl-carousel {
+            width: 100%;
+            max-width: 100%;
+          }
+          .bgt-service-detail__main-image-carousel .item {
+            width: 100%;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            border-radius: 16px;
+            position: relative;
+          }
+          .bgt-service-detail__main-image-carousel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 16px;
+          }
+          .bgt-service-detail__main-image-carousel .owl-dots {
+            position: absolute;
+            bottom: 16px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 0;
+          }
+          .bgt-service-detail__main-image-carousel .owl-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            border: 2px solid transparent !important;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            padding: 0 !important;
+            outline: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+          }
+          .bgt-service-detail__main-image-carousel .owl-dot.active {
+            background-color: var(--bgt-orange, #ff6a00) !important;
+            transform: scale(1.25);
+            border-color: #ffffff !important;
+          }
+        </style>
+
+        <div class="bgt-service-detail__main-image-carousel">
+          <div class="owl-carousel" 
+               data-autoplay="true" 
+               data-items="1" 
+               data-loop="true" 
+               data-mouse-drag="true"
+               data-owl='{"items": 1, "nav": false, "dots": true, "loop": true, "autoplay": true, "autoplayTimeout": 3500, "autoplayHoverPause": true, "mouseDrag": true, "touchDrag": true}'>
+            <div class="item">
+              <img src="{{ Storage::disk('r2')->url($service->image) }}" loading="lazy" alt="{{ $service->name ?? '' }}"/>
+            </div>
+            @if(isset($service_processes) && count($service_processes))
+              @foreach($service_processes as $process)
+                @if(isset($process->image) && $process->image)
+                  <div class="item">
+                    <img src="{{ Storage::disk('r2')->url($process->image) }}" loading="lazy" alt="{{ $process->first_name ?? '' }} {{ $process->last_name ?? '' }}"/>
+                  </div>
+                @endif
+              @endforeach
+            @endif
           </div>
-          @endif
-          @endforeach
         </div>
-        @endif
       </div>
 
       {{-- Right: Info --}}
