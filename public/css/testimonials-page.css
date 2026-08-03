@@ -88,12 +88,13 @@
 }
 
 .bgt-testimonials-page__card-avatar {
-    width: 52px;
+    max-width: 60%;
     height: 52px;
-    border-radius: 50%;
+    /* border-radius: 50%; */
     overflow: hidden;
     flex-shrink: 0;
-    border: 2px solid rgba(245, 166, 63, 0.4);
+    object-position: left center;
+    /* border: 2px solid rgba(245, 166, 63, 0.4); */
 }
 .bgt-testimonials-page__card-avatar img {
     width: 100%;
@@ -107,7 +108,7 @@
     font-family: Inter, sans-serif;
     font-size: 15px;
     font-weight: 700;
-    color: #fff;
+    /* color: #fff; */
     margin-bottom: 2px;
 }
 .bgt-testimonials-page__card-position {
