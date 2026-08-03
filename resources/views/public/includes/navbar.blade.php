@@ -59,6 +59,7 @@
                                 Industry Experience <i class="fas fa-chevron-down bgt-nav__arrow"></i>
                             </button>
                             <ul class="bgt-dropdown">
+                                <li class="bgt-dropdown__item"><a class="bgt-dropdown__link" href="{{ route('case-studies') }}">Case Studies</a></li>
                                 <li class="bgt-dropdown__item"><a class="bgt-dropdown__link {{ request()->is('career') ? 'active' : '' }}" href="{{ route('career') }}">Careers</a></li>
                                 <li class="bgt-dropdown__item"><a class="bgt-dropdown__link {{ request()->is('contact-us') ? 'active' : '' }}" href="{{ route('contact_us') }}">Contact Us</a></li>
                             </ul>
@@ -130,6 +131,7 @@
                         </button>
                     </div>
                     <ul class="bgt-mobile-dropdown">
+                        <li class="bgt-mobile-dropdown__item"><a class="bgt-mobile-dropdown__link" href="{{ route('case-studies') }}">Case Studies</a></li>
                         <li class="bgt-mobile-dropdown__item"><a class="bgt-mobile-dropdown__link {{ request()->is('career') ? 'active' : '' }}" href="{{ route('career') }}">Careers</a></li>
                         <li class="bgt-mobile-dropdown__item"><a class="bgt-mobile-dropdown__link {{ request()->is('contact-us') ? 'active' : '' }}" href="{{ route('contact_us') }}">Contact Us</a></li>
                     </ul>

@@ -50,6 +50,7 @@
 <link rel="stylesheet" href="{{ asset('css/privacy.css') }}">
 <link rel="stylesheet" href="{{ asset('css/blog-listing.css') }}">
 <link rel="stylesheet" href="{{ asset('css/blog-article.css') }}">
+<link rel="stylesheet" href="{{ asset('css/case-studies.css') }}">
 <link rel="stylesheet" href="{{ asset('css/contact.css') }}">
 <link rel="stylesheet" href="{{ asset('css/about-page.css') }}">
 <link rel="stylesheet" href="{{ asset('css/search.css') }}">

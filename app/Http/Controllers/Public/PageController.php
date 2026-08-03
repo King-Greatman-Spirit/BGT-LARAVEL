@@ -12,6 +12,7 @@ use App\Models\Project\Testimonial;
 use App\Models\Company\Award;
 use App\Models\Company\Recognition;
 use App\Models\Cms\Article;
+use App\Models\Cms\CaseStudy;
 use App\Models\Gallery\GalleryItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -28,10 +29,16 @@ class PageController extends Controller
         $awards = Award::latest()->take(8)->get();
         $recognitions = Recognition::latest()->take(6)->get();
         $articles = Article::latest()->take(3)->get();
-        
+        $caseStudies = CaseStudy::with(['project.client', 'service'])
+            ->where('is_published', true)
+            ->latest()
+            ->take(3)
+            ->get();
+
         return view('public.home', compact(
             'services', 'projects', 'clients', 'partners', 
-            'testimonials', 'awards', 'recognitions', 'articles'
+            'testimonials', 'awards', 'recognitions', 'articles',
+            'caseStudies'
         ));
     }
 
@@ -65,6 +72,36 @@ class PageController extends Controller
     {
         $article = Article::where('slug', $slug)->firstOrFail();
         return view('public.blog.article', compact('article'));
+    }
+
+    public function caseStudies()
+    {
+        $caseStudies = CaseStudy::with(['project.client', 'project.city', 'service'])
+            ->where('is_published', true)
+            ->latest()
+            ->paginate(9);
+
+        return view('public.case-studies.index', compact('caseStudies'));
+    }
+
+    public function caseStudy($slug)
+    {
+        $caseStudy = CaseStudy::with(['project.client', 'project.city', 'service'])
+            ->where('slug', $slug)
+            ->where('is_published', true)
+            ->firstOrFail();
+
+        $previousCaseStudy = CaseStudy::where('is_published', true)
+            ->where('id', '<', $caseStudy->id)
+            ->latest('id')
+            ->first();
+
+        $nextCaseStudy = CaseStudy::where('is_published', true)
+            ->where('id', '>', $caseStudy->id)
+            ->oldest('id')
+            ->first();
+
+        return view('public.case-studies.show', compact('caseStudy', 'previousCaseStudy', 'nextCaseStudy'));
     }
 
     public function contactUs()
@@ -174,15 +211,5 @@ class PageController extends Controller
     {
         $awards = Award::latest()->take(4)->get();
         return view('public.award.show', compact('award', 'awards'));
-    }
-
-    public function caseStudies()
-    {
-        // To be implemented by Developer 3
-    }
-
-    public function caseStudy($slug)
-    {
-        // To be implemented by Developer 3
     }
 }

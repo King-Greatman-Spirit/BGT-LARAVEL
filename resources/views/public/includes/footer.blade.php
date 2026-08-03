@@ -103,6 +103,7 @@
             <li><a href="{{ route('home') }}">Home</a></li>
             <li><a href="{{ route('company') }}">About Us</a></li>
             <li><a href="{{ route('blog') }}">Blog</a></li>
+            <li><a href="{{ route('case-studies') }}">Case Studies</a></li>
             <li><a href="{{ route('career') }}">Careers</a></li>
             <li><a href="{{ route('testimonial') }}">Testimonials</a></li>
             <li><a href="{{ route('contact_us') }}">Contact</a></li>

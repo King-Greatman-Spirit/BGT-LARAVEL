@@ -362,30 +362,41 @@
     @endif
 </section>
 
-@if(isset($projects) && count($projects) > 0)
-<section class="section section-lg bg-default text-center">
-  <div class="container-fullwidth">
-		<h2> <span style="color: #00005b;">Latest </span> <span style="color: #00005b;">Projects </span> </h2>
-		<div class="owl-carousel owl-carousel_style-2 wow fadeIn"
-			data-items="1" data-md-items="2" data-lg-items="3"
-			data-xl-items="4" data-loop="true" data-stage-padding="0"
-			data-sm-stage-padding="20" data-md-stage-padding="0"
-			data-sm-margin="15" data-lg-margin="0"
-			data-owl='{"nav":true,"dots":true}'
-		>
-			@foreach($projects as $project)
-				<div class="thumb-janez">
-					<figure class="thumb-janez__image-wrap"><img src="{{ Storage::disk('r2')->url(($project->images->first()->image ?? '')) }}" loading="lazy" alt="{{ $project->title ?? '' }}" width="481" height="383"/></figure>
-					<div class="thumb-janez__content bg-gray-dark">
-						<div class="thumb-janez__content-inner">
-							<h5>{{ $project->title ?? '' }}</h5>
-							<p style="color: #f5a63f;">{{ Str::limit($project->description ?? '', 100) }}</p>
-							<a class="button button-xs button-darker" href="{{ route('contact_us') }}">Get in Touch</a>
-						</div>
-					</div>
-				</div>
-			@endforeach
-	  </div>
+@if(isset($caseStudies) && $caseStudies->count() > 0)
+<section class="bgt-news bgt-animate" data-bgt-animate>
+  <div class="container">
+    <div class="bgt-news__header">
+      <h2 class="bgt-news__title">
+        <span class="bgt-news__title--navy">Case </span>
+        <span class="bgt-news__title--orange">Studies</span>
+      </h2>
+      <a class="bgt-news__link" href="{{ route('case-studies') }}">See All Case Studies</a>
+    </div>
+
+    <div class="bgt-case-studies__grid">
+      @foreach($caseStudies as $caseStudy)
+      <article class="bgt-case-studies__card">
+        <a class="bgt-case-studies__card-image" href="{{ route('case-study', $caseStudy->slug) }}">
+          <img src="{{ $caseStudy->cover_image ? Storage::disk('r2')->url($caseStudy->cover_image) : asset('images/banner/one.jpg') }}" loading="lazy" alt="{{ $caseStudy->title ?? '' }}" />
+          @if($caseStudy->service)
+          <span class="bgt-case-studies__card-tag">{{ $caseStudy->service->name ?? '' }}</span>
+          @endif
+        </a>
+        <div class="bgt-case-studies__card-body">
+          @if($caseStudy->outcome)
+          <span class="bgt-case-studies__card-outcome"><i class="fa-solid fa-arrow-trend-up"></i> {{ $caseStudy->outcome }}</span>
+          @endif
+          <h3 class="bgt-case-studies__card-title">
+            <a href="{{ route('case-study', $caseStudy->slug) }}">{{ $caseStudy->title ?? '' }}</a>
+          </h3>
+          @if($caseStudy->summary)
+          <p class="bgt-case-studies__card-excerpt">{{ Str::limit($caseStudy->summary, 100) }}</p>
+          @endif
+          <a class="bgt-case-studies__card-btn" href="{{ route('case-study', $caseStudy->slug) }}">Learn More</a>
+        </div>
+      </article>
+      @endforeach
+    </div>
   </div>
 </section>
 @endif
