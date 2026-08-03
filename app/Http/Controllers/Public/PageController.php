@@ -175,4 +175,14 @@ class PageController extends Controller
         $awards = Award::latest()->take(4)->get();
         return view('public.award.show', compact('award', 'awards'));
     }
+
+    public function caseStudies()
+    {
+        // To be implemented by Developer 3
+    }
+
+    public function caseStudy($slug)
+    {
+        // To be implemented by Developer 3
+    }
 }

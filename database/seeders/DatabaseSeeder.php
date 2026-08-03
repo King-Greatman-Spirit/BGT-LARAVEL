@@ -46,5 +46,6 @@ class DatabaseSeeder extends Seeder
         $this->call(StaffTableSeeder::class);
         $this->call(StatesTableSeeder::class);
         $this->call(TestimonialsTableSeeder::class);
+        $this->call(CaseStudySeeder::class);
     }
 }

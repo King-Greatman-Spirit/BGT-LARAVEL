@@ -15,6 +15,8 @@ Route::get('/about-us', [PageController::class, 'aboutUs'])->name('company');
 Route::get('/testimonials', [PageController::class, 'testimonials'])->name('testimonial');
 Route::get('/blog', [PageController::class, 'blog'])->name('blog');
 Route::get('/blog/{slug}', [PageController::class, 'article'])->name('article');
+Route::get('/case-studies', [PageController::class, 'caseStudies'])->name('case-studies');
+Route::get('/case-studies/{slug}', [PageController::class, 'caseStudy'])->name('case-study');
 Route::get('/contact-us', [PageController::class, 'contactUs'])->name('contact_us');
 Route::post('/contact-us', [PageController::class, 'storeLead'])->middleware('throttle:contact-us')->name('contact-us.store');
 Route::get('/careers', [PageController::class, 'careers'])->name('career');
@@ -133,6 +135,12 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::get('/cms/blog/{post}/edit', [\App\Http\Controllers\Admin\Cms\ArticleController::class, 'edit'])->name('cms.blog.edit');
     Route::put('/cms/blog/{post}', [\App\Http\Controllers\Admin\Cms\ArticleController::class, 'update'])->name('cms.blog.update');
     Route::delete('/cms/blog/{post}', [\App\Http\Controllers\Admin\Cms\ArticleController::class, 'destroy'])->name('cms.blog.destroy');
+    Route::get('/cms/case-studies', [\App\Http\Controllers\Admin\Cms\CaseStudyController::class, 'index'])->name('cms.case-studies.index');
+    Route::get('/cms/case-studies/create', [\App\Http\Controllers\Admin\Cms\CaseStudyController::class, 'create'])->name('cms.case-studies.create');
+    Route::post('/cms/case-studies', [\App\Http\Controllers\Admin\Cms\CaseStudyController::class, 'store'])->name('cms.case-studies.store');
+    Route::get('/cms/case-studies/{caseStudy}/edit', [\App\Http\Controllers\Admin\Cms\CaseStudyController::class, 'edit'])->name('cms.case-studies.edit');
+    Route::put('/cms/case-studies/{caseStudy}', [\App\Http\Controllers\Admin\Cms\CaseStudyController::class, 'update'])->name('cms.case-studies.update');
+    Route::delete('/cms/case-studies/{caseStudy}', [\App\Http\Controllers\Admin\Cms\CaseStudyController::class, 'destroy'])->name('cms.case-studies.destroy');
 
     // Gallery
     Route::get('/gallery', [\App\Http\Controllers\Admin\Gallery\GalleryController::class, 'index'])->name('gallery.index');
