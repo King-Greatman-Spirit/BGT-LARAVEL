@@ -56,40 +56,43 @@
 
         @if($caseStudy->project)
         <div class="bgt-case-study__info">
-          <div class="bgt-case-study__info-item">
+          <div class="bgt-case-study__info-heading">Project Information</div>
+          <div class="bgt-case-study__info-grid">
+          <div class="bgt-case-study__info-item bgt-case-study__info-item--client">
             <span class="bgt-case-study__info-icon"><i class="fa-solid fa-handshake"></i></span>
             <div class="bgt-case-study__info-content">
               <span class="bgt-case-study__info-label">Client</span>
               <strong class="bgt-case-study__info-value">{{ $caseStudy->project->client->name ?? '—' }}</strong>
             </div>
           </div>
-          <div class="bgt-case-study__info-item">
+          <div class="bgt-case-study__info-item bgt-case-study__info-item--project">
             <span class="bgt-case-study__info-icon"><i class="fa-solid fa-briefcase"></i></span>
             <div class="bgt-case-study__info-content">
               <span class="bgt-case-study__info-label">Project</span>
               <strong class="bgt-case-study__info-value">{{ $caseStudy->project->title ?? '—' }}</strong>
             </div>
           </div>
-          <div class="bgt-case-study__info-item">
+          <div class="bgt-case-study__info-item bgt-case-study__info-item--service">
             <span class="bgt-case-study__info-icon"><i class="fa-solid fa-gear"></i></span>
             <div class="bgt-case-study__info-content">
               <span class="bgt-case-study__info-label">Service</span>
               <strong class="bgt-case-study__info-value">{{ $caseStudy->service->name ?? '—' }}</strong>
             </div>
           </div>
-          <div class="bgt-case-study__info-item">
+          <div class="bgt-case-study__info-item bgt-case-study__info-item--location">
             <span class="bgt-case-study__info-icon"><i class="fa-solid fa-location-dot"></i></span>
             <div class="bgt-case-study__info-content">
               <span class="bgt-case-study__info-label">Location</span>
               <strong class="bgt-case-study__info-value">{{ $caseStudy->project->location ?? '—' }}</strong>
             </div>
           </div>
-          <div class="bgt-case-study__info-item">
+          <div class="bgt-case-study__info-item bgt-case-study__info-item--date">
             <span class="bgt-case-study__info-icon"><i class="fa-solid fa-calendar-check"></i></span>
             <div class="bgt-case-study__info-content">
               <span class="bgt-case-study__info-label">Completion Date</span>
               <strong class="bgt-case-study__info-value">{{ $caseStudy->project->completion_date ? \Carbon\Carbon::parse($caseStudy->project->completion_date)->format('F d, Y') : '—' }}</strong>
             </div>
+          </div>
           </div>
         </div>
         @endif
