@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,6 +17,8 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
+
+        Schema::disableForeignKeyConstraints();
 
         User::factory()->create([
             // 'name' => 'Test User',
@@ -46,7 +49,8 @@ class DatabaseSeeder extends Seeder
         $this->call(StaffTableSeeder::class);
         $this->call(StatesTableSeeder::class);
         $this->call(TestimonialsTableSeeder::class);
-        $this->call(CaseStudySeeder::class);
-        $this->call(CaseStudyDemoSeeder::class);
+        $this->call(CaseStudiesTableSeeder::class);
+
+        Schema::enableForeignKeyConstraints();
     }
 }
