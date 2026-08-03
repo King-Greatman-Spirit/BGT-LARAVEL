@@ -22,7 +22,23 @@ class CaseStudyDemoSeeder extends Seeder
     public function run(): void
     {
         $serviceByName = Service::pluck('id', 'name');
-        $cityId = 1; // Port Harcourt
+
+        $city = \App\Models\Geography\City::where('name', 'Port Harcourt')->first();
+        if (! $city) {
+            $country = \App\Models\Geography\Country::firstOrCreate(
+                ['name' => 'Nigeria'],
+                ['name' => 'Nigeria', 'iso_code' => 'NG']
+            );
+            $state = \App\Models\Geography\State::firstOrCreate(
+                ['name' => 'Rivers'],
+                ['country_id' => $country->id, 'name' => 'Rivers']
+            );
+            $city = \App\Models\Geography\City::firstOrCreate(
+                ['name' => 'Port Harcourt'],
+                ['state_id' => $state->id, 'name' => 'Port Harcourt']
+            );
+        }
+        $cityId = $city->id;
 
         $projects = [
             [

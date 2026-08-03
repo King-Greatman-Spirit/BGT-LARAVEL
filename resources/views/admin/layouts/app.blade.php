@@ -189,6 +189,16 @@
                                 <li class="nav-item"><a href="{{ route('admin.cms.blog.create') }}" class="nav-link @if(Request::routeIs('admin.cms.blog.create')) active @endif"><i class="nav-icon bi bi-circle"></i><p>Add Post</p></a></li>
                             </ul>
                         </li>
+                        <li class="nav-item @if(Request::routeIs('admin.cms.case-studies.*')) menu-open @endif">
+                            <a href="#" class="nav-link @if(Request::routeIs('admin.cms.case-studies.*')) active @endif">
+                                <i class="nav-icon bi bi-journal-richtext"></i>
+                                <p>Case Studies<i class="nav-arrow bi bi-chevron-right"></i></p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item"><a href="{{ route('admin.cms.case-studies.index') }}" class="nav-link @if(Request::routeIs('admin.cms.case-studies.index')) active @endif"><i class="nav-icon bi bi-circle"></i><p>All Case Studies</p></a></li>
+                                <li class="nav-item"><a href="{{ route('admin.cms.case-studies.create') }}" class="nav-link @if(Request::routeIs('admin.cms.case-studies.create')) active @endif"><i class="nav-icon bi bi-circle"></i><p>Add Case Study</p></a></li>
+                            </ul>
+                        </li>
 
                         <li class="nav-header">CONTENT</li>
                         <li class="nav-item @if(Request::routeIs('admin.gallery.*')) menu-open @endif">
