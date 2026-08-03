@@ -115,11 +115,9 @@
               ];
             @endphp
             @foreach($socialLinks as $icon => $url)
-              @if($url && $url !== '#')
               <a class="bgt-contact__social-link bgt-contact__social-link--{{ $socialIconMap[$icon] ?? $icon }}" href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $icon }}">
                 <i class="fa-brands fa-{{ $icon }}"></i>
               </a>
-              @endif
             @endforeach
           </div>
         </div>
