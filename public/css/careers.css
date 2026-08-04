@@ -358,7 +358,7 @@
     background: #f8fafc;
 }
 
-.bgt-gallery-grid {
+.bgt-careers-gallery__grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr 1fr;
     gap: 28px;
@@ -811,7 +811,7 @@
     .bgt-careers-hero__visual {
         order: -1;
     }
-    .bgt-gallery-grid {
+    .bgt-careers-gallery__grid {
         grid-template-columns: 1fr 1fr;
     }
     .bgt-gallery-card--featured {
@@ -842,7 +842,7 @@
     .bgt-stat-divider {
         display: none;
     }
-    .bgt-gallery-grid {
+    .bgt-careers-gallery__grid {
         grid-template-columns: 1fr;
     }
     .bgt-gallery-card--featured {

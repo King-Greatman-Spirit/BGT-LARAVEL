@@ -51,6 +51,8 @@
 <link rel="stylesheet" href="{{ asset('css/blog-listing.css') }}">
 <link rel="stylesheet" href="{{ asset('css/blog-article.css') }}">
 <link rel="stylesheet" href="{{ asset('css/case-studies.css') }}">
+<link rel="stylesheet" href="{{ asset('css/pagination.css') }}">
+<link rel="stylesheet" href="{{ asset('css/faq.css') }}">
 <link rel="stylesheet" href="{{ asset('css/contact.css') }}">
 <link rel="stylesheet" href="{{ asset('css/about-page.css') }}">
 <link rel="stylesheet" href="{{ asset('css/search.css') }}">
@@ -412,6 +414,7 @@
 <script src="{{ asset('js/map.js') }}"></script>
 <script src="{{ asset('js/core.min.js') }}"></script>
 <script src="{{ asset('js/script.js') }}"></script>
+<script src="{{ asset('js/pagination.js') }}"></script>
 <script>
 (function() {
     'use strict';

@@ -96,7 +96,7 @@
         </p>
       </div>
 
-      <div class="bgt-gallery-grid">
+      <div class="bgt-careers-gallery__grid">
         
         <!-- Showcase Card 1 (1.jpeg) -->
         <div class="bgt-gallery-card bgt-gallery-card--featured">
@@ -438,6 +438,8 @@ Oil & Gas Field Operations</div>
       </div>
     </div>
   </section>
+
+@include('public.includes.faq', ['faqCategories' => $faqCategories, 'faqTitleNavy' => 'Careers', 'faqTitleOrange' => 'FAQ', 'faqLabel' => 'Working With Us'])
 
   <!-- CTA BANNER SECTION -->
   <section class="bgt-careers-cta bgt-animate" data-bgt-animate>

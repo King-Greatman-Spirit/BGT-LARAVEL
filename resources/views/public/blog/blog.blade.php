@@ -55,25 +55,7 @@
 
       @if(isset($articles) && $articles instanceof \Illuminate\Pagination\LengthAwarePaginator)
       <div class="bgt-blog-listing__pagination">
-        @if($articles->onFirstPage())
-          <span class="bgt-blog-listing__page bgt-blog-listing__page--prev bgt-blog-listing__page--disabled"><i class="fa-solid fa-chevron-left"></i> Prev</span>
-        @else
-          <a class="bgt-blog-listing__page bgt-blog-listing__page--prev" href="{{ $articles->previousPageUrl() }}"><i class="fa-solid fa-chevron-left"></i> Prev</a>
-        @endif
-
-        @for($num = 1; $num <= $articles->lastPage(); $num++)
-          @if($articles->currentPage() == $num)
-            <span class="bgt-blog-listing__page bgt-blog-listing__page--active">{{ $num }}</span>
-          @else
-            <a class="bgt-blog-listing__page" href="{{ $articles->url($num) }}">{{ $num }}</a>
-          @endif
-        @endfor
-
-        @if($articles->hasMorePages())
-          <a class="bgt-blog-listing__page bgt-blog-listing__page--next" href="{{ $articles->nextPageUrl() }}">Next <i class="fa-solid fa-chevron-right"></i></a>
-        @else
-          <span class="bgt-blog-listing__page bgt-blog-listing__page--next bgt-blog-listing__page--disabled">Next <i class="fa-solid fa-chevron-right"></i></span>
-        @endif
+        @include('public.includes.pagination', ['bgtPaginator' => $articles])
       </div>
       @endif
 

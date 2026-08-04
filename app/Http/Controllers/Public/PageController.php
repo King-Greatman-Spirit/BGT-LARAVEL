@@ -14,6 +14,7 @@ use App\Models\Company\Recognition;
 use App\Models\Cms\Article;
 use App\Models\Cms\CaseStudy;
 use App\Models\Gallery\GalleryItem;
+use App\Models\Faq\FaqCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -42,29 +43,51 @@ class PageController extends Controller
         ));
     }
 
-    public function aboutUs()
+    public function aboutUs(Request $request)
     {
-        $awards = Award::latest()->get();
+        $awards = Award::latest()->paginate(8, ['*'], 'awards_page')->withQueryString();
         $recognitions = Recognition::latest()->get();
         $clients = Client::latest()->get();
         $partners = Partner::latest()->get();
-        return view('public.company.about_us', compact('awards', 'recognitions', 'clients', 'partners'));
+        $faqCategories = $this->faqCategories(['general']);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'ok' => true,
+                'galleries' => [
+                    'awards' => view('public.company.partials.awards-grid', compact('awards'))->render(),
+                ],
+            ]);
+        }
+
+        return view('public.company.about_us', compact('awards', 'recognitions', 'clients', 'partners', 'faqCategories'));
     }
 
-    public function testimonials()
+    public function testimonials(Request $request)
     {
-        $testimonials = Testimonial::latest()->paginate(9);
-        $awards = Award::latest()->get();
+        $testimonials = Testimonial::latest()->paginate(6);
+        $awards = Award::latest()->paginate(8, ['*'], 'awards_page')->withQueryString();
         $partners = Partner::latest()->get();
-        $recognitions = Recognition::limit(6)->get();
+        $recognitions = Recognition::paginate(6, ['*'], 'recognition_page')->withQueryString();
         $clients = Client::latest()->get();
+
+        if ($request->ajax()) {
+            return response()->json([
+                'ok' => true,
+                'galleries' => [
+                    'testimonials-main' => view('public.testimonial.partials.galleries', ['bgtActive' => 'main', 'testimonials' => $testimonials])->render(),
+                    'testimonials-awards' => view('public.testimonial.partials.galleries', ['bgtActive' => 'awards', 'awards' => $awards])->render(),
+                    'testimonials-recognitions' => view('public.testimonial.partials.galleries', ['bgtActive' => 'recognitions', 'recognitions' => $recognitions])->render(),
+                ],
+            ]);
+        }
 
         return view('public.testimonial.testimonials', compact('testimonials', 'awards', 'partners', 'recognitions', 'clients'));
     }
 
     public function blog()
     {
-        $articles = Article::latest()->paginate(10);
+        $articles = Article::latest()->paginate(6);
         return view('public.blog.blog', compact('articles'));
     }
 
@@ -74,12 +97,21 @@ class PageController extends Controller
         return view('public.blog.article', compact('article'));
     }
 
-    public function caseStudies()
+    public function caseStudies(Request $request)
     {
         $caseStudies = CaseStudy::with(['project.client', 'project.city', 'service'])
             ->where('is_published', true)
             ->latest()
-            ->paginate(9);
+            ->paginate(6);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'ok' => true,
+                'galleries' => [
+                    'case-studies' => view('public.case-studies.partials.grid', compact('caseStudies'))->render(),
+                ],
+            ]);
+        }
 
         return view('public.case-studies.index', compact('caseStudies'));
     }
@@ -107,7 +139,8 @@ class PageController extends Controller
     public function contactUs()
     {
         $services = Service::orderBy('name')->get();
-        return view('public.enquiry.contact_us', compact('services'));
+        $faqCategories = $this->faqCategories(['general']);
+        return view('public.enquiry.contact_us', compact('services', 'faqCategories'));
     }
 
     public function storeLead(Request $request)
@@ -167,18 +200,39 @@ class PageController extends Controller
 
     public function careers()
     {
-        return view('public.enquiry.careers');
+        $faqCategories = $this->faqCategories(['careers']);
+        return view('public.enquiry.careers', compact('faqCategories'));
     }
 
-    public function gallery()
+    public function gallery(Request $request)
     {
-        $awards = Recognition::all();
-        $our_excellence = Award::all();
-        
-        $sites_visits = GalleryItem::where('event_type', 'Site Visits & Field Operations')->latest()->get();
-        $conferences = GalleryItem::where('event_type', 'BGT Executives at Conferences')->latest()->get();
-        $base_visits = GalleryItem::where('event_type', 'BGT Base Visit Highlights')->latest()->get();
-        $hand_shakes = GalleryItem::where('event_type', 'Celebrating Distinction')->latest()->get();
+        $awards = Recognition::latest()->paginate(6, ['*'], 'awards_page')->withQueryString();
+        $our_excellence = Award::latest()->paginate(6, ['*'], 'excellence_page')->withQueryString();
+
+        $sites_visits = GalleryItem::where('event_type', 'Site Visits & Field Operations')->latest()->paginate(6, ['*'], 'visits_page')->withQueryString();
+        $conferences = GalleryItem::where('event_type', 'BGT Executives at Conferences')->latest()->paginate(6, ['*'], 'conferences_page')->withQueryString();
+        $base_visits = GalleryItem::where('event_type', 'BGT Base Visit Highlights')->latest()->paginate(6, ['*'], 'base_visits_page')->withQueryString();
+        $hand_shakes = GalleryItem::where('event_type', 'Celebrating Distinction')->latest()->paginate(6, ['*'], 'distinction_page')->withQueryString();
+
+        if ($request->ajax()) {
+            $galleries = [];
+            foreach ([
+                'excellence' => $our_excellence,
+                'awards' => $awards,
+                'visits' => $sites_visits,
+                'conferences' => $conferences,
+                'base_visits' => $base_visits,
+                'distinction' => $hand_shakes,
+            ] as $category => $paginator) {
+                $galleries[$category] = view('public.gallery.partials.items-pagination', [
+                    'bgtItems' => $paginator,
+                    'bgtPaginator' => $paginator,
+                    'bgtCategory' => $category,
+                ])->render();
+            }
+
+            return response()->json(['ok' => true, 'galleries' => $galleries]);
+        }
 
         return view('public.gallery.gallery', compact(
             'awards', 'our_excellence', 'sites_visits', 'conferences', 'base_visits', 'hand_shakes'
@@ -191,25 +245,54 @@ class PageController extends Controller
         return view('public.project.project', compact('project'));
     }
 
-    public function service($slug)
+    public function service(Request $request, $slug)
     {
         $service = Service::with('processes')->where('slug', $slug)->firstOrFail();
         $service_processes = $service->processes;
-        $recognitions = Recognition::latest()->get();
-        $sites_visits = GalleryItem::where('event_type', 'site-visit')->latest()->get();
+        $recognitions = Recognition::latest()->paginate(6, ['*'], 'recognition_page')->withQueryString();
+        $sites_visits = GalleryItem::where('event_type', 'Site Visits & Field Operations')->latest()->paginate(6, ['*'], 'site_visits_page')->withQueryString();
+
+        if ($request->ajax()) {
+            return response()->json([
+                'ok' => true,
+                'galleries' => [
+                    'service-recognitions' => view('public.service.partials.galleries', ['bgtActive' => 'recognitions', 'recognitions' => $recognitions])->render(),
+                    'service-sites' => view('public.service.partials.galleries', ['bgtActive' => 'sites', 'sites_visits' => $sites_visits])->render(),
+                ],
+            ]);
+        }
 
         return view('public.service.service', compact('service', 'service_processes', 'recognitions', 'sites_visits'));
     }
 
-    public function products()
+    public function products(Request $request)
     {
-        $services = Service::latest()->get();
-        return view('public.service.products', compact('services'));
+        $services = Service::latest()->paginate(8);
+        $faqCategories = $this->faqCategories(['our-services']);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'ok' => true,
+                'galleries' => [
+                    'products' => view('public.service.partials.products-grid', compact('services'))->render(),
+                ],
+            ]);
+        }
+
+        return view('public.service.products', compact('services', 'faqCategories'));
     }
 
     public function awardShow(Award $award)
     {
         $awards = Award::latest()->take(4)->get();
         return view('public.award.show', compact('award', 'awards'));
+    }
+
+    private function faqCategories(array $slugs)
+    {
+        return FaqCategory::with('questions')
+            ->whereIn('slug', $slugs)
+            ->orderBy('id')
+            ->get();
     }
 }

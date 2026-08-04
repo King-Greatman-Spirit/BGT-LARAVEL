@@ -47,9 +47,11 @@
 <section class="bgt-values bgt-animate" data-bgt-animate>
   <div class="container">
     <div class="bgt-awards__header">
+      <span class="bgt-values__eyebrow">The BGT Way</span>
       <h2 class="bgt-awards__title">
         <span class="bgt-awards__title--navy">What We </span><span class="bgt-awards__title--orange">Stand For</span>
       </h2>
+      <p class="bgt-values__subtitle">The principles that guide our people, our work, and our commitment to excellence.</p>
     </div>
 
     @php $pdf = asset('documents/BGT-corporate-profile.pdf'); @endphp
@@ -58,6 +60,7 @@
       <div class="bgt-values__cards">
 
         <div class="bgt-values__card" data-node="0">
+          <span class="bgt-values__card-index">01</span>
           <img class="bgt-values__card-image" src="{{ asset('images/about/vision.jpg') }}" alt="Vision" loading="lazy" />
           <h3 class="bgt-values__card-title">Our Vision</h3>
           <div class="bgt-values__preview">
@@ -73,6 +76,7 @@
         </div>
 
         <div class="bgt-values__card" data-node="1">
+          <span class="bgt-values__card-index">02</span>
           <img class="bgt-values__card-image" src="{{ asset('images/about/miss.jpg') }}" alt="Mission" loading="lazy" />
           <h3 class="bgt-values__card-title">Our Mission</h3>
           <div class="bgt-values__preview">
@@ -97,6 +101,7 @@
         </div>
 
         <div class="bgt-values__card" data-node="2">
+          <span class="bgt-values__card-index">03</span>
           <img class="bgt-values__card-image" src="{{ asset('images/about/corevalue.jpg') }}" alt="Core Values" loading="lazy" />
           <h3 class="bgt-values__card-title">Our Core Values</h3>
           <div class="bgt-values__preview">
@@ -104,7 +109,7 @@
               <li>Honesty</li>
               <li>Reliability</li>
               <li>Team Spirit</li>
-              <li>Obedience</li>
+              <li>Obedience...</li>
             </ul>
             <button class="bgt-values__read-more" type="button" data-expand>+ More <i class="fa-solid fa-chevron-down"></i></button>
           </div>
@@ -126,7 +131,7 @@
 
       </div>
 
-      <div class="bgt-values__cta" style="margin-top: 40px;">
+      <div class="bgt-values__cta">
         <a class="bgt-btn bgt-btn--primary" href="{{ $pdf }}" target="_blank">
           View Corporate Profile <i class="fa-solid fa-arrow-right"></i>
         </a>
@@ -161,18 +166,8 @@
       </h2>
     </div>
     @if(isset($awards))
-      <div class="bgt-awards__grid">
-        @foreach($awards as $award)
-        <a class="bgt-awards__card" href="{{ route('award.show', $award->id) }}">
-          <div class="bgt-awards__card-image">
-            <img src="{{ Storage::disk('r2')->url($award->image) }}" loading="lazy" alt="{{ $award->name ?? '' }}" width="481" height="383"/>
-            <div class="bgt-awards__card-overlay">
-              <h3 class="bgt-awards__card-title">{{ $award->name ?? '' }}</h3>
-              <span class="bgt-awards__card-btn">View More <i class="fa-solid fa-arrow-right"></i></span>
-            </div>
-          </div>
-        </a>
-        @endforeach
+      <div data-ajax-gallery-container="awards">
+        @include('public.company.partials.awards-grid', ['awards' => $awards])
       </div>
     @endif
   </div>
@@ -291,6 +286,8 @@
     </div>
   </div>
 </section>
+
+@include('public.includes.faq', ['faqCategories' => $faqCategories])
 
 </div>
 

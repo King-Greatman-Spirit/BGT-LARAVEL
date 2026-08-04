@@ -47,23 +47,9 @@
             <span class="bgt-gallery-grid__title--navy">Celebrating O</span><span class="bgt-gallery-grid__title--orange">ur Excellence</span>
           </h2>
         </div>
-        @if(isset($our_excellence))
-        <div class="bgt-gallery-grid__items">
-          @foreach($our_excellence as $item)
-          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($item->image) }}" data-lightgallery="item" data-sub-html="{{ $item->name ?? '' }}">
-            <img src="{{ Storage::disk('r2')->url($item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}"/>
-            <div class="bgt-gallery-grid__overlay">
-              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
-            </div>
-            @if($item->name)
-            <div class="bgt-gallery-grid__label">
-              <p class="bgt-gallery-grid__label-text">{{ $item->name }}</p>
-            </div>
-            @endif
-          </a>
-          @endforeach
+        <div data-ajax-gallery-container="excellence">
+          @include('public.gallery.partials.items-pagination', ['bgtItems' => $our_excellence, 'bgtPaginator' => $our_excellence, 'bgtCategory' => 'excellence'])
         </div>
-        @endif
       </div>
 
       {{-- Industry Awards & Recognitions --}}
@@ -75,23 +61,9 @@
             <span class="bgt-gallery-grid__title--navy"> & Recog</span><span class="bgt-gallery-grid__title--orange">nitions</span>
           </h2>
         </div>
-        @if(isset($awards))
-        <div class="bgt-gallery-grid__items">
-          @foreach($awards as $item)
-          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($item->image) }}" data-lightgallery="item" data-sub-html="{{ $item->name ?? '' }}">
-            <img src="{{ Storage::disk('r2')->url($item->image) }}" loading="lazy" alt="{{ $item->name ?? '' }}"/>
-            <div class="bgt-gallery-grid__overlay">
-              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
-            </div>
-            @if($item->name)
-            <div class="bgt-gallery-grid__label">
-              <p class="bgt-gallery-grid__label-text">{{ $item->name }}</p>
-            </div>
-            @endif
-          </a>
-          @endforeach
+        <div data-ajax-gallery-container="awards">
+          @include('public.gallery.partials.items-pagination', ['bgtItems' => $awards, 'bgtPaginator' => $awards, 'bgtCategory' => 'awards'])
         </div>
-        @endif
       </div>
 
       {{-- Site Visits & Field Operations --}}
@@ -103,23 +75,9 @@
             <span class="bgt-gallery-grid__title--navy">& Field Op</span><span class="bgt-gallery-grid__title--orange">erations</span>
           </h2>
         </div>
-        @if(isset($sites_visits))
-        <div class="bgt-gallery-grid__items">
-          @foreach($sites_visits as $site)
-          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($site->image) }}" data-lightgallery="item" data-sub-html="{{ $site->name ?? '' }}">
-            <img src="{{ Storage::disk('r2')->url($site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}"/>
-            <div class="bgt-gallery-grid__overlay">
-              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
-            </div>
-            @if($site->name)
-            <div class="bgt-gallery-grid__label">
-              <p class="bgt-gallery-grid__label-text">{{ $site->name }}</p>
-            </div>
-            @endif
-          </a>
-          @endforeach
+        <div data-ajax-gallery-container="visits">
+          @include('public.gallery.partials.items-pagination', ['bgtItems' => $sites_visits, 'bgtPaginator' => $sites_visits, 'bgtCategory' => 'visits'])
         </div>
-        @endif
       </div>
 
       {{-- BGT Executives at Conferences --}}
@@ -130,23 +88,9 @@
             <span class="bgt-gallery-grid__title--orange"> at Conf</span><span class="bgt-gallery-grid__title--navy">erences</span>
           </h2>
         </div>
-        @if(isset($conferences))
-        <div class="bgt-gallery-grid__items">
-          @foreach($conferences as $con)
-          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($con->image) }}" data-lightgallery="item" data-sub-html="{{ $con->name ?? '' }}">
-            <img src="{{ Storage::disk('r2')->url($con->image) }}" loading="lazy" alt="{{ $con->name ?? '' }}"/>
-            <div class="bgt-gallery-grid__overlay">
-              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
-            </div>
-            @if($con->name)
-            <div class="bgt-gallery-grid__label">
-              <p class="bgt-gallery-grid__label-text">{{ $con->name }}</p>
-            </div>
-            @endif
-          </a>
-          @endforeach
+        <div data-ajax-gallery-container="conferences">
+          @include('public.gallery.partials.items-pagination', ['bgtItems' => $conferences, 'bgtPaginator' => $conferences, 'bgtCategory' => 'conferences'])
         </div>
-        @endif
       </div>
 
       {{-- BGT Base Visit Highlights --}}
@@ -157,23 +101,9 @@
             <span class="bgt-gallery-grid__title--navy"> Bas</span><span class="bgt-gallery-grid__title--orange">e Visit High</span><span class="bgt-gallery-grid__title--navy">lights</span>
           </h2>
         </div>
-        @if(isset($base_visits))
-        <div class="bgt-gallery-grid__items">
-          @foreach($base_visits as $base)
-          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($base->image) }}" data-lightgallery="item" data-sub-html="{{ $base->name ?? '' }}">
-            <img src="{{ Storage::disk('r2')->url($base->image) }}" loading="lazy" alt="{{ $base->name ?? '' }}"/>
-            <div class="bgt-gallery-grid__overlay">
-              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
-            </div>
-            @if($base->name)
-            <div class="bgt-gallery-grid__label">
-              <p class="bgt-gallery-grid__label-text">{{ $base->name }}</p>
-            </div>
-            @endif
-          </a>
-          @endforeach
+        <div data-ajax-gallery-container="base_visits">
+          @include('public.gallery.partials.items-pagination', ['bgtItems' => $base_visits, 'bgtPaginator' => $base_visits, 'bgtCategory' => 'base_visits'])
         </div>
-        @endif
       </div>
 
       {{-- Celebrating Distinction --}}
@@ -184,23 +114,9 @@
             <span class="bgt-gallery-grid__title--orange"> Distinction</span>
           </h2>
         </div>
-        @if(isset($hand_shakes))
-        <div class="bgt-gallery-grid__items">
-          @foreach($hand_shakes as $hand)
-          <a class="bgt-gallery-grid__card" href="{{ Storage::disk('r2')->url($hand->image) }}" data-lightgallery="item" data-sub-html="{{ $hand->name ?? '' }}">
-            <img src="{{ Storage::disk('r2')->url($hand->image) }}" loading="lazy" alt="{{ $hand->name ?? '' }}"/>
-            <div class="bgt-gallery-grid__overlay">
-              <span class="bgt-gallery-grid__icon"><i class="fa-solid fa-expand"></i></span>
-            </div>
-            @if($hand->name)
-            <div class="bgt-gallery-grid__label">
-              <p class="bgt-gallery-grid__label-text">{{ $hand->name }}</p>
-            </div>
-            @endif
-          </a>
-          @endforeach
+        <div data-ajax-gallery-container="distinction">
+          @include('public.gallery.partials.items-pagination', ['bgtItems' => $hand_shakes, 'bgtPaginator' => $hand_shakes, 'bgtCategory' => 'distinction'])
         </div>
-        @endif
       </div>
 
     </div>
@@ -224,17 +140,37 @@
         });
     }
 
-    // Initialise: "All" is active by default, showing every category on load
-    var activePill = document.querySelector('.bgt-gallery-filters__pill.active');
-    if (activePill) {
-        applyFilter(activePill.getAttribute('data-filter'));
+    function setActivePill(filter) {
+        pills.forEach(function(p) {
+            p.classList.toggle('active', p.getAttribute('data-filter') === filter);
+        });
     }
+
+    function updateUrl(filter) {
+        var url = new URL(window.location.href);
+        if (filter === 'all') {
+            url.searchParams.delete('filter');
+        } else {
+            url.searchParams.set('filter', filter);
+        }
+        history.replaceState({}, '', url.toString());
+    }
+
+    function initialFilter() {
+        return new URL(window.location.href).searchParams.get('filter') || 'all';
+    }
+
+    // Initialise: active pill on load, or "All" by default. Keeps pagination state after reload.
+    var initial = initialFilter();
+    setActivePill(initial);
+    applyFilter(initial);
 
     pills.forEach(function(pill) {
         pill.addEventListener('click', function() {
-            pills.forEach(function(p) { p.classList.remove('active'); });
-            this.classList.add('active');
-            applyFilter(this.getAttribute('data-filter'));
+            var filter = this.getAttribute('data-filter');
+            setActivePill(filter);
+            updateUrl(filter);
+            applyFilter(filter);
         });
     });
 })();
