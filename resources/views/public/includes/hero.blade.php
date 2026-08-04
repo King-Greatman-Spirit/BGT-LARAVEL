@@ -51,7 +51,7 @@ $slides = [
                                 <div class="bgt-hero__trust" data-caption-animate="fadeInUpSmall" data-caption-delay="600">
                                     <span class="bgt-hero__trust-item"><i class="fas fa-trophy"></i> 25+ Years of Excellence</span>
                                     <span class="bgt-hero__trust-item"><i class="fas fa-certificate"></i> ISO Certified</span>
-                                    <span class="bgt-hero__trust-item"><i class="fas fa-check-circle"></i> 500+ Successful Projects</span>
+                                    <span class="bgt-hero__trust-item"><i class="fas fa-check-circle"></i> 180+ Successful Projects</span>
                                     <span class="bgt-hero__trust-item"><i class="fas fa-globe"></i> Trusted Globally</span>
                                 </div>
                             </div>
