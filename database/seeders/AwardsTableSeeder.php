@@ -163,6 +163,15 @@ class AwardsTableSeeder extends Seeder
                 'created_at' => '2026-07-13 15:56:03',
                 'updated_at' => '2026-07-13 15:56:03',
             ),
+            16 => 
+            array (
+                'id' => 17,
+                'name' => '2026 Resonance Recognision award of Speaking Up, Competence, Ethics & Compliance',
+                'description' => 'Resonance Recognision award of Speaking Up, Competence, Ethics & Compliance',
+                'image' => 'awards/grtyeoZ4HQNf5sUfM1xFbehHa6vaFccsfhzEthrg.jpg',
+                'created_at' => '2026-08-04 08:42:59',
+                'updated_at' => '2026-08-04 08:45:25',
+            ),
         ));
         
         

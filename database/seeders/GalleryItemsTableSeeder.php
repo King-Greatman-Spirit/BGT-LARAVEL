@@ -829,6 +829,16 @@ class GalleryItemsTableSeeder extends Seeder
                 'created_at' => '2026-07-14 10:30:22',
                 'updated_at' => '2026-07-14 10:30:22',
             ),
+            81 => 
+            array (
+                'id' => 103,
+                'title' => 'Resonance Recognision award of Speaking Up, Competence, Ethics & Compliance',
+                'image' => 'gallery/industry_awards/GRUMos9K8E9WG0WUCYOnggw0Bza6gsUbLNyVEWL1.jpg',
+                'event_type' => 'Industry Awards & Recognitions',
+                'date' => '2026-07-25',
+                'created_at' => '2026-08-04 08:48:41',
+                'updated_at' => '2026-08-04 08:48:41',
+            ),
         ));
         
         

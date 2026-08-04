@@ -80,13 +80,13 @@
 }
 
 .bgt-testimonials__card-image {
-    width: 52px;
+    /* width: 52px; */
     height: 52px;
-    border-radius: 50%;
+    /* border-radius: 50%; */
     object-fit: cover;
     object-position: center top;
     flex-shrink: 0;
-    border: 2px solid var(--bgt-orange);
+    /* border: 2px solid var(--bgt-orange); */
 }
 
 .bgt-testimonials__card-meta {

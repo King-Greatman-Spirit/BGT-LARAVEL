@@ -344,18 +344,6 @@ class PartnersTableSeeder extends Seeder
         'created_at' => '2026-07-13 16:14:49',
         'updated_at' => '2026-07-13 16:14:49',
     ),
-    27 => 
-    array (
-        'id' => 28,
-        'name' => 'Shell',
-        'slug' => 'shell',
-        'logo' => 'partners/shell.png',
-        'link' => 'https://www.shell.com/',
-        'description' => 'Shell is a global group of energy and petrochemical companies with
-  a large footprint in Nigerian oil and gas operations.',
-        'created_at' => '2026-07-13 16:14:49',
-        'updated_at' => '2026-07-13 16:14:49',
-    ),
 ));
         
         

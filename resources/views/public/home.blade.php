@@ -190,7 +190,7 @@
                src="{{ Storage::disk('r2')->url($testimonial->image ?? '') }}"
                loading="lazy"
                alt="{{ $testimonial->name ?? '' }}"
-               width="52" height="52"/>
+                height="52"/>
           <div class="bgt-testimonials__card-meta">
             <span class="bgt-testimonials__card-name">{{ $testimonial->name ?? '' }}</span>
             @if($testimonial->position)
