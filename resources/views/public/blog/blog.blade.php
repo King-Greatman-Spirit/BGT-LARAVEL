@@ -26,47 +26,13 @@
         <span class="bgt-blog-listing__title--navy">Latest </span>
         <span class="bgt-blog-listing__title--orange">News</span>
       </h2>
+
+      @include('public.includes.search-bar')
     </div>
 
-    @if(isset($articles) && count($articles) > 0)
-      <div class="bgt-blog-listing__grid">
-        @foreach($articles as $article)
-        <article class="bgt-blog-listing__card">
-          <a class="bgt-blog-listing__card-image" href="{{ route('article', $article->slug) }}">
-            <img src="{{ Storage::disk('r2')->url($article->image) }}" loading="lazy" alt="{{ $article->title ?? '' }}" />
-          </a>
-          <div class="bgt-blog-listing__card-body">
-            <time class="bgt-blog-listing__card-date" datetime="{{ $article->created_at ?? '' }}">{{ \Carbon\Carbon::parse($article->created_at ?? '')->format('F d, Y') }}</time>
-            <h3 class="bgt-blog-listing__card-title">
-              <a href="{{ route('article', $article->slug) }}">{{ $article->title ?? '' }}</a>
-            </h3>
-            <div class="bgt-blog-listing__card-meta">
-              @if(isset($article->author))
-              <span class="bgt-blog-listing__card-author">
-                <i class="fa-regular fa-user"></i> {{ $article->author->name ?? '' }}
-              </span>
-              @endif
-            </div>
-            <a class="bgt-blog-listing__card-btn" href="{{ route('article', $article->slug) }}">Read More</a>
-          </div>
-        </article>
-        @endforeach
-      </div>
-
-      @if(isset($articles) && $articles instanceof \Illuminate\Pagination\LengthAwarePaginator)
-      <div class="bgt-blog-listing__pagination">
-        @include('public.includes.pagination', ['bgtPaginator' => $articles])
-      </div>
-      @endif
-
-    @else
-      <div class="bgt-blog-listing__empty">
-        <div class="bgt-blog-listing__empty-icon"><i class="fa-regular fa-newspaper"></i></div>
-        <h2 class="bgt-blog-listing__empty-title">No Articles Found</h2>
-        <p class="bgt-blog-listing__empty-text">There are no blog posts available at this time. Please check back later.</p>
-        <a class="bgt-btn bgt-btn--primary" href="{{ route('home') }}">Back to Home</a>
-      </div>
-    @endif
+    <div data-ajax-gallery-container="blog">
+      @include('public.blog.partials.grid', compact('articles'))
+    </div>
 
   </div>
 </section>

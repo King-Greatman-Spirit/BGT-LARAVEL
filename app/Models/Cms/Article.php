@@ -23,4 +23,28 @@ class Article extends Model
     {
         return $this->belongsTo(Author::class);
     }
+
+    /**
+     * Scope a query to only include articles matching the given search term.
+     * Case-insensitive, partial-match search over the title and content.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder<\App\Models\Cms\Article>  $query
+     * @return \Illuminate\Database\Eloquent\Builder<\App\Models\Cms\Article>
+     */
+    public function scopeSearch($query, $term)
+    {
+        $term = trim((string) $term);
+
+        if ($term === '') {
+            return $query;
+        }
+
+        $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\%', '\_'], $term);
+        $needle = '%'.mb_strtolower($escaped).'%';
+
+        return $query->where(function ($builder) use ($needle) {
+            $builder->whereRaw('LOWER(title) LIKE ?', [$needle])
+                ->orWhereRaw('LOWER(content) LIKE ?', [$needle]);
+        });
+    }
 }

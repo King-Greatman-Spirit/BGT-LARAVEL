@@ -243,6 +243,62 @@
     margin: 0 0 24px;
 }
 
+/* --- Search Bar --- */
+.bgt-blog-listing__search {
+    display: flex;
+    align-items: stretch;
+    width: 300px;
+    max-width: 100%;
+    background: #fff;
+    border: 2px solid var(--bgt-gray-200);
+    border-radius: 56px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bgt-blog-listing__search:focus-within {
+    border-color: var(--bgt-orange);
+    box-shadow: 0 0 0 4px rgb(245 166 63 / 0.08), 0 4px 24px rgb(0 0 0 / 0.04);
+}
+
+.bgt-blog-listing__search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 6px 12px 22px;
+    line-height: 22px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--bgt-text);
+}
+
+.bgt-blog-listing__search-input::placeholder {
+    color: var(--bgt-gray-400);
+}
+
+.bgt-blog-listing__search-btn {
+    flex-shrink: 0;
+    align-self: stretch;
+    width: 46px;
+    border: none;
+    background: var(--bgt-navy);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.bgt-blog-listing__search-btn:hover {
+    background: var(--bgt-orange);
+}
+
 @media (max-width: 1023px) {
     .bgt-blog-listing__grid {
         grid-template-columns: repeat(2, 1fr);

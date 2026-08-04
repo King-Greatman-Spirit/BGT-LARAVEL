@@ -38,13 +38,9 @@ Route::get('/privacy-policy', function () {
     return view('public.privacy-policy');
 })->name('privacy_policy');
 
-Route::get('/search', function () {
-    return view('public.search-results');
-})->name('search');
+Route::get('/search', [PageController::class, 'search'])->name('search');
 
-Route::get('/search-results', function () {
-    return view('public.search-results');
-})->name('search-results');
+Route::get('/search-results', [PageController::class, 'search'])->name('search-results');
 
 // Newsletter subscription
 Route::post('/subscribe', function () {
