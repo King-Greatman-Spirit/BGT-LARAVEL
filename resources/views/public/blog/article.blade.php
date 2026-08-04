@@ -57,10 +57,7 @@
       <aside class="bgt-article__aside">
         <div class="bgt-article__widget">
           <h3 class="bgt-article__widget-title"><i class="fa-solid fa-search"></i> Search</h3>
-          <form class="bgt-article__search-form" action="{{ route('search') }}" method="GET">
-            <input class="bgt-article__search-input" type="text" name="keyword" placeholder="Search in blog..." autocomplete="off" required>
-            <button class="bgt-article__search-btn" type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-          </form>
+          @include('public.includes.search-bar')
         </div>
 
         <div class="bgt-article__widget">

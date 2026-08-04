@@ -176,50 +176,6 @@
     color: var(--bgt-orange);
 }
 
-.bgt-article__search-form {
-    position: relative;
-}
-
-.bgt-article__search-input {
-    width: 100%;
-    padding: 12px 46px 12px 18px;
-    border: 2px solid var(--bgt-gray-200);
-    border-radius: 50px;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 14px;
-    color: var(--bgt-text);
-    background: var(--bgt-gray-50);
-    transition: all 0.25s ease;
-}
-
-.bgt-article__search-input:focus {
-    outline: none;
-    border-color: var(--bgt-orange);
-    background: #fff;
-    box-shadow: 0 0 0 4px rgb(245 166 63 / 0.1);
-}
-
-.bgt-article__search-btn {
-    position: absolute;
-    right: 4px;
-    top: 4px;
-    width: 38px;
-    height: 38px;
-    border: none;
-    background: var(--bgt-navy);
-    color: #fff;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.25s ease;
-}
-
-.bgt-article__search-btn:hover {
-    background: var(--bgt-orange);
-}
-
 .bgt-article__services {
     list-style: none;
     padding: 0;

@@ -85,10 +85,44 @@ class PageController extends Controller
         return view('public.testimonial.testimonials', compact('testimonials', 'awards', 'partners', 'recognitions', 'clients'));
     }
 
-    public function blog()
+    public function blog(Request $request)
     {
-        $articles = Article::latest()->paginate(6);
+        $articles = Article::with('author')->latest()->paginate(6);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'ok' => true,
+                'galleries' => [
+                    'blog' => view('public.blog.partials.grid', compact('articles'))->render(),
+                ],
+            ]);
+        }
+
         return view('public.blog.blog', compact('articles'));
+    }
+
+    public function search(Request $request)
+    {
+        $term = trim((string) $request->input('s', $request->input('keyword', '')));
+
+        $articles = Article::with('author')
+            ->search($term)
+            ->latest()
+            ->paginate(6)
+            ->withQueryString();
+
+        if ($request->ajax()) {
+            return response()->json([
+                'ok' => true,
+                'term' => $term,
+                'total' => $articles->total(),
+                'galleries' => [
+                    'search-results' => view('public.blog.partials.grid', compact('articles'))->render(),
+                ],
+            ]);
+        }
+
+        return view('public.search-results', compact('articles', 'term'));
     }
 
     public function article($slug)

@@ -9,27 +9,33 @@
 }
 
 .bgt-search__bar {
-    position: relative;
+    display: flex;
+    align-items: stretch;
+    background: #fff;
+    border: 2px solid var(--bgt-gray-200);
+    border-radius: 56px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bgt-search__bar:focus-within {
+    border-color: var(--bgt-orange);
+    box-shadow: 0 0 0 4px rgb(245 166 63 / 0.08), 0 4px 24px rgb(0 0 0 / 0.04);
 }
 
 .bgt-search__input {
-    width: 100%;
-    padding: 16px 56px 16px 24px;
-    border: 2px solid var(--bgt-gray-200);
-    border-radius: 56px;
+    flex: 1;
+    min-width: 0;
+    padding: 16px 6px 16px 24px;
+    line-height: 24px;
+    border: none;
+    outline: none;
+    background: transparent;
     font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
     font-weight: 400;
     color: var(--bgt-text);
-    background: #fff;
-    transition: all 0.3s ease;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
-}
-
-.bgt-search__input:focus {
-    outline: none;
-    border-color: var(--bgt-orange);
-    box-shadow: 0 0 0 4px rgb(245 166 63 / 0.08), 0 4px 24px rgb(0 0 0 / 0.04);
 }
 
 .bgt-search__input::placeholder {
@@ -37,28 +43,22 @@
 }
 
 .bgt-search__submit {
-    position: absolute;
-    right: 6px;
-    top: 6px;
-    width: 44px;
-    height: 44px;
+    flex-shrink: 0;
+    align-self: stretch;
+    width: 56px;
     border: none;
     background: var(--bgt-navy);
     color: #fff;
-    border-radius: 50%;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 16px;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 12px rgb(0 0 91 / 0.2);
+    transition: background 0.3s ease;
 }
 
 .bgt-search__submit:hover {
     background: var(--bgt-orange);
-    transform: scale(1.05);
-    box-shadow: 0 6px 20px rgb(245 166 63 / 0.35);
 }
 
 /* --- Results --- */
@@ -175,6 +175,12 @@
     margin: 0 0 24px;
 }
 
+.bgt-search__back {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
 @media (max-width: 767px) {
     .bgt-search {
         padding: 28px 0 40px;
@@ -183,8 +189,12 @@
         margin-bottom: 32px;
     }
     .bgt-search__input {
-        padding: 14px 50px 14px 18px;
+        padding: 14px 6px 14px 18px;
+        line-height: 24px;
         font-size: 15px;
+    }
+    .bgt-search__submit {
+        width: 52px;
     }
     .bgt-search__result {
         padding: 22px 20px;
