@@ -29,30 +29,13 @@
       <p class="bgt-products__subtitle">Integrated engineering, procurement, and project management solutions across the upstream, midstream, and downstream oil &amp; gas sectors.</p>
     </div>
 
-    <div class="bgt-products__grid">
-      @foreach($services as $service)
-      <a class="bgt-products__card" href="{{ route('service', $service->slug) }}">
-        <div class="bgt-products__card-image">
-          <img src="{{ Storage::disk('r2')->url($service->image) }}" loading="lazy" alt="{{ $service->name }}"/>
-        </div>
-        <div class="bgt-products__card-body">
-          <h3 class="bgt-products__card-title">{{ $service->name }}</h3>
-          @if($service->description)
-          <p class="bgt-products__card-desc">{{ Str::limit($service->description, 90) }}</p>
-          @endif
-          <span class="bgt-products__card-btn">View Details <i class="fa-solid fa-arrow-right"></i></span>
-        </div>
-      </a>
-      @endforeach
+    <div data-ajax-gallery-container="products">
+      @include('public.service.partials.products-grid', ['services' => $services])
     </div>
-
-    @if($services instanceof \Illuminate\Pagination\LengthAwarePaginator)
-    <div class="bgt-products__pagination">
-      {{ $services->links() }}
-    </div>
-    @endif
   </div>
 </section>
+
+@include('public.includes.faq', ['faqCategories' => $faqCategories])
 
 </div>
 @endsection

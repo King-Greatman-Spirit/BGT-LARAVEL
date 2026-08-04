@@ -1,0 +1,91 @@
+/* ============================================================
+   BGT Pagination - Shared component
+   ============================================================ */
+
+.bgt-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+}
+
+.bgt-pagination__page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--bgt-gray-500);
+    background: #fff;
+    border: 1px solid var(--bgt-gray-200);
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.bgt-pagination__page:hover {
+    border-color: var(--bgt-orange);
+    color: var(--bgt-orange);
+    background: rgb(245 166 63 / 0.05);
+}
+
+.bgt-pagination__page--active {
+    background: var(--bgt-navy);
+    border-color: var(--bgt-navy);
+    color: #fff;
+}
+
+.bgt-pagination__page--active:hover {
+    background: var(--bgt-navy);
+    border-color: var(--bgt-navy);
+    color: #fff;
+}
+
+.bgt-pagination__page--prev,
+.bgt-pagination__page--next {
+    gap: 6px;
+}
+
+.bgt-pagination__page--disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Loading state (applied while an AJAX page load is in flight) */
+.bgt-pagination--loading {
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+.bgt-pagination--loading .bgt-pagination__page--active {
+    animation: bgt-pagination-pulse 1s ease-in-out infinite;
+}
+
+@keyframes bgt-pagination-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+/* AJAX gallery containers swap content in place; keep cards above content below */
+[data-ajax-gallery-container] > [data-ajax-items] {
+    will-change: min-height;
+}
+
+
+@media (max-width: 767px) {
+    .bgt-pagination {
+        gap: 6px;
+        margin-top: 36px;
+    }
+    .bgt-pagination__page {
+        min-width: 38px;
+        height: 38px;
+        font-size: 13px;
+    }
+}

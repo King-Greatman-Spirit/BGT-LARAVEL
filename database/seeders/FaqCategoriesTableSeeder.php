@@ -22,8 +22,24 @@ class FaqCategoriesTableSeeder extends Seeder
             0 => 
             array (
                 'id' => 1,
-                'name' => 'test',
-                'slug' => 'test',
+                'name' => 'General',
+                'slug' => 'general',
+                'created_at' => '2026-06-10 13:57:03',
+                'updated_at' => '2026-06-10 13:57:03',
+            ),
+            1 => 
+            array (
+                'id' => 2,
+                'name' => 'Our Services',
+                'slug' => 'our-services',
+                'created_at' => '2026-06-10 13:57:03',
+                'updated_at' => '2026-06-10 13:57:03',
+            ),
+            2 => 
+            array (
+                'id' => 3,
+                'name' => 'Careers',
+                'slug' => 'careers',
                 'created_at' => '2026-06-10 13:57:03',
                 'updated_at' => '2026-06-10 13:57:03',
             ),

@@ -160,19 +160,8 @@
         <span class="bgt-service-recognitions__title--orange"> &amp; Recognitions</span>
       </h2>
     </div>
-    <div class="bgt-service-recognitions__grid">
-      @foreach($recognitions as $recognition)
-      <div class="bgt-service-recognitions__card">
-        <div class="bgt-service-recognitions__card-image">
-          <img src="{{ Storage::disk('r2')->url($recognition->image) }}" loading="lazy" alt="{{ $recognition->name ?? '' }}"/>
-          <div class="bgt-service-recognitions__card-overlay">
-            @if($recognition->name)
-            <span class="bgt-service-recognitions__card-name">{{ $recognition->name }}</span>
-            @endif
-          </div>
-        </div>
-      </div>
-      @endforeach
+    <div data-ajax-gallery-container="service-recognitions">
+      @include('public.service.partials.galleries', ['bgtActive' => 'recognitions', 'recognitions' => $recognitions])
     </div>
   </div>
 </section>
@@ -188,12 +177,8 @@
         <span class="bgt-service-sites__title--orange"> &amp; Field Operations</span>
       </h2>
     </div>
-    <div class="bgt-service-sites__grid">
-      @foreach($sites_visits as $site)
-      <div class="bgt-service-sites__card">
-        <img src="{{ Storage::disk('r2')->url($site->image) }}" loading="lazy" alt="{{ $site->name ?? '' }}"/>
-      </div>
-      @endforeach
+    <div data-ajax-gallery-container="service-sites">
+      @include('public.service.partials.galleries', ['bgtActive' => 'sites', 'sites_visits' => $sites_visits])
     </div>
   </div>
 </section>

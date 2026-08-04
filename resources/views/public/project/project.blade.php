@@ -61,7 +61,7 @@
       <div class="bgt-project-stats__card">
         <div class="bgt-project-stats__icon"><i class="fa-solid fa-briefcase"></i></div>
         <div class="bgt-project-stats__number">
-          <span class="counter" data-count="500">500</span>
+          <span class="counter" data-count="180">180</span><span>+</span>
         </div>
         <p class="bgt-project-stats__label">Successful Projects</p>
       </div>

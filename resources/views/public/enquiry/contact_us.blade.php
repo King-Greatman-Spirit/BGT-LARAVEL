@@ -226,6 +226,8 @@
   </div>
 </section>
 
+@include('public.includes.faq', ['faqCategories' => $faqCategories])
+
 </div>
 
 @endsection

@@ -132,7 +132,8 @@
           <div class="bgt-expertise__stat-card">
             <div class="bgt-expertise__stat-icon"><i class="fa-solid fa-briefcase"></i></div>
             <div class="bgt-expertise__stat-number">
-              <span class="counter" data-count="500">0</span>
+              <span class="counter" data-count="180">0</span>
+              <span class="bgt-expertise__stat-suffix">+</span>
             </div>
             <p class="bgt-expertise__stat-label">Successful Projects Delivered</p>
           </div>
