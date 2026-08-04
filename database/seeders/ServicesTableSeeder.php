@@ -14,13 +14,13 @@ class ServicesTableSeeder extends Seeder
      */
     public function run()
     {
-
+        
 
         \DB::table('services')->delete();
-
-        \DB::table('services')->insert(array(
-            0 =>
-            array(
+        
+        \DB::table('services')->insert(array (
+            0 => 
+            array (
                 'id' => 1,
                 'name' => 'Pipeline and Process Services',
                 'slug' => 'pipeline-process-services',
@@ -30,19 +30,19 @@ class ServicesTableSeeder extends Seeder
                 'created_at' => '2026-07-13 20:26:25',
                 'updated_at' => '2026-07-13 20:26:25',
             ),
-            1 =>
-            array(
+            1 => 
+            array (
                 'id' => 2,
                 'name' => 'Pipeline Construction',
                 'slug' => 'pipeline-construction',
                 'description' => 'Our range of Pipeline Construction Services includes modification, pigging barrels, and 
   general construction.',
-                'image' => 'services/main.jpg',
+                'image' => 'services/AZzJxBnl5K7Np6eFrboGqN3C5f7UN16WNQ94qLHt.jpg',
                 'created_at' => '2026-07-13 20:26:25',
-                'updated_at' => '2026-07-13 20:26:25',
+                'updated_at' => '2026-08-04 13:17:52',
             ),
-            2 =>
-            array(
+            2 => 
+            array (
                 'id' => 3,
                 'name' => 'Inline Inspection',
                 'slug' => 'inline-inspection',
@@ -52,41 +52,41 @@ class ServicesTableSeeder extends Seeder
                 'created_at' => '2026-07-13 20:26:25',
                 'updated_at' => '2026-07-13 20:26:25',
             ),
-            3 =>
-            array(
+            3 => 
+            array (
                 'id' => 4,
                 'name' => 'Upstream Chemical & Facility Cleaning',
                 'slug' => 'upstream-chemical-facility-cleaning',
                 'description' => 'Our range of products and services include treating       
   chemicals and specialized tank cleaning.',
-                'image' => 'services/2.jpg',
+                'image' => 'services/1v4fNkEJEmWsTiaRLWGlExpemwkKDfIvxPVSenmw.jpg',
                 'created_at' => '2026-07-13 20:26:25',
-                'updated_at' => '2026-07-13 20:26:25',
+                'updated_at' => '2026-08-04 13:21:52',
             ),
-            4 =>
-            array(
+            4 => 
+            array (
                 'id' => 5,
                 'name' => 'Pigs Manufacture',
                 'slug' => 'pigs-manufacture',
                 'description' => 'Developments and exchange of ideas in the industry. Our range of Pigs includes foam, cup, and     
   specialized pigs.',
-                'image' => 'services/3.jpg',
+                'image' => 'services/QwdwFEdWIrX0KlvpfJPj5LwO3rcbe0SZdikuqGtQ.jpg',
                 'created_at' => '2026-07-13 20:26:25',
-                'updated_at' => '2026-07-13 20:26:25',
+                'updated_at' => '2026-08-04 13:22:40',
             ),
-            5 =>
-            array(
+            5 => 
+            array (
                 'id' => 6,
                 'name' => 'Production Enhancement',
                 'slug' => 'production-enhancement',
                 'description' => 'Our range of Well Services includes stimulation, gravel packing, well kill, and high  
   pressure pumping.',
-                'image' => 'services/4.jpg',
+                'image' => 'services/Qg7xvO0VIISu8XcJ22ZedTV9YpSl4aZVrf3hsPWX.jpg',
                 'created_at' => '2026-07-13 20:26:25',
-                'updated_at' => '2026-07-13 20:26:25',
+                'updated_at' => '2026-08-04 13:23:50',
             ),
-            6 =>
-            array(
+            6 => 
+            array (
                 'id' => 7,
                 'name' => 'Wireline Services',
                 'slug' => 'wireline-services',
@@ -96,8 +96,8 @@ class ServicesTableSeeder extends Seeder
                 'created_at' => '2026-07-13 20:26:25',
                 'updated_at' => '2026-07-13 20:26:25',
             ),
-            7 =>
-            array(
+            7 => 
+            array (
                 'id' => 8,
                 'name' => 'Wellhead & Facility Protection',
                 'slug' => 'wellhead-facility-protection',
@@ -108,5 +108,7 @@ class ServicesTableSeeder extends Seeder
                 'updated_at' => '2026-07-13 20:26:25',
             ),
         ));
+        
+        
     }
 }
