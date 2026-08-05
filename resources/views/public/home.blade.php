@@ -449,7 +449,13 @@
             @foreach($clients as $client)
             <div class="bgt-clients__item">
                 <div class="bgt-clients__logo-wrap">
+                    @if($client->link)
+                    <a href="{{ $client->link }}" target="_blank" rel="noopener" aria-label="{{ $client->name }}">
+                        <img src="{{ Storage::disk('r2')->url($client->logo) }}" loading="lazy" alt="{{ $client->name ?? '' }} Logo"/>
+                    </a>
+                    @else
                     <img src="{{ Storage::disk('r2')->url($client->logo) }}" loading="lazy" alt="{{ $client->name ?? '' }} Logo"/>
+                    @endif
                 </div>
             </div>
             @endforeach

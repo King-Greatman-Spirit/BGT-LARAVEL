@@ -231,12 +231,18 @@
         <div class="owl-carousel owl-carousel_style-1 text-center" id="clients-carousel">
             @foreach($clients as $client)
               <div class="item">
-                  <a class="link-image">
+                  @if($client->link)
+                  <a class="link-image" href="{{ $client->link }}" target="_blank" rel="noopener" aria-label="{{ $client->name }}">
                       <img src="{{ Storage::disk('r2')->url($client->logo) }}" loading="lazy" alt="{{ $client->name ?? '' }} Picture" width="156" height="80"/>
                   </a>
+                  @else
+                  <span class="link-image">
+                      <img src="{{ Storage::disk('r2')->url($client->logo) }}" loading="lazy" alt="{{ $client->name ?? '' }} Picture" width="156" height="80"/>
+                  </span>
+                  @endif
               </div>
             @endforeach
-</div>
+        </div>
         @endif
     </div>
 </section>

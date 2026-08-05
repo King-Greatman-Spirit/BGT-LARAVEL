@@ -24,6 +24,7 @@
                             <th>Logo</th>
                             <th>Name</th>
                             <th>Slug</th>
+                            <th>Website Link</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -42,6 +43,13 @@
                             </td>
                             <td>{{ $client->name }}</td>
                             <td>{{ $client->slug }}</td>
+                            <td>
+                                @if($client->link)
+                                    <a href="{{ $client->link }}" target="_blank">{{ $client->link }}</a>
+                                @else
+                                    <span class="text-muted">No link</span>
+                                @endif
+                            </td>
                             <td>
                                 <a href="{{ route('admin.projects.clients.edit', $client) }}"
                                    class="btn btn-sm btn-info">Edit</a>

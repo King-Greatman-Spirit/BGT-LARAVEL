@@ -25,6 +25,7 @@ class StoreClientRequest extends FormRequest
                 Rule::unique('clients', 'slug')->ignore($clientId),
             ],
             'description' => ['nullable', 'string'],
+            'link' => ['nullable', 'url', 'max:255'],
             'logo' => [
                 $clientId ? 'nullable' : 'required',
                 'image',

@@ -4,7 +4,7 @@
 @section('content')
 <div class="page">
 
-<section class="breadcrumbs-custom bg-image" style="background-image: url('{{ asset('images/bg-image-1.jpg') }}');">
+<section class="breadcrumbs-custom bg-image" style="background-image: url('{{ Storage::disk('r2')->url($award->image) }}');">
   <div class="container">
     <div class="breadcrumbs-custom__accent">
       <span class="breadcrumbs-custom__accent-line"></span>

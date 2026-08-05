@@ -1960,6 +1960,23 @@ $(document).ready(function(){
 			992: { items: 4 }
 		}
 	});
+
+	$("#clients-carousel").owlCarousel({
+		items: 4,  // Number of visible items
+		loop: true,  // Infinite loop
+		margin: 30,  // Space between items
+		autoplay: true,  // Enable automatic movement
+		autoplayTimeout: 3000,  // 3 seconds interval
+		autoplayHoverPause: true,  // Pause on hover
+		nav: true,  // Show navigation arrows
+		dots: true,  // Show navigation dots
+		responsive: {
+			0: { items: 1 },
+			576: { items: 2 },
+			768: { items: 3 },
+			992: { items: 4 }
+		}
+	});
 });
 
 

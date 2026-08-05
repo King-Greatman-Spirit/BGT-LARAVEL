@@ -37,7 +37,7 @@ class PartnersTableSeeder extends Seeder
                 'name' => 'Coastal Chemical Co.',
                 'slug' => 'coastal-chemical-co',
                 'logo' => 'partners/Coastal_Chemical_Co..png',
-                'link' => NULL,
+                'link' => 'https://www.coastalchem.com/',
                 'description' => 'Coastal Chemical Co., LLC provides        
   chemical distribution and value-added services to the oil and gas industry.',
                 'created_at' => '2026-07-13 16:14:49',
@@ -49,7 +49,7 @@ class PartnersTableSeeder extends Seeder
                 'name' => 'EL-TOTUOMA International',
                 'slug' => 'el-totuoma-international',
                 'logo' => 'partners/EL-TOTUOMA_International.jpg',
-                'link' => NULL,
+                'link' => 'https://el-totuoma.com/',
                 'description' => 'EL-TOTUOMA International     
   Services Limited is an indigenous company rendering engineering and oilfield services.',
                 'created_at' => '2026-07-13 16:14:49',
@@ -61,8 +61,8 @@ class PartnersTableSeeder extends Seeder
                 'name' => 'GD Engineering',
                 'slug' => 'gd-engineering',
                 'logo' => 'partners/GD_Engineering.jpg',
-                'link' => NULL,
-                'description' => 'GD Engineering is a market leader in the design and        
+                'link' => 'https://www.celerosft.com/',
+                'description' => 'GD Engineering, a brand of Celeros Flow Technology, is a market leader in the design and        
   manufacture of advanced pipeline pigging solutions.',
                 'created_at' => '2026-07-13 16:14:49',
                 'updated_at' => '2026-07-13 16:14:49',
@@ -73,7 +73,7 @@ class PartnersTableSeeder extends Seeder
                 'name' => 'Glapwell Contracting',
                 'slug' => 'glapwell-contracting',
                 'logo' => 'partners/GLAPWELL_Contracting.jpg',
-                'link' => NULL,
+                'link' => 'https://www.glapwell.co.uk/',
                 'description' => 'Glapwell Contracting provides            
   comprehensive specialized services to the oil, gas, and power industries.',
                 'created_at' => '2026-07-13 16:14:49',
@@ -134,7 +134,7 @@ class PartnersTableSeeder extends Seeder
             'name' => 'Pipeline Pigs & Accessories',
             'slug' => 'pipeline-pigs-accessories',
             'logo' => 'partners/Pipeline_Pigs__Accessories.png',
-            'link' => NULL,
+            'link' => 'https://piggingproducts.com.ng/',
             'description' => 'Pipeline Pigs &        
   Accessories (PPA) designs, manufactures, and supplies pipeline pigging equipment and accessories.',
                 'created_at' => '2026-07-13 16:14:49',
@@ -146,8 +146,8 @@ class PartnersTableSeeder extends Seeder
                 'name' => 'Pure Technologies',
                 'slug' => 'pure-technologies',
                 'logo' => 'partners/Pure_Technologies.png',
-                'link' => 'https://www.puretechltd.com/',
-                'description' => 'Pure Technologies is a  
+                'link' => 'https://www.xylem.com/',
+                'description' => 'Pure Technologies (now part of Xylem) is a  
   world leader in the development and application of innovative technologies for inspection, monitoring and management of physical        
   infrastructure.',
                 'created_at' => '2026-07-13 16:14:49',
@@ -183,9 +183,8 @@ class PartnersTableSeeder extends Seeder
                 'name' => 'Smith Flow Control',
                 'slug' => 'smith-flow-control',
                 'logo' => 'partners/SMITHFLOW_Control.jpg',
-                'link' => 'https://www.smithflowcontrol.com/',
-                'description' => 'Smith Flow       
-  Control specializes in the design and manufacture of mechanical valve control equipment and valve interlocks.',
+                'link' => 'https://www.sofisglobal.com/smith-flow-control/',
+                'description' => 'Smith Flow Control (now part of Sofis) specializes in the design and manufacture of mechanical valve control equipment and valve interlocks.',
                 'created_at' => '2026-07-13 16:14:49',
                 'updated_at' => '2026-07-13 16:14:49',
             ),
@@ -231,8 +230,8 @@ class PartnersTableSeeder extends Seeder
                 'name' => 'Agip',
                 'slug' => 'agip',
                 'logo' => 'partners/agip.png',
-                'link' => NULL,
-                'description' => 'Agip is a major player in upstream operations in Nigeria, part of the Eni group.',
+                'link' => 'https://www.eni.com/',
+                'description' => 'Agip (Nigerian Agip Oil Company) is a major player in upstream operations in Nigeria, part of the Eni group.',
                 'created_at' => '2026-07-13 16:14:49',
                 'updated_at' => '2026-07-13 16:14:49',
             ),
@@ -338,8 +337,8 @@ class PartnersTableSeeder extends Seeder
             'name' => 'PPAN',
             'slug' => 'ppan',
             'logo' => 'partners/ppan.jpeg',
-            'link' => NULL,
-        'description' => 'The Pipeline Professionals Association of Nigeria (PPAN) is a professional body         
+            'link' => 'https://plan-ng.com/',
+        'description' => 'The Pipeline Professionals Association of Nigeria (PLAN/PPAN) is a professional body         
   dedicated to pipeline operations.',
         'created_at' => '2026-07-13 16:14:49',
         'updated_at' => '2026-07-13 16:14:49',
